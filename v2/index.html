@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkyNEO · Mídia nas recepções dos hotéis de Balneário Camboriú</title>
+<meta name="description" content="Circuito SkyNEO Hospitality: telas LED verticais de 1,90 m nas recepções de 10 hotéis de Balneário Camboriú e região. Sua marca 24 vezes por hora em cada tela, para mais de 79.800 turistas.">
+<meta name="theme-color" content="#070B1F">
+<meta property="og:site_name" content="SkyNEO">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="SkyNEO · Sua marca na recepção dos melhores hotéis de Balneário Camboriú">
+<meta property="og:description" content="Telas LED verticais de 1,90 m nas recepções de 10 hotéis. 144.000 inserções por mês com uma cota de 10 segundos.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070B1F'/%3E%3Crect x='18' y='14' width='28' height='36' rx='4' fill='none' stroke='%238EA8E8' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-tight-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/lenis.css">
+<style>
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Lexend";src:url(assets/fonts/lexend-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+html,body{background:#070B1F}
+:root{
+  /* SkyNEO v2. Um acento (céu), fundo de tinta azulada, papel frio. Uma cena principal: o loop da tela. */
+  --ink:#070B1F;
+  --ink-2:#0D1330;
+  --ink-3:#141B3D;
+  --line:rgba(255,255,255,.12);
+  --text:#F3F5FA;
+  --muted:#A3ACCD;
+  --paper:#EDEFF5;
+  --paper-2:#FFFFFF;
+  --paper-ink:#0B1026;
+  --paper-muted:#4A5275;
+  --paper-line:rgba(11,16,38,.12);
+  --sky:#8EA8E8;
+  --sky-hi:#C5D3F7;
+  --display:"Inter Tight",Inter,system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --wrap:1240px;
+  --pad:clamp(20px,4vw,48px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font-family:var(--display);font-weight:400;font-size:17px;line-height:1.55;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+h1,h2,h3,p,dl,dd,dt{margin:0}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--sky);outline-offset:4px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hud{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--text);color:var(--ink);padding:12px 18px;border-radius:999px;font-weight:600}
+.skip:focus{top:12px}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;letter-spacing:-.005em;white-space:nowrap;cursor:pointer;border:0;transition-property:background-color,color,box-shadow,transform;transition-duration:.2s;transition-timing-function:var(--ease)}
+.btn:active{transform:scale(.96)}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-light{background:var(--text);color:var(--ink)}
+.btn-light:hover{background:#fff;box-shadow:0 8px 24px -8px rgba(142,168,232,.55)}
+.btn-ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.btn-ink{background:var(--paper-ink);color:#fff}
+.btn-ink:hover{background:#1A2250}
+.btn-sky{background:var(--sky);color:var(--ink)}
+.btn-sky:hover{background:var(--sky-hi)}
+
+/* Navegação: logo e links em difference, o botão fica fora da mistura */
+.nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:80px}
+.nav a{pointer-events:auto}
+.nav .logo{display:flex;align-items:center;min-height:44px}
+.nav .logo svg{height:22px;width:auto}
+.nav .links{display:flex;gap:28px;margin-left:auto;margin-right:180px;font-size:15px;font-weight:500}
+.nav .links a{position:relative;padding:12px 0}
+.nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav .links a:hover::after{transform:scaleX(1)}
+.nav-cta{position:fixed;top:14px;right:var(--pad);z-index:51;min-height:52px}
+@media (min-width:1336px){.nav-cta{right:calc((100vw - var(--wrap))/2 + var(--pad))}}
+@media (max-width:880px){.nav .links{display:none}}
+
+/* Intro: o O do logo vira a tela */
+.intro{position:fixed;inset:0;z-index:80;background:var(--ink);display:grid;place-items:center}
+.intro svg{width:min(46vw,300px);height:auto;color:#fff}
+.morph{position:fixed;z-index:81;border:solid #fff;pointer-events:none}
+html:not(.js) .intro,.no-intro .intro{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:100px 0 28px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{font-weight:900;font-size:clamp(46px,6.2vw,96px);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
+.hero h1 .serif{font-size:1.06em;letter-spacing:-.02em;color:var(--sky-hi)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .ln>span{display:inline-block}
+.hero .lede{margin-top:28px;max-width:34em;font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:var(--muted);text-wrap:pretty}
+.hero .lede strong{color:var(--text);font-weight:600}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-hud{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:clamp(24px,3.5vh,48px);padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
+.hero-hud span b{color:var(--text);font-weight:500}
+.js .hero [data-in]{opacity:0;transform:translate3d(0,26px,0)}
+.js .hero h1 .ln>span{transform:translate3d(0,105%,0)}
+.hero.is-in [data-in],.hero.is-in h1 .ln>span{opacity:1;transform:none;transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+
+/* Totem: corpo, tela e pé. Raio externo = interno + borda (concêntrico) */
+.totem{--h:min(64svh,560px);height:var(--h);aspect-ratio:.53;margin-inline:auto;position:relative;display:flex;flex-direction:column;align-items:center}
+.totem .body{flex:1;width:100%;border-radius:26px;padding:10px;background:linear-gradient(160deg,#1B2246,#080B1C 55%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.22),0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.6)}
+.totem .screen{position:relative;height:100%;border-radius:16px;overflow:hidden;background:var(--ink-2);isolation:isolate}
+.totem .foot{width:46%;height:12px;margin-top:-1px;border-radius:0 0 10px 10px;background:linear-gradient(#141A38,#0A0E24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.totem .glare{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 32%);mix-blend-mode:screen}
+.scr{position:absolute;inset:0;transition:opacity .45s var(--ease),transform .6s var(--ease);display:flex;flex-direction:column;justify-content:space-between;padding:12% 10% 10%}
+.scr .tag{font-family:var(--mono);font-size:clamp(9px,1.1vh,11px);letter-spacing:.14em;text-transform:uppercase}
+.scr-a{background:var(--sky);color:var(--ink)}
+.scr-a .big{font-weight:900;font-size:calc(var(--h) * .085);line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.scr-a .big .serif{text-transform:none;display:block;font-size:1.1em;letter-spacing:-.02em}
+.scr-a .mark{width:56%;color:var(--ink)}
+.scr-b{background:var(--paper);color:var(--paper-ink)}
+.scr-b .big{font-weight:800;font-size:calc(var(--h) * .07);line-height:.95;letter-spacing:-.035em}
+.scr-b .shape{width:48%;aspect-ratio:1;border-radius:50%;border:calc(var(--h)*.03) solid var(--paper-ink);align-self:flex-start}
+.scr-c{background:var(--ink-3);color:var(--text)}
+.scr-c .big{font-weight:800;font-size:calc(var(--h) * .06);line-height:1;letter-spacing:-.03em}
+.scr-c ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:calc(var(--h) * .026);color:var(--muted)}
+.scr-c li{display:flex;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.scr-c li b{color:var(--text);font-weight:600}
+.bars{position:absolute;z-index:4;left:8%;right:8%;top:5%;display:flex;gap:5px}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(7,11,31,.18);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(var(--f,0))}
+.dim{position:absolute;top:0;bottom:12px;right:calc(100% + 18px);display:flex;flex-direction:column;align-items:center;color:var(--muted)}
+.dim i{flex:1;width:1px;background:rgba(255,255,255,.22)}
+.dim i:first-child::before,.dim i:last-child::after{content:"";display:block;width:12px;height:1px;background:rgba(255,255,255,.5);margin-left:-6px}
+.dim i:last-child{display:flex;flex-direction:column;justify-content:flex-end}
+.dim span{writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 0}
+.hero .totem .bars{color:var(--ink)}
+.js .hero .bars i:first-child::after{transition:transform 2.6s cubic-bezier(.4,0,.2,1) .9s}
+.hero.is-in .bars i:first-child{--f:1}
+html:not(.js) .hero .bars i:first-child{--f:1}
+
+/* Palcos fixados */
+.stage{position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+h2.big{font-weight:900;font-size:clamp(38px,5vw,76px);line-height:.95;letter-spacing:-.04em;text-wrap:balance}
+h2.big .serif{font-size:1.06em;color:var(--sky-hi)}
+
+/* Loop */
+#loop{height:440svh;background:var(--ink)}
+.loop-grid{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+.loop-copy{display:flex;flex-direction:column;gap:28px}
+.steps{display:flex;gap:6px;max-width:360px}
+.steps i{flex:1;height:2px;background:rgba(255,255,255,.16);position:relative;overflow:hidden;border-radius:2px}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--sky);transform-origin:left;transform:scaleX(var(--f,0))}
+.step{min-height:96px;max-width:30em}
+.step h3{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.step p{margin-top:6px;color:var(--muted);text-wrap:pretty}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.meters>div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);transition:opacity .3s}
+.meters>div:nth-child(odd){border-right:1px solid var(--line)}
+.meters>div:nth-child(even){padding-left:20px}
+.meters dd{font-weight:900;font-size:clamp(30px,3.2vw,48px);line-height:1;letter-spacing:-.04em}
+.meters dt{margin-top:8px;color:var(--muted);font-size:14px}
+.js .meters>div{opacity:.32}
+.loop-device{position:relative;display:flex;justify-content:center}
+.loop-device .totem{--h:min(78svh,700px)}
+.loop-device .bars{color:var(--ink)}
+.restart{position:absolute;z-index:6;right:8%;bottom:4%;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--sky-hi);opacity:0}
+
+/* Declaração */
+.statement{background:var(--paper);color:var(--paper-ink);padding:clamp(96px,14vh,160px) 0;min-height:100svh;display:flex;align-items:center}.statement>.wrap{width:100%}
+.statement p.lead{font-weight:800;font-size:clamp(30px,4vw,60px);line-height:1.02;letter-spacing:-.035em;max-width:20em;text-wrap:balance}
+.statement p.lead .serif{color:#3552A8;font-size:1.06em}
+.statement .facts{margin-top:clamp(48px,8vh,96px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--paper-line)}
+.statement .facts>div{padding:22px 24px 0 0}
+.statement .facts>div+div{padding-left:24px;border-left:1px solid var(--paper-line)}
+.statement .facts b{display:block;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.statement .facts span{display:block;margin-top:6px;color:var(--paper-muted);font-size:16px;text-wrap:pretty}
+.js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+/* Circuito */
+#circuito{height:400svh;background:var(--ink)}
+#circuito .pin{flex-direction:column;align-items:stretch;justify-content:center;padding:96px 0 32px}
+.circ-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.circ-read{display:flex;gap:28px;color:var(--muted)}
+.circ-read b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(28px,3vw,44px);letter-spacing:-.04em;color:var(--text);line-height:1;margin-top:6px;text-transform:none}
+.circ-map{flex:1;min-height:0;margin-top:24px;position:relative}
+.circ-map svg{width:100%;height:100%}
+.circ-map .lbl{font-family:var(--display);font-weight:600;fill:var(--text);transition:opacity .4s}
+.circ-map .nd{transition:fill .3s,r .3s}
+.circ-foot{margin-top:12px;color:var(--muted);max-width:44em;font-size:16px}
+
+/* Cotas */
+.cotas{background:var(--paper);color:var(--paper-ink);padding:clamp(96px,14vh,160px) 0 clamp(72px,10vh,120px)}
+.cotas h2.big .serif{color:#3552A8}
+.cotas .sub{margin-top:18px;color:var(--paper-muted);max-width:34em;font-size:18px}
+.plans{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.plan{border-radius:28px;padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;gap:22px;background:var(--paper-2);box-shadow:0 0 0 1px var(--paper-line),0 1px 2px rgba(11,16,38,.04),0 24px 48px -32px rgba(11,16,38,.25)}
+.plan h3{font-weight:900;font-size:clamp(30px,2.8vw,40px);line-height:1;letter-spacing:-.035em}
+.plan .who{color:var(--paper-muted)}
+.plan ul{list-style:none;margin:0;padding:0;display:grid}
+.plan li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--paper-line);text-wrap:pretty}
+.plan li svg{flex:none;margin-top:3px}
+.plan .btn{align-self:flex-start;margin-top:auto}
+.plan.master{background:var(--ink);color:var(--text);box-shadow:0 30px 60px -30px rgba(7,11,31,.7)}
+.plan.master .who{color:var(--muted)}
+.plan.master li{border-color:var(--line)}
+.plan .chip{align-self:flex-start;padding:6px 12px;border-radius:6px;background:var(--sky);color:var(--ink)}
+.plan .chip.out{background:transparent;box-shadow:inset 0 0 0 1px var(--paper-line);color:var(--paper-muted)}
+.price-note{margin-top:20px;color:var(--paper-muted);font-size:15px}
+.hotel-row{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 0;border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line)}
+.hotel-row p{font-weight:800;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em}
+.hotel-row p span{display:block;font-weight:400;font-size:16px;letter-spacing:-.01em;color:var(--paper-muted);margin-top:4px}
+
+/* FAQ */
+.faq{background:var(--paper);color:var(--paper-ink);padding:0 0 clamp(96px,14vh,160px)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);padding-top:clamp(72px,10vh,120px)}
+.faq h2.big{font-size:clamp(34px,4vw,56px)}.faq h2.big .serif{color:#3552A8}
+.faq details{border-top:1px solid var(--paper-line)}
+.faq details:last-child{border-bottom:1px solid var(--paper-line)}
+.faq summary{list-style:none;display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 0;cursor:pointer;font-weight:600;font-size:19px;letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--paper-line);position:relative;transition:background-color .2s,transform .3s var(--ease)}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;translate:-50% -50%;border-radius:1px}
+.faq summary .pm::after{rotate:90deg;transition:rotate .3s var(--ease)}
+.faq details[open] summary .pm::after{rotate:0deg}
+.faq summary:hover .pm{background:rgba(11,16,38,.06)}
+.faq details p{padding:0 56px 24px 0;color:var(--paper-muted);text-wrap:pretty}
+
+/* Fechamento e rodapé */
+.close{background:var(--ink);padding:clamp(110px,18vh,200px) 0 0;overflow:hidden}
+.close h2{font-weight:900;font-size:clamp(56px,10vw,168px);line-height:.88;letter-spacing:-.05em}
+.close h2 .serif{display:block;font-size:1.04em;color:var(--sky-hi);letter-spacing:-.025em;padding-left:.04em}
+.close-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:end}
+.close .lede{color:var(--muted);font-size:19px;max-width:26em;margin-top:28px}
+.contacts{display:grid;border-top:1px solid var(--line)}
+.contacts a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;border-bottom:1px solid var(--line);font-weight:600;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;transition:padding .3s var(--ease),color .2s}
+.contacts a .hud{color:var(--muted)}
+.contacts a svg{transition:transform .3s var(--ease)}
+.contacts a:hover{padding-left:10px;color:var(--sky-hi)}
+.contacts a:hover svg{transform:translate(3px,-3px)}
+.wordmark{margin-top:clamp(80px,14vh,160px);color:var(--ink-3)}
+.wordmark svg{width:100%;height:auto}
+.foot-row{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:24px 0 32px;color:var(--muted);border-top:1px solid var(--line)}
+.foot-row nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot-row a{min-height:44px;display:inline-flex;align-items:center}
+.foot-row a:hover{color:var(--text)}
+
+/* Celular */
+@media (max-width:880px){
+  .hero{padding-top:104px}
+  .hero-grid,.loop-grid,.close-grid,.faq-grid{grid-template-columns:minmax(0,1fr)}
+  .hero .totem{--h:52svh;margin-top:8px}
+  .hero .dim{display:none}
+  #loop .pin{align-items:flex-start;padding-top:84px}
+  .loop-grid{gap:18px}
+  .loop-copy{gap:14px}
+  .loop-copy h2.big{font-size:clamp(30px,8.4vw,44px)}
+  .step{min-height:0}
+  .step h3{font-size:18px}
+  .step p{font-size:15px}
+  .meters{display:none}
+  .loop-device .totem{--h:44svh}
+  .loop-device .dim,.restart{display:none}
+  .statement .facts,.plans{grid-template-columns:minmax(0,1fr)}
+  .statement .facts>div+div{padding-left:0;border-left:0;border-top:1px solid var(--paper-line)}
+  .statement .facts>div{padding:20px 0}
+  #circuito .pin{padding:84px 0 20px}
+  .circ-read{gap:20px}
+  .btn{width:100%}
+  .hero .actions .btn{flex:1 1 220px}
+  .nav-cta{width:auto;min-height:44px;padding:0 18px;top:18px;font-size:15px}
+  .faq details p{padding-right:0}
+}
+@media (max-width:420px){.hero h1{font-size:clamp(40px,11.4vw,48px)}}
+@media (min-width:881px) and (max-height:780px){.hero h1{font-size:clamp(44px,5.4vw,80px)}.hero .lede{margin-top:20px}.hero .actions{margin-top:26px}}
+@media (hover:none){.contacts a:hover{padding-left:0}}
+@media (prefers-reduced-motion:reduce){
+  .js .hero [data-in],.js .hero h1 .ln>span,.js [data-reveal]{opacity:1;transform:none;transition:none}
+  .js .hero .bars i:first-child::after{transition:none}
+  .hero .bars i:first-child{--f:1}
+  .btn,.btn .arr,.contacts a,.contacts a svg{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Intro: o logo aparece e o O vira a tela do totem -->
+<div class="intro" aria-hidden="true">
+  <svg viewBox="0 0 400 270">
+    <g class="intro-rest">
+      <text x="0" y="104" textLength="232" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font-family:Lexend,sans-serif;font-weight:500;font-size:140px">SKY</text>
+      <path d="M0 140h26v130H0zM99 140h26v130H99zM0 140h30l95 130H95z" fill="currentColor"/>
+      <path d="M145 140h110v26H145zM145 192h88v26H145zM145 244h110v26H145z" fill="currentColor"/>
+    </g>
+    <rect class="intro-o" x="288" y="153" width="99" height="104" rx="10" fill="none" stroke="currentColor" stroke-width="26"/>
+  </svg>
+</div>
+
+<header class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="SkyNEO, início">
+      <svg viewBox="0 0 720 120" aria-hidden="true"><text x="0" y="118" textLength="300" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font-family:Lexend,sans-serif;font-weight:500;font-size:166px">SKY</text><path d="M320 0h26v120h-26zM434 0h26v120h-26zM320 0h30l110 120h-30zM480 0h120v26H480zM480 47h96v26H480zM480 94h120v26H480z" fill="currentColor"/><rect x="633" y="13" width="74" height="94" rx="10" fill="none" stroke="currentColor" stroke-width="26"/></svg>
+    </a>
+    <nav class="links" aria-label="Seções">
+      <a href="#loop">Como funciona</a>
+      <a href="#circuito">Hotéis</a>
+      <a href="#cotas">Cotas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+<a class="btn btn-light nav-cta" href="https://wa.me/55SEUNUMERO">Pedir proposta</a>
+
+<main id="conteudo">
+
+  <!-- HERO -->
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1 id="h1">
+            <span class="ln"><span style="--i:1">Sua marca na</span></span>
+            <span class="ln"><span style="--i:2"><span class="serif">recepção</span> dos</span></span>
+            <span class="ln"><span style="--i:3">melhores hotéis de</span></span>
+            <span class="ln"><span style="--i:4">Balneário Camboriú.</span></span>
+          </h1>
+          <p class="lede" data-in style="--i:5">Telas LED verticais de 1,90 m nos lobbies de <strong>10 hotéis</strong>, falando todos os dias com hóspedes de alto padrão vindos de todo o Brasil. Uma cota de 10 segundos vira <strong>144.000 inserções por mês</strong>.</p>
+          <div class="actions" data-in style="--i:6">
+            <a class="btn btn-light" href="https://wa.me/55SEUNUMERO">Pedir proposta <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#loop">Ver como funciona</a>
+          </div>
+        </div>
+        <div data-in style="--i:3">
+          <div class="totem" id="heroTotem">
+            <div class="dim hud" aria-hidden="true"><i></i><span>1,90 m</span><i></i></div>
+            <div class="body">
+              <div class="screen" id="heroScreen">
+                <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="scr scr-a">
+                  <span class="tag">Lobby · agora</span>
+                  <svg class="mark" viewBox="0 0 400 270" aria-hidden="true"><text x="0" y="104" textLength="232" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font-family:Lexend,sans-serif;font-weight:500;font-size:140px">SKY</text><path d="M0 140h26v130H0zM99 140h26v130H99zM0 140h30l95 130H95zM145 140h110v26H145zM145 192h88v26H145zM145 244h110v26H145z" fill="currentColor"/><rect x="288" y="153" width="99" height="104" rx="10" fill="none" stroke="currentColor" stroke-width="26"/></svg>
+                  <span class="big">Sua marca <span class="serif">aqui</span></span>
+                </div>
+                <div class="glare"></div>
+              </div>
+            </div>
+            <div class="foot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-hud hud" data-in style="--i:7">
+        <span><b>10</b> hotéis</span>
+        <span><b>20 h</b> por dia</span>
+        <span><b>+79.800</b> turistas</span>
+        <span class="clock" aria-hidden="true">Balneário Camboriú · <b class="num">--:--</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALCO 1: o loop da tela, conduzido pela rolagem -->
+  <section class="stage" id="loop" aria-labelledby="loop-t">
+    <div class="pin">
+      <div class="wrap loop-grid">
+        <div class="loop-copy">
+          <h2 class="big" id="loop-t">24 vezes por hora, em cada <span class="serif">tela</span>.</h2>
+          <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="step" aria-live="polite">
+            <h3 class="step-t">Anúncio 1 · 10 segundos</h3>
+            <p class="step-b">Sua marca sozinha na tela, em vídeo ou peça estática.</p>
+          </div>
+          <dl class="meters">
+            <div><dd class="num" data-to="24">24</dd><dt>exibições por hora em cada tela</dt></div>
+            <div><dd class="num" data-to="240">240</dd><dt>exibições por hora no circuito</dt></div>
+            <div><dd class="num" data-to="4800">4.800</dd><dt>inserções por dia</dt></div>
+            <div><dd class="num" data-to="144000">144.000</dd><dt>inserções por mês</dt></div>
+          </dl>
+        </div>
+        <div class="loop-device">
+          <div class="totem">
+            <div class="dim hud" aria-hidden="true"><i></i><span>1,90 m</span><i></i></div>
+            <div class="body">
+              <div class="screen" aria-hidden="true">
+                <div class="bars"><i></i><i></i><i></i></div>
+                <div class="scr scr-c" data-scr="2">
+                  <span class="tag">Conteúdo do hotel</span>
+                  <span class="big">Bem-vindo.<br>Avisos para<br>o hóspede.</span>
+                  <ul><li><span>Café da manhã</span><b>Restaurante</b></li><li><span>Piscina</span><b>Cobertura</b></li><li><span>Check-out</span><b>Recepção</b></li></ul>
+                </div>
+                <div class="scr scr-b" data-scr="1">
+                  <span class="tag">Anúncio 2 · 10 s</span>
+                  <div class="shape"></div>
+                  <span class="big">Outra marca,<br>outro segmento.</span>
+                </div>
+                <div class="scr scr-a" data-scr="0">
+                  <span class="tag">Anúncio 1 · 10 s</span>
+                  <svg class="mark" viewBox="0 0 400 270"><text x="0" y="104" textLength="232" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font-family:Lexend,sans-serif;font-weight:500;font-size:140px">SKY</text><path d="M0 140h26v130H0zM99 140h26v130H99zM0 140h30l95 130H95zM145 140h110v26H145zM145 192h88v26H145zM145 244h110v26H145z" fill="currentColor"/><rect x="288" y="153" width="99" height="104" rx="10" fill="none" stroke="currentColor" stroke-width="26"/></svg>
+                  <span class="big">Sua marca <span class="serif">aqui</span></span>
+                </div>
+                <span class="restart hud">↻ de novo</span>
+                <div class="glare"></div>
+              </div>
+            </div>
+            <div class="foot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE BALNEÁRIO -->
+  <section class="statement" aria-labelledby="bc-t">
+    <div class="wrap">
+      <h2 class="hud" id="bc-t" style="color:var(--paper-muted);margin-bottom:28px">Por que Balneário Camboriú</h2>
+      <p class="lead" data-reveal>A maior taxa de ocupação hoteleira de Santa Catarina, os prédios mais altos do país e o metro quadrado mais caro do Brasil. <span class="serif">Aqui</span> se hospeda quem decide a compra.</p>
+      <div class="facts">
+        <div data-reveal style="--i:1"><b>Público de alto padrão</b><span>Hóspedes de alto poder aquisitivo, de todos os estados, nos hotéis mais relevantes da cidade.</span></div>
+        <div data-reveal style="--i:2"><b>No ponto de passagem</b><span>A recepção é por onde todo hóspede passa: na chegada, na saída e na espera.</span></div>
+        <div data-reveal style="--i:3"><b>Escala humana</b><span>Telas de 1,90 m de altura, na altura dos olhos de quem está no lobby.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALCO 2: o circuito se desenha -->
+  <section class="stage" id="circuito" aria-labelledby="circ-t">
+    <div class="pin">
+      <div class="wrap" style="width:100%;height:100%;display:flex;flex-direction:column">
+        <div class="circ-head">
+          <h2 class="big" id="circ-t">Dez lobbies. <span class="serif">Uma</span> campanha.</h2>
+          <div class="circ-read hud" aria-hidden="true">
+            <span>Telas<b class="num c-telas">10/10</b></span>
+            <span>Turistas<b class="num c-tur">+79.800</b></span>
+          </div>
+        </div>
+        <div class="circ-map" role="img" aria-label="Circuito com os 10 hotéis: Hotel Sibara, Ilha da Madeira, Hotel dos Açores, Plaza Camboriú, Hamburgo Palace, Marambaia, Hilton Garden Inn, D’Sintra, San Marino e Santa Inn."></div>
+        <p class="circ-foot">Mais de 79.800 turistas impactados, vindos de todos os estados do Brasil. O número sobe bastante na alta temporada, de dezembro a março.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COTAS -->
+  <section class="cotas" id="cotas" aria-labelledby="cotas-t">
+    <div class="wrap">
+      <h2 class="big" id="cotas-t">Escolha a sua <span class="serif">cota</span>.</h2>
+      <p class="sub">As duas rodam nas 10 telas, 20 horas por dia, sete dias por semana.</p>
+      <div class="plans">
+        <article class="plan">
+          <span class="chip out hud">Cota de 10 segundos</span>
+          <h3>Presença em todo o circuito</h3>
+          <p class="who">Para marcas que querem frequência entre os hóspedes de alto padrão de BC.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Peças estáticas e/ou vídeos de 10 segundos</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>24 exibições por hora em cada uma das 10 telas</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>144.000 inserções por mês</li>
+          </ul>
+          <a class="btn btn-ink" href="https://wa.me/55SEUNUMERO">Pedir proposta <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+        <article class="plan master">
+          <span class="chip hud">Cota Master</span>
+          <h3>Exclusividade de categoria</h3>
+          <p class="who">Para a marca que quer ser a única do seu segmento no circuito.</p>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Posição de anunciante principal do seu segmento</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Bloqueio de categoria: nenhum concorrente nas telas durante o contrato</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Tudo o que a cota de 10 segundos entrega</li>
+          </ul>
+          <a class="btn btn-sky" href="https://wa.me/55SEUNUMERO">Consultar a Cota Master <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="price-note">Investimento sob consulta, conforme número de cotas, período e exclusividade.</p>
+      <div class="hotel-row">
+        <p>É hotel em Balneário Camboriú?<span>As telas também levam avisos e informações do próprio hotel para os hóspedes.</span></p>
+        <a class="btn btn-ink" href="https://wa.me/55SEUNUMERO">Levar o circuito ao meu hotel <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" aria-labelledby="faq-t">
+    <div class="wrap faq-grid">
+      <h2 class="big" id="faq-t">Antes de <span class="serif">anunciar</span>.</h2>
+      <div>
+        <details open><summary>Quanto custa anunciar no circuito?<span class="pm" aria-hidden="true"></span></summary><p>O investimento é sob consulta e depende do número de cotas, do período de contrato e da exclusividade de categoria. Fale com a gente e enviamos a proposta.</p></details>
+        <details><summary>Posso veicular vídeo?<span class="pm" aria-hidden="true"></span></summary><p>Sim. A cota aceita peças estáticas e/ou vídeos de 10 segundos, exibidos nas telas LED verticais dos 10 hotéis.</p></details>
+        <details><summary>O que a Cota Master garante?<span class="pm" aria-hidden="true"></span></summary><p>A posição de anunciante principal do seu segmento, com bloqueio de categoria: nenhuma outra marca do mesmo segmento anuncia no circuito enquanto o contrato estiver vigente.</p></details>
+        <details><summary>Onde ficam as telas?<span class="pm" aria-hidden="true"></span></summary><p>Nas recepções e lobbies de 10 hotéis de Balneário Camboriú e região, em telas de 1,90 m de altura.</p></details>
+        <details><summary>Quando o público é maior?<span class="pm" aria-hidden="true"></span></summary><p>Na alta temporada, de dezembro a março, o número de hóspedes impactados cresce bastante em relação à média do ano.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FECHAMENTO -->
+  <section class="close" id="contato" aria-labelledby="close-t">
+    <div class="wrap">
+      <div class="close-grid">
+        <div>
+          <h2 id="close-t" data-reveal>Vamos <span class="serif">conversar?</span></h2>
+          <p class="lede" data-reveal style="--i:1">Conte o que a sua marca quer dizer aos hóspedes e montamos a proposta para o Circuito Hospitality.</p>
+        </div>
+        <nav class="contacts" aria-label="Contato">
+          <a href="https://wa.me/55SEUNUMERO"><span>WhatsApp</span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="mailto:SEU-EMAIL@skyneo.com.br"><span>E-mail</span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://instagram.com/SEU-PERFIL"><span>Instagram</span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </nav>
+      </div>
+      <div class="wordmark" aria-hidden="true">
+        <svg viewBox="0 0 720 120"><text x="0" y="118" textLength="300" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font-family:Lexend,sans-serif;font-weight:500;font-size:166px">SKY</text><path d="M320 0h26v120h-26zM434 0h26v120h-26zM320 0h30l110 120h-30zM480 0h120v26H480zM480 47h96v26H480zM480 94h120v26H480z" fill="currentColor"/><rect x="633" y="13" width="74" height="94" rx="10" fill="none" stroke="currentColor" stroke-width="26"/></svg>
+      </div>
+      <div class="foot-row hud">
+        <span>© 2026 SkyNEO · Balneário Camboriú, SC</span>
+        <nav aria-label="Rodapé"><a href="#loop">Como funciona</a><a href="#circuito">Hotéis</a><a href="#cotas">Cotas</a><a href="#inicio">Topo ↑</a></nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/lenis.min.js"></script>
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const range = (v, a, b) => clamp((v - a) / (b - a));
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
+
+  /* Um loop só: Lenis avança primeiro, depois cada palco lê o próprio progresso. */
+  let lenis = null;
+  if (!reduced && window.Lenis) lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
+  const subs = new Set();
+  const loop = (t) => { lenis && lenis.raf(t); subs.forEach((fn) => fn(t)); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  const drive = (section, render) => {
+    let last = -1;
+    subs.add(() => {
+      const r = section.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = clamp(-r.top / Math.max(1, r.height - vh));
+      if (Math.abs(p - last) < 0.00005) return;
+      last = p; render(p);
+    });
+  };
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href'); const el = id.length > 1 && document.querySelector(id);
+    if (!el) return; e.preventDefault();
+    if (lenis) lenis.scrollTo(el, { duration: 1.4 }); else el.scrollIntoView();
+    history.replaceState(null, '', id);
+  }));
+
+  /* Relógio de Balneário Camboriú */
+  const clock = document.querySelector('.clock b');
+  const tick = () => { clock.textContent = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).format(new Date()); };
+  tick(); setInterval(tick, 30000);
+
+  /* Intro: o O do logo vira a tela do totem (só na primeira visita da sessão, nunca com movimento reduzido) */
+  const hero = document.querySelector('.hero');
+  const intro = document.querySelector('.intro');
+  let seen = false; try { seen = sessionStorage.getItem('sn-intro') === '1'; sessionStorage.setItem('sn-intro', '1'); } catch (e) {}
+  const startHero = () => requestAnimationFrame(() => hero.classList.add('is-in'));
+  const runIntro = () => {
+    const o = intro.querySelector('.intro-o');
+    const rest = intro.querySelector('.intro-rest');
+    const target = document.getElementById('heroScreen');
+    const from = o.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    const wide = innerWidth > 880 && to.top < innerHeight && to.width > 0;
+    const sw = from.width * 26 / 99;
+    const m = document.createElement('div');
+    m.className = 'morph';
+    Object.assign(m.style, { left: from.left - sw / 2 + 'px', top: from.top - sw / 2 + 'px', width: from.width + sw + 'px', height: from.height + sw + 'px', borderWidth: sw + 'px', borderRadius: sw * .9 + 'px' });
+    document.body.appendChild(m);
+    o.style.visibility = 'hidden';
+    rest.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 520, fill: 'forwards', easing: 'ease-out' });
+    const end = wide
+      ? { left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px', borderWidth: '2px', borderRadius: '16px', borderColor: 'rgba(142,168,232,.9)' }
+      : { opacity: 0, transform: 'scale(1.6)' };
+    const mv = m.animate([{}, end], { duration: 1150, delay: 700, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    intro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 1250, fill: 'forwards', easing: 'ease-out' });
+    setTimeout(startHero, 1350);
+    mv.finished.then(() => {
+      m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).finished.then(() => m.remove());
+      setTimeout(() => intro.remove(), 200);
+    });
+  };
+  if (reduced || seen || !intro) { document.documentElement.classList.add('no-intro'); intro && intro.remove(); startHero(); }
+  else (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(runIntro));
+
+  /* Revelações: só o que está fora dos palcos, uma vez */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' }) : null;
+  document.querySelectorAll('[data-reveal]').forEach((el) => io ? io.observe(el) : el.classList.add('is-in'));
+  setTimeout(() => document.querySelectorAll('[data-reveal]').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); }), 2500);
+
+  /* PALCO 1 — janelas do loop
+     0.04–0.30  anúncio 1 (sua marca) enche a barra 1
+     0.30–0.52  anúncio 2 (outra marca) enche a barra 2
+     0.52–0.72  conteúdo do hotel enche a barra 3
+     0.72–0.95  o loop recomeça e os números do circuito sobem */
+  const loopS = document.getElementById('loop');
+  const scr = [...loopS.querySelectorAll('[data-scr]')].sort((a, b) => a.dataset.scr - b.dataset.scr);
+  const bars = [...loopS.querySelectorAll('.bars i')];
+  const steps = [...loopS.querySelectorAll('.steps i')];
+  const meters = [...loopS.querySelectorAll('.meters > div')];
+  const restart = loopS.querySelector('.restart');
+  const stepT = loopS.querySelector('.step-t'), stepB = loopS.querySelector('.step-b');
+  const STEPS = [
+    ['Anúncio 1 · 10 segundos', 'Sua marca sozinha na tela, em vídeo ou peça estática.'],
+    ['Anúncio 2 · 10 segundos', 'Outra marca. Com a Cota Master, nunca uma do seu segmento.'],
+    ['Conteúdo do hotel', 'Avisos e informações do hotel para o hóspede. Depois, o bloco recomeça.'],
+    ['E o loop recomeça', '24 vezes por hora, em 10 telas, 20 horas por dia, 30 dias por mês.'],
+  ];
+  const W = [[0.04, 0.30], [0.30, 0.52], [0.52, 0.72], [0.72, 0.95]];
+  const MW = [[0.72, 0.79], [0.76, 0.84], [0.81, 0.89], [0.86, 0.95]];
+  let cur = -1;
+  meters.forEach((m) => { m.querySelector('dd').textContent = '0'; });
+  drive(loopS, (p) => {
+    const k = W.map(([a, b]) => range(p, a, b));
+    const step = p < W[1][0] ? 0 : p < W[2][0] ? 1 : p < W[3][0] ? 2 : 3;
+    // telas: cada uma aparece com um corte suave na fronteira da sua janela
+    const vis = [
+      step === 0 || step === 3 ? 1 : 0,
+      step === 1 ? 1 : 0,
+      step === 2 ? 1 : 0,
+    ];
+    scr.forEach((s, i) => { if (s._v === vis[i]) return; s._v = vis[i]; s.style.opacity = String(vis[i]); s.style.transform = vis[i] ? 'none' : 'scale(1.03)'; });
+    // barras no topo da tela, estilo stories
+    const fill = step === 3 ? [range(p, 0.72, 0.95), 0, 0] : [k[0], k[1], k[2]];
+    bars.forEach((b, i) => b.style.setProperty('--f', fill[i].toFixed(4)));
+    const barCol = step === 1 ? 'var(--paper-ink)' : step === 2 ? '#fff' : 'var(--ink)';
+    bars[0].parentElement.style.color = barCol;
+    steps.forEach((s, i) => s.style.setProperty('--f', (i < step ? 1 : i === step ? k[i] : 0).toFixed(4)));
+    restart.style.opacity = String(step === 3 ? smooth(range(p, 0.72, 0.78)) : 0);
+    meters.forEach((m, i) => {
+      const t = easeOut(range(p, ...MW[i]));
+      m.style.opacity = String(0.32 + 0.68 * smooth(range(p, MW[i][0] - 0.02, MW[i][0] + 0.02)));
+      m.querySelector('dd').textContent = fmt(t * +m.querySelector('dd').dataset.to);
+    });
+    if (step !== cur) { cur = step; stepT.textContent = STEPS[step][0]; stepB.textContent = STEPS[step][1]; }
+  });
+
+  /* PALCO 2 — o circuito se desenha, hotel a hotel */
+  const HOTEIS = ['Hotel Sibara', 'Ilha da Madeira', 'Hotel dos Açores', 'Plaza Camboriú', 'Hamburgo Palace', 'Marambaia', 'Hilton Garden Inn', 'D’Sintra', 'San Marino', 'Santa Inn'];
+  const circS = document.getElementById('circuito');
+  const map = circS.querySelector('.circ-map');
+  const cTel = circS.querySelector('.c-telas'), cTur = circS.querySelector('.c-tur');
+  const NS = 'http://www.w3.org/2000/svg';
+  let legs = [], nodes = [], labels = [], rider = null;
+  const layouts = {
+    wide: () => ({ w: 1200, h: 540, fs: 21, pts: [[90,150],[340,100],[590,150],[840,124],[1100,96],[1100,424],[840,392],[590,440],[340,394],[90,432]], lbl: (i) => i < 5 ? [0, -30, 'middle'] : [0, 48, 'middle'] }),
+    tall: (cw, ch) => { const H = Math.round(400 * ch / Math.max(1, cw)); return { w: 400, h: H, fs: 20, pts: HOTEIS.map((_, i) => [i % 2 ? 74 : 40, 26 + i * (H - 52) / 9]), lbl: () => [36, 7, 'start'] }; },
+  };
+  const catmull = (P) => {
+    const segs = [];
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      segs.push(`M${p1[0]} ${p1[1]} C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`);
+    }
+    return segs;
+  };
+  let mode = '';
+  const build = () => {
+    const cw = map.clientWidth, ch = map.clientHeight;
+    const m = cw / Math.max(1, ch) > 0.95 ? 'wide' : 'tall';
+    const key = m === 'wide' ? 'wide' : 'tall' + Math.round(ch / cw * 20);
+    if (key === mode) return; mode = key;
+    const L = layouts[m](cw, ch);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${L.w} ${L.h}`);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.setAttribute('aria-hidden', 'true');
+    const segs = catmull(L.pts);
+    const ghost = document.createElementNS(NS, 'path');
+    ghost.setAttribute('d', segs.join(' ')); ghost.setAttribute('fill', 'none'); ghost.setAttribute('stroke', 'rgba(255,255,255,.14)'); ghost.setAttribute('stroke-width', '1.5'); ghost.setAttribute('stroke-dasharray', '3 7');
+    svg.appendChild(ghost);
+    legs = segs.map((d) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#8EA8E8'); p.setAttribute('stroke-width', '2.5'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-dasharray', '1 1'); p.setAttribute('stroke-dashoffset', '0'); svg.appendChild(p); return p; });
+    nodes = []; labels = [];
+    L.pts.forEach(([x, y], i) => {
+      const g = document.createElementNS(NS, 'g');
+      const halo = document.createElementNS(NS, 'circle'); halo.setAttribute('cx', x); halo.setAttribute('cy', y); halo.setAttribute('r', '15'); halo.setAttribute('fill', 'rgba(142,168,232,.16)');
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', '6'); c.setAttribute('class', 'nd'); c.setAttribute('fill', '#8EA8E8');
+      const [dx, dy, anchor] = L.lbl(i);
+      const t = document.createElementNS(NS, 'text'); t.setAttribute('x', x + dx); t.setAttribute('y', y + dy); t.setAttribute('text-anchor', anchor); t.setAttribute('class', 'lbl'); t.setAttribute('font-size', L.fs); t.textContent = HOTEIS[i];
+      const n = document.createElementNS(NS, 'text'); n.setAttribute('x', x + dx); n.setAttribute('y', y + dy + (i < 5 || m === 'tall' ? -L.fs - 4 : L.fs + 6)); n.setAttribute('text-anchor', anchor); n.setAttribute('fill', '#A3ACCD'); n.setAttribute('font-size', '12'); n.setAttribute('font-family', 'JetBrains Mono, monospace'); n.setAttribute('letter-spacing', '1.6'); n.textContent = String(i + 1).padStart(2, '0');
+      if (m === 'tall') { n.setAttribute('x', x + dx + t.textContent.length * 10.4 + 10); n.setAttribute('y', y + dy - 1); }
+      g.append(halo, c, t, n); svg.appendChild(g);
+      nodes.push([halo, c]); labels.push([t, n]);
+    });
+    rider = document.createElementNS(NS, 'g');
+    rider.innerHTML = '<circle r="13" fill="rgba(197,211,247,.25)"></circle><circle r="5" fill="#fff"></circle>';
+    svg.appendChild(rider);
+    map.replaceChildren(svg);
+    lastCirc = -1;
+  };
+  let lastCirc = -1;
+  const renderCirc = (p) => {
+    const u = range(p, 0.06, 0.9) * legs.length; // 0 → 9 trechos
+    const active = clamp(Math.floor(u), 0, legs.length - 1);
+    legs.forEach((path, i) => {
+      const k = easeOut(clamp(u - i));
+      path.setAttribute('stroke-dashoffset', String(1 - k));
+      if (i === active) { const pt = path.getPointAtLength(path.getTotalLength() * k); rider.setAttribute('transform', `translate(${pt.x} ${pt.y})`); }
+    });
+    const lit = clamp(Math.floor(u + 0.02) + 1, 1, 10);
+    nodes.forEach(([h, c], i) => { const on = i < lit; c.setAttribute('fill', on ? '#C5D3F7' : 'rgba(255,255,255,.22)'); h.setAttribute('opacity', on ? '1' : '0'); });
+    labels.forEach(([t, n], i) => { const on = i < lit; t.style.opacity = on ? '1' : '.32'; n.style.opacity = on ? '1' : '.32'; });
+    cTel.textContent = String(lit).padStart(2, '0') + '/10';
+    cTur.textContent = '+' + fmt(easeOut(clamp(u / legs.length)) * 79800);
+  };
+  build();
+  addEventListener('resize', () => { const before = mode; build(); if (mode !== before) renderCirc(lastP); });
+  let lastP = 0;
+  drive(circS, (p) => { lastP = p; renderCirc(p); });
+  renderCirc(0);
+})();
+</script>
+</body>
+</html>
