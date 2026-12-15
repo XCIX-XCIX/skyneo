@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área da equipe · SkyNEO</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800;900&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Lexend:wght@500&family=Playfair+Display:wght@800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EDEFF5,#070B1F);--ink:light-dark(#070B1F,#EDEFF5);--card:light-dark(#FFFFFF,#111733);--line:light-dark(#D3D8E6,#24305C);--mute:light-dark(#4A5275,#A9B3D6);--sky:#8EA8E8;--deep:#3552A8;--hi:#C5D3F7;--ink0:#070B1F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.wm{display:inline-flex;align-items:center;gap:.1em;font-family:Lexend,sans-serif;font-weight:500;letter-spacing:.03em;line-height:1;white-space:nowrap}
+.wm svg{height:.74em;width:auto;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="deslogado">
+
+<style>
+.top{background:var(--sky);color:var(--ink0)}
+.top .in{max-width:1400px;margin:0 auto;padding:18px 20px 22px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px;justify-content:space-between}
+.top .wm{font-size:26px}
+.top h1{font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-.02em;margin-top:8px}
+.top h1 em{font-family:"Instrument Serif",serif;font-weight:400}
+.top p{margin:0;font-size:16px}
+.usr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.usr .btn{border-color:rgba(7,11,31,.35);color:#070B1F}
+</style>
+<header class="top"><div class="in">
+  <div><a href="/" aria-label="Site da SkyNEO" style="color:inherit"><span class="wm" id="topWm">SKYNEO</span></a><h1>Área da <em>equipe</em></h1></div>
+  <div class="usr"><p id="quem"></p><button class="btn ghost" type="button" id="sair">Sair</button></div>
+</div></header>
+
+<style>
+.tabs{background:var(--sky);border-bottom:1px solid rgba(7,11,31,.15)}
+.tabs .in{max-width:1400px;margin:0 auto;padding:0 20px;display:flex;gap:4px}
+.tabs a{min-height:48px;display:flex;align-items:center;padding:0 20px;border-radius:12px 12px 0 0;color:#070B1F;text-decoration:none;font-weight:800;font-size:17px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline:3px solid var(--deep);outline-offset:-3px}
+body[data-t=p] [data-tab=v],body[data-t=v] [data-tab=p],body[data-t=p] [data-tab=h],body[data-t=v] [data-tab=h],body[data-t=h] main.app,body.deslogado .tabs,body.deslogado main.app,body.deslogado .hist,body.deslogado .usr,body:not(.adm) .adm,body[data-c=r] .oh,body[data-c=c] .nc{display:none!important}
+body[data-t=p] .prev{position:static}
+</style>
+<nav class="tabs" aria-label="Ferramentas"><div class="in"><a href="#propostas" id="tabP">Propostas</a><a href="#videos" id="tabV">Vídeos</a><a href="#historico" id="tabH">Histórico</a></div></nav>
+
+<style>
+.app{max-width:1400px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:940px){.app{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:16px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin:0;display:grid;gap:12px}
+legend{font-weight:800;font-size:18px;padding:0 6px}
+details.fs{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px}
+details.fs summary{font-weight:800;font-size:18px;cursor:pointer;min-height:32px}
+details.fs .in{display:grid;gap:12px;padding-top:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+label span{color:var(--ink);font-weight:600}
+input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:84px;resize:vertical;line-height:1.4}
+input[type=color]{padding:4px;height:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.btn{min-height:44px;padding:10px 16px;border-radius:999px;border:0;font-weight:800;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.sky{background:var(--sky);color:var(--ink0)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.55;cursor:progress}
+.note{font-size:13px;color:var(--mute);margin:0}
+.ai{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.txt{display:grid;gap:10px;border:1px dashed var(--line);border-radius:12px;padding:12px}
+.logo-row{display:flex;gap:10px;align-items:center}
+.logo-row img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.thumbs figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:2/3}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs b{position:absolute;left:6px;top:6px;background:#070B1F;color:#fff;font-size:12px;border-radius:99px;padding:1px 7px}
+.thumbs .ctl{position:absolute;right:4px;bottom:4px;display:flex;gap:4px}
+.thumbs .ctl button{width:32px;height:32px;border-radius:99px;border:0;background:#fff;color:#070B1F;font-weight:800;cursor:pointer}
+</style>
+<main class="app">
+<form id="f" autocomplete="off">
+  <fieldset data-tab="p">
+    <legend>Circuito</legend>
+    <label><span>Circuito da proposta</span><select id="circ"><option value="h">Hotéis · Circuito SkyNEO Hospitality</option><option value="r">Restaurantes · Circuito de Restaurantes</option><option value="c">Hotéis + Restaurantes · os dois circuitos</option></select></label>
+    <p class="note" id="circNote"></p>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Marca da proposta</legend>
+    <p class="note">Preenchido com um exemplo fictício para mostrar o resultado.</p>
+    <label><span>Nome da marca</span><input id="marca" value="Café Atlântico"></label>
+    <label><span>Segmento</span><input id="segmento" value="Cafeteria e confeitaria na Avenida Atlântica"></label>
+    <label><span>Sobre a marca (opcional)</span><textarea id="sobre">Café especial, doces da casa e brunch aos fins de semana. Fica a duas quadras da praia.</textarea></label>
+    <div class="txt">
+      <label><span>Texto pronto por segmento</span><select id="segP"><option value="">Escolha um segmento…</option></select></label>
+      <div class="ai"><button class="btn sky" type="button" id="pedP">Copiar pedido para a IA</button><span class="note" id="aiMsg">Para um texto sob medida: cole o pedido no Claude ou no ChatGPT e traga a resposta para cá.</span></div>
+      <label><span>Resposta da IA</span><textarea id="respP" placeholder="Cole aqui a resposta inteira da IA" style="min-height:70px"></textarea></label>
+      <div class="ai"><button class="btn ghost" type="button" id="usarP">Usar a resposta</button><span class="note">Preenche o argumento e as ideias de uso.</span></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Anúncio na capa</legend>
+    <p class="note">Envie a arte vertical da marca, se houver. Sem imagem, a capa mostra o espaço reservado com o nome da marca, como no modelo.</p>
+    <label><span>Imagem do anúncio (opcional)</span><input id="capa" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <div class="logo-row" id="capRow" hidden><img id="capPrev" alt="Imagem da capa" style="width:44px;height:132px;object-fit:cover"><button class="btn ghost" type="button" id="capX">Tirar imagem</button></div>
+  </fieldset>
+
+  <fieldset data-tab="v">
+    <legend>Marca do vídeo</legend>
+    <p class="note">Preenchido com um exemplo fictício para mostrar o resultado.</p>
+    <label><span>Nome da marca</span><input id="vMarca" value="Café Atlântico"></label>
+    <label><span>Segmento</span><input id="vSegmento" value="Cafeteria e confeitaria na Avenida Atlântica"></label>
+    <label><span>Sobre a marca (opcional)</span><textarea id="vSobre">Café especial, doces da casa e brunch aos fins de semana. Fica a duas quadras da praia.</textarea></label>
+    <div class="txt">
+      <label><span>Texto pronto por segmento</span><select id="segV"><option value="">Escolha um segmento…</option></select></label>
+      <div class="ai"><button class="btn sky" type="button" id="pedV">Copiar pedido para a IA</button><span class="note" id="aiMsgV">Para um texto sob medida: cole o pedido no Claude ou no ChatGPT e traga a resposta para cá.</span></div>
+      <label><span>Resposta da IA</span><textarea id="respV" placeholder="Cole aqui a resposta inteira da IA" style="min-height:70px"></textarea></label>
+      <div class="ai"><button class="btn ghost" type="button" id="usarV">Usar a resposta</button><span class="note">Preenche as faixas, a frase, a palavra de impacto e a chamada.</span></div>
+    </div>
+    <div class="row2">
+      <label><span>Cor principal</span><input id="cor" type="color" value="#4A2C1F"></label>
+      <label><span>Cor de destaque</span><input id="cor2" type="color" value="#E8743B"></label>
+    </div>
+    <label><span>Logo</span><input id="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+    <div class="logo-row" id="logoRow" hidden><img id="logoPrev" alt="Logo enviado"><button class="btn ghost" type="button" id="logoX">Tirar logo</button></div>
+    <div class="row2">
+      <label><span>Link do QR code</span><input id="link" type="url" value="https://instagram.com/" placeholder="https://"></label>
+      <label><span>@ da marca</span><input id="instaMarca" value="@cafeatlantico" placeholder="@marca"></label>
+    </div>
+  </fieldset>
+
+  <fieldset data-tab="v">
+    <legend>Vídeo do totem</legend>
+    <label><span>Fotos (até 6)</span><input id="fotos" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+    <p class="note" id="fotosNote">Sem fotos, o vídeo usa uma imagem de exemplo. A 1ª foto abre o vídeo, a 2ª fica sob a frase, a 3ª com a palavra de impacto e a 4ª no fechamento.</p>
+    <div class="thumbs" id="thumbs"></div>
+    <label><span>Título em faixas (uma por linha, até 3)</span><textarea id="faixas">Seu café
+da manhã
+continua aqui</textarea></label>
+    <label><span>Frase</span><input id="frase" value="Brunch, doces da casa e café especial a duas quadras do hotel"></label>
+    <div class="row2">
+      <label><span>Palavra de impacto</span><input id="impacto" value="humm…"></label>
+      <label><span>Chamada</span><input id="chamada" value="10% para hóspedes"></label>
+    </div>
+    <div class="row3">
+      <label><span>Letra</span><select id="estilo"><option value="classica">Clássica</option><option value="moderna">Moderna</option></select></label>
+      <label><span>Duração</span><select id="dur"><option value="15">15 s</option><option value="10">10 s</option></select></label>
+      <label><span>Tamanho</span><select id="res"><option value="1">256 × 768</option><option value="3">768 × 2304</option></select></label>
+    </div>
+    <p class="note">256 × 768 é a resolução exata da tela do totem. 768 × 2304 é a mesma peça em alta, para apresentações.</p>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Texto da proposta</legend>
+    <label><span>Por que o público do circuito é o público da marca</span><textarea id="argumento">Quem se hospeda em Balneário Camboriú está de férias, longe de casa e procurando onde comer e passear. O lobby é o ponto de partida de cada saída, e o Café Atlântico está a poucos minutos a pé dos hotéis do circuito.</textarea></label>
+    <label><span>Ideias de uso (uma por linha)</span><textarea id="ideias">Café da manhã em destaque nas primeiras horas do dia
+Cupom de 10% para hóspedes pelo QR code
+Brunch de domingo nos fins de semana</textarea></label>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Pacotes</legend>
+    <p class="note">Valores do circuito escolhido. Deixe em branco o pacote que não existir nele.</p>
+    <div class="row2">
+      <label><span>Alta Temporada, por mês (R$)</span><input id="tempMes" type="number" min="0" step="1"></label>
+      <label><span>Meses</span><input id="tempN" type="number" min="1" max="12"></label>
+    </div>
+    <div class="row2">
+      <label><span>Período da temporada</span><input id="tempNome"></label>
+      <label><span>À vista, pagamento único (R$)</span><input id="vista" type="number" min="0" step="1"></label>
+    </div>
+    <div class="row2">
+      <label><span>Temporada estendida, por mês (R$)</span><input id="extMes" type="number" min="0" step="1"></label>
+      <label><span>Meses</span><input id="extN" type="number" min="1" max="12"></label>
+    </div>
+    <div class="row2">
+      <label><span>Anual, por mês (R$)</span><input id="anualMes" type="number" min="0" step="1"></label>
+      <label><span>Meses</span><input id="anualN" type="number" min="1" max="36"></label>
+    </div>
+    <label><span>Condições</span><input id="condicoes" value="Proposta válida por 15 dias."></label>
+    <div class="ai"><button class="btn ghost" type="button" id="restBtn">Voltar aos valores padrão</button><button class="btn ghost adm" type="button" id="padraoBtn">Salvar como padrão do circuito</button></div>
+    <p class="note adm">Como admin, "Salvar como padrão" muda os pacotes e números deste circuito para toda a equipe.</p>
+  </fieldset>
+
+  <fieldset data-tab="p" class="nc">
+    <legend>Locais e números do circuito</legend>
+    <div class="row2">
+      <label><span>Telas no circuito</span><input id="telas" type="number" min="1"></label>
+      <label><span>Exibições/hora por tela</span><input id="exh" type="number" min="1"></label>
+    </div>
+    <label><span>Como são as telas</span><input id="telasDesc"></label>
+    <label><span id="locLab">Hotéis (um por linha)</span><textarea id="hoteis" style="min-height:130px"></textarea></label>
+    <p class="note" id="locNote"></p>
+    <div class="row3">
+      <label><span>Horas/dia</span><input id="horas" type="number" min="1" max="24"></label>
+      <label><span>Dias/mês</span><input id="dias" type="number" min="1" max="31"></label>
+      <label><span>Segundos</span><input id="seg" type="number" min="5"></label>
+    </div>
+    <label><span>Máximo de anunciantes por tela</span><input id="maxAnun" type="number" min="1"></label>
+    <div class="oh" style="display:grid;gap:12px">
+      <p class="note">Hóspedes por mês em cada temporada, dias de estadia e passagens de cada hóspede pelo lobby por dia.</p>
+      <div class="row2">
+        <label><span>Alta (dez a mar)</span><input id="alcA" type="number" min="0"></label>
+        <label><span>Meia estação</span><input id="alcM" type="number" min="0"></label>
+      </div>
+      <div class="row3">
+        <label><span>Corporativo</span><input id="alcB" type="number" min="0"></label>
+        <label><span>Estadia (dias)</span><input id="estadia" type="number" min="1"></label>
+        <label><span>Passagens/dia</span><input id="pass" type="number" min="1"></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Quem envia</legend>
+    <label><span>Nome</span><input id="vendedor" placeholder="Seu nome"></label>
+    <div class="row2">
+      <label><span>WhatsApp</span><input id="whats" inputmode="tel" value="(47) 98815-6832"></label>
+      <label><span>E-mail</span><input id="email" type="email" placeholder="voce@skyneomidia.com.br"></label>
+    </div>
+    <label><span>Instagram da SkyNEO</span><input id="instaSky" value="Skyneomidia" placeholder="@skyneomidia"></label>
+  </fieldset>
+</form>
+
+<style>
+.prev{display:grid;gap:16px;position:sticky;top:12px}
+@media(max-width:940px){.prev{position:static}}
+.stage{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:end}
+@media(max-width:560px){.stage{grid-template-columns:minmax(0,1fr)}.stage .solo{max-width:200px;margin:0 auto}}
+.solo canvas{display:block;width:100%;aspect-ratio:1/3;border-radius:10px;background:#000}
+.player{display:flex;align-items:center;gap:10px}
+.player button{width:44px;height:44px;flex:none;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:900}
+.player input{flex:1;min-height:auto;padding:0;border:0;background:none;accent-color:var(--deep)}
+.player output{font:500 13px "JetBrains Mono",monospace;color:var(--mute);flex:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fit{width:100%;overflow:hidden;border-radius:12px;position:relative;background:#000}
+.fit>.sc{transform-origin:0 0;position:absolute;left:0;top:0}
+.fit.scene-fit{aspect-ratio:1200/760}
+.fit.page-fit{aspect-ratio:794/1123;border:1px solid var(--line);border-radius:8px}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.pages{grid-template-columns:minmax(0,1fr)}}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--deep)}
+#msg{font-size:14px;color:var(--mute);margin:0;min-height:1.4em}
+.out{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.out video{width:120px;max-height:300px;border-radius:8px;background:#000;flex:none}
+.out.wide video{width:260px}
+.out p{margin:0 0 10px;font-size:15px}
+.h{font-weight:800;font-size:18px;margin:6px 0 0}
+</style>
+<section class="prev" aria-label="Prévia">
+  <div data-tab="v" style="display:grid;gap:16px">
+  <div class="stage">
+    <div class="solo"><canvas id="adCv" width="512" height="1536" aria-label="Prévia do vídeo do anúncio"></canvas></div>
+    <div class="fit scene-fit" id="cenaFit"><div class="sc" id="cena"></div></div>
+  </div>
+  <div class="player"><button type="button" id="play" aria-label="Pausar">❚❚</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Posição no vídeo"><output id="tlab">0:00 / 0:15</output></div>
+  <div class="acts">
+    <button class="btn sky" type="button" id="vidBtn">Baixar vídeo do totem</button>
+    <button class="btn ghost" type="button" id="lobBtn">Baixar vídeo no lobby</button>
+    <button class="btn ghost" type="button" id="capBtn">Baixar quadro (PNG)</button>
+  </div>
+  <div class="bar" id="bar" hidden><i id="barI"></i></div>
+  </div>
+  <div class="acts" data-tab="p">
+    <button class="btn" type="button" id="pdfBtn">Baixar proposta A4</button>
+    <button class="btn ghost" type="button" id="txtBtn">Copiar texto para WhatsApp</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <div class="out" id="out" data-tab="v" hidden><video id="outV" controls playsinline muted loop></video><div><p id="outT"></p><button class="btn ghost" type="button" id="outSave">Salvar de novo</button></div></div>
+  <div class="pages" id="pages" data-tab="p"></div>
+</section>
+</main>
+
+<style>
+/* cena do lobby, 1200x760 */
+.scene{width:1200px;height:760px;position:relative;overflow:hidden;background:linear-gradient(180deg,#2a2520 0 70px,#dccdb6 70px,#cdb99c 578px);font-family:"Inter Tight",sans-serif}
+.s-light{position:absolute;left:0;right:0;top:64px;height:6px;background:#fff4da;box-shadow:0 0 50px 16px rgba(255,232,180,.5)}
+.s-slat{position:absolute;right:40px;top:70px;width:420px;height:508px;background:#6c4f37;display:flex;gap:6px}
+.s-slat i{width:16px;flex:none;background:#8d6b4b}
+.s-plant i{position:absolute;border-radius:50%}
+.s-plant b{position:absolute;left:58px;top:230px;width:74px;height:70px;background:#2f2822;border-radius:4px 4px 14px 14px}
+.s-floor{position:absolute;left:0;right:0;bottom:0;height:182px;background:linear-gradient(180deg,#a99d8c,#e7e0d4 22%,#d6cdbf)}
+.s-floor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 238px,rgba(120,105,85,.25) 238px 240px)}
+.s-desk{position:absolute;left:60px;bottom:150px;width:380px;height:176px;background:linear-gradient(#f2ece2,#d6ccbc);border-radius:6px;box-shadow:0 24px 40px rgba(40,30,20,.25)}
+.s-desk::before{content:"";position:absolute;left:-12px;right:-12px;top:-16px;height:18px;background:#3a2f25;border-radius:5px}
+.s-sign{position:absolute;left:150px;top:300px;font-family:"Instrument Serif",serif;font-style:italic;font-size:48px;color:#5a4836}
+.s-lamp{position:absolute;top:70px;width:2px;background:#2a2520}
+.s-lamp i{position:absolute;left:-26px;bottom:-30px;width:54px;height:34px;border-radius:27px 27px 6px 6px;background:#2f2822;box-shadow:0 26px 40px 10px rgba(255,226,170,.45)}
+.s-shadow{position:absolute;bottom:104px;height:34px;border-radius:50%;background:rgba(40,30,20,.35);filter:blur(10px)}
+.s-plant{position:absolute;right:110px;bottom:120px;width:190px;height:300px}
+.tt{position:absolute;display:flex;flex-direction:column;align-items:center}
+.tt-frame{background:#0c0e15;border-radius:18px;padding:12px}
+.tt-frame canvas,.tt-frame img{display:block;border-radius:6px;background:#000}
+.tt-base{width:58%;height:28px;background:linear-gradient(#1c2030,#0c0e15);border-radius:0 0 10px 10px}
+</style>
+
+<style>
+/* páginas A4, 794x1123 */
+.a4{width:794px;height:1123px;position:relative;overflow:hidden;padding:58px 58px 0;font-family:"Inter Tight",sans-serif;background:#070B1F;color:#EDEFF5}
+.a4.pa{background:#EDEFF5;color:#070B1F}
+.a4.sk{background:#8EA8E8;color:#070B1F}
+.a4 .ey{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8EA8E8}
+.a4.pa .ey{color:#3552A8}.a4.sk .ey{color:#070B1F}
+.a4 h1{font-size:60px;font-weight:900;letter-spacing:-.04em;line-height:.98;margin:10px 0 0}
+.a4 h1 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em;color:#8EA8E8}
+.a4.pa h1 em{color:#3552A8}.a4.sk h1 em{color:#070B1F}
+.a4 .lead{font-size:20px;line-height:1.4;margin:18px 0 0;max-width:660px}
+.a4 .ft{position:absolute;left:58px;right:58px;bottom:34px;padding-top:18px;border-top:1px solid rgba(142,168,232,.25);display:flex;justify-content:space-between;align-items:center}
+.a4.pa .ft{border-color:#C4CADB}
+.a4 .ft .wm{font-size:22px}
+.a4 .ft small{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em}
+.cv .wm.big{font-size:38px}
+.cv .ey{margin-top:56px}
+.cv h1{font-size:72px;margin-top:16px}
+.cv .lead{color:#C5D3F7}
+.cv .bt{position:absolute;left:0;right:58px;bottom:0;height:560px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:40px}
+.cv .tp{background:#000;display:flex;justify-content:center;align-items:flex-end}
+.cv .tp .tt{position:static}
+.cv .ph{background:#8EA8E8;color:#070B1F;border-radius:6px;padding:20px 16px 18px;display:flex;flex-direction:column}
+.cv .ph i{font:500 9px "JetBrains Mono",monospace;letter-spacing:.14em;font-style:normal}
+.cv .ph b{margin-top:auto;font-weight:900;letter-spacing:-.03em;line-height:.95;text-transform:uppercase;overflow-wrap:anywhere}
+.cv .ph em{font-family:"Instrument Serif",serif;font-size:34px;line-height:1}
+.cv .ph .wm{font-size:16px;margin-top:26px}
+.cv .tp .tt-frame{border-radius:16px 16px 0 0;padding:10px 10px 0;background:#1a1f30}
+.cv .st{align-self:end;padding-bottom:92px}
+.cv .st div{border-top:1px solid #24305C;padding:16px 0 14px}
+.cv .st b{display:block;font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.cv .st span{font-size:17px;color:#A9B3D6}
+.cv .who{position:absolute;right:58px;bottom:34px;font-size:14px;color:#A9B3D6;text-align:right}
+.pq .pt{margin-top:26px;border-top:1px solid #C4CADB;padding-top:20px}
+.pq h3{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.pq h3 i{font:500 13px "JetBrains Mono",monospace;color:#3552A8;font-style:normal;margin-right:16px;vertical-align:5px}
+.pq .pt p{margin:10px 0 0;font-size:16px;line-height:1.45;color:#24305C}
+.ci .lst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;margin-top:40px}
+.ci .lst p{margin:0;border-top:1px solid #24305C;padding:13px 0;font-size:22px;font-weight:800;letter-spacing:-.01em;display:flex;gap:16px;align-items:baseline}
+.ci .lst i{font:500 12px "JetBrains Mono",monospace;color:#8EA8E8;font-style:normal;width:22px}
+.ci .ss{position:absolute;left:58px;right:58px;bottom:122px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ci .ss div{border-top:2px solid #8EA8E8;padding-top:14px}
+.ci .ss i{display:block;font:500 10px/1.5 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#A9B3D6;font-style:normal}
+.ci .ss b{display:block;font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1;margin-top:12px}
+.ci .ss span{display:block;font-size:14px;line-height:1.4;color:#A9B3D6;margin-top:6px}
+.sz .rw{margin-top:26px}
+.sz .rw>div{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;border-top:1px solid #24305C;padding:18px 0}
+.sz .rw i{display:block;font:500 10px/1.5 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#8EA8E8;font-style:normal}
+.sz .rw b{display:block;font-size:40px;font-weight:900;letter-spacing:-.035em;line-height:1.05;margin-top:8px}
+.sz .rw span{font-size:14px;color:#A9B3D6}
+.sz .rw p{margin:0 0 8px;font-size:15px;line-height:1.45;color:#C5D3F7}
+.sz .fim{margin:0;border-top:1px solid #24305C;padding-top:18px;font-size:17px;line-height:1.45}
+.nu .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:24px 0;border-bottom:1px solid #C4CADB}
+.nu .g3 b{display:block;font-size:40px;font-weight:900;letter-spacing:-.035em;line-height:1}
+.nu .g3 span{display:block;margin-top:8px;font-size:15px;color:#4A5275;line-height:1.3}
+.ri .loc{margin-top:40px}
+.ri .loc>div{display:flex;gap:18px;border-top:1px solid #24305C;padding:20px 0}
+.ri .loc i{font:500 12px "JetBrains Mono",monospace;color:#8EA8E8;font-style:normal;width:22px;flex:none;padding-top:8px}
+.ri .loc b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.ri .loc span{display:block;font-size:18px;color:#A9B3D6;margin-top:6px;line-height:1.4}
+.ci .big{position:absolute;left:58px;right:58px;bottom:120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.ci .big div{border-top:2px solid #8EA8E8;padding-top:18px}
+.ci .big b{display:block;font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.ci .big span{font-size:19px;color:#A9B3D6}
+.fm .sp{margin-top:34px}
+.fm .sp div{border-top:1px solid #24305C;padding:14px 0 16px}
+.fm .sp i{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:#8EA8E8;font-style:normal;text-transform:uppercase}
+.fm .sp p{margin:6px 0 0;font-size:22px}
+.fm .lp{margin-top:34px;border-top:1px solid #24305C;padding-top:22px}
+.fm .lp .r{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:16px 20px;margin-top:12px;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.fm .lp .r small{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em}
+.fm .lp .r.a{background:#8EA8E8;color:#070B1F}.fm .lp .r.b{background:#EDEFF5;color:#070B1F}.fm .lp .r.c{background:#111733;border:1px solid #24305C}
+.fm .lp p{margin:16px 0 0;text-align:center;font-size:16px;color:#A9B3D6}
+.nu .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:40px;border-top:1px solid #C4CADB}
+.nu .g div{padding:22px 28px 24px 0;border-bottom:1px solid #C4CADB}
+.nu .g div:nth-child(even){padding-left:28px;border-left:1px solid #C4CADB}
+.nu .g b{display:block;font-size:76px;font-weight:900;letter-spacing:-.045em;line-height:1}
+.nu .g span{display:block;margin-top:14px;font-size:20px;color:#4A5275;line-height:1.3}
+.nu .g span strong{color:#070B1F}
+.nu .ob{margin:18px 0 0;font-size:15px;color:#4A5275;line-height:1.45}
+.nu .ob strong{color:#070B1F}
+.iv .pk{border-radius:16px;padding:24px 28px;margin-top:26px;background:#111733;border:1px solid #24305C}
+.iv .pk.best{background:#8EA8E8;color:#070B1F;border:0}
+.iv .pk .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.iv .pk .hd i{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;font-style:normal;text-transform:uppercase;opacity:.85}
+.iv .pk .hd em{font:500 10px "JetBrains Mono",monospace;letter-spacing:.12em;font-style:normal;background:#070B1F;color:#EDEFF5;border-radius:99px;padding:6px 12px}
+.iv .pk h3{font-size:28px;font-weight:600;margin-top:12px}
+.iv .pk b.v{display:block;font-size:58px;font-weight:900;letter-spacing:-.04em;line-height:1.05}
+.iv .pk p{margin:8px 0 0;font-size:18px;opacity:.85}
+.iv .pk .ln{display:flex;justify-content:space-between;border-top:1px solid rgba(142,168,232,.3);margin-top:18px;padding-top:14px;font-size:19px}
+.iv .pk.best .ln{border-color:rgba(7,11,31,.2)}
+.iv .cd{margin:18px 0 0;font-size:15px;color:#A9B3D6}
+.cp table{width:100%;border-collapse:collapse;margin-top:36px;font-size:18px}
+.cp th{text-align:right;font-weight:800;font-size:18px;padding:0 0 14px;line-height:1.2;vertical-align:bottom}
+.cp th:first-child,.cp td:first-child{text-align:left}
+.cp td{text-align:right;padding:15px 0;border-top:1px solid #C4CADB;color:#4A5275}
+.cp td:first-child{color:#4A5275}
+.cp tr.k td{font-weight:800;color:#070B1F;border-top:1px solid #070B1F}
+.cp tr.k td.lo{color:#3552A8}
+.cp .bx{margin-top:44px;background:#070B1F;color:#EDEFF5;border-radius:16px;padding:30px 32px}
+.cp .bx b{display:block;font-size:60px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#C5D3F7}
+.cp .bx p{margin:12px 0 0;font-size:21px;line-height:1.35}
+.cp .ob{margin:22px 0 0;font-size:15px;color:#4A5275}
+.px h1{font-size:66px}
+.px .id{margin-top:36px;border-top:1px solid rgba(7,11,31,.25);padding-top:20px}
+.px .id h3{font-size:22px;font-weight:800}
+.px .id p{margin:10px 0 0;font-size:18px;line-height:1.45}
+.px .id ul{margin:10px 0 0;padding:0;list-style:none}
+.px .id li{font-size:19px;padding:9px 0;border-bottom:1px solid rgba(7,11,31,.15)}
+.px .ct{position:absolute;left:58px;right:58px;bottom:150px;border-top:1px solid rgba(7,11,31,.25);padding-top:18px;display:grid;gap:6px;font-size:21px;font-weight:800}
+.px .ct small{font-weight:600;opacity:.7;font-size:15px}
+.px .wm.big{position:absolute;left:58px;bottom:56px;font-size:58px;color:#070B1F}
+</style>
+
+<style>
+.hist{max-width:1400px;margin:0 auto;padding:24px 20px 60px}
+.hist .hbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.hist h2{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.02em}
+.hist h2 em{font-family:"Instrument Serif",serif;font-weight:400}
+.hist input{max-width:360px}
+.hist table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+.hist th{text-align:left;font-weight:800;padding:12px;border-bottom:1px solid var(--line);font-size:14px}
+.hist td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.hist td .btn{min-height:40px;padding:8px 14px}
+.hist .vazio{padding:28px 12px;color:var(--mute)}
+@media(max-width:700px){.hist thead{display:none}.hist tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.hist td{display:flow-root;border:0;padding:3px 12px 3px 8.5em}.hist td::before{content:attr(data-l);float:left;width:8em;margin-left:-8em;color:var(--mute)}}
+.login{display:none;min-height:calc(100vh - 140px);place-items:center;padding:30px 20px}
+body.deslogado .login{display:grid}
+.login form{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
+.login h2{font-size:32px;font-weight:900;letter-spacing:-.02em}
+.login h2 em{font-family:"Instrument Serif",serif;font-weight:400}
+#lmsg{margin:0;min-height:1.4em;font-size:15px;color:var(--mute)}
+</style>
+<section class="login" aria-label="Entrar">
+  <form id="lf" autocomplete="on">
+    <h2>Entrar na <em>área da equipe</em></h2>
+    <p class="note">Acesso só para a equipe da SkyNEO. Esqueceu a senha? Peça à Eliane para criar uma nova.</p>
+    <label><span>E-mail</span><input id="le" type="email" autocomplete="username" required></label>
+    <label><span>Senha</span><input id="ls" type="password" autocomplete="current-password" required></label>
+    <button class="btn sky" type="submit" id="lb">Entrar</button>
+    <p id="lmsg" role="status"></p>
+  </form>
+</section>
+
+<section class="hist" data-tab="h" aria-label="Histórico de propostas">
+  <div class="hbar"><h2>Histórico de <em>propostas</em></h2><input id="busca" type="search" placeholder="Buscar por marca ou vendedor" aria-label="Buscar no histórico"></div>
+  <p class="note" id="histNote" style="margin-top:8px"></p>
+  <table id="histT"><thead><tr><th>Data</th><th>Marca</th><th>Circuito</th><th>Vendedor</th><th>Alta temporada</th><th>Anual</th><th></th></tr></thead><tbody></tbody></table>
+</section>
+
+<div id="render" style="position:fixed;left:0;top:0;z-index:998;pointer-events:none;visibility:hidden"></div>
+<div id="qrTmp" hidden></div>
+<style>.busy{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:800}</style>
+<div class="busy" id="busy" hidden>Montando o arquivo…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const F = ['marca','segmento','sobre','vMarca','vSegmento','vSobre','cor','cor2','link','instaMarca','faixas','frase','impacto','chamada','estilo','dur','res','argumento','ideias','tempMes','tempN','tempNome','vista','anualMes','anualN','condicoes','hoteis','telas','telasDesc','exh','horas','dias','seg','maxAnun','extMes','extN','estadia','alcA','alcM','alcB','pass','vendedor','whats','email','instaSky'];
+const KEY = 'skyneo-equipe-v1';
+const downloads = {save: async ({filename, data}) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000); }};
+const W0 = 256, H0 = 768;
+const A = {photos: [], sample: [], logo: null, qr: null};
+const CF = ['tempMes','tempN','tempNome','vista','extMes','extN','anualMes','anualN','hoteis','telas','telasDesc','exh','horas','dias','seg','maxAnun','estadia','alcA','alcM','alcB','pass'];
+const DEF = {h: {}, r: {}, c: {}}; // vem da tabela circuitos depois do login
+const CV = {h: null, r: null, c: null};
+let circ = 'h';
+let capSrc = '', tab = 'p', logoSrc = '', sb = null, eu = null, uid = null, TEXTOS = [], HIST = [], CUR = null, working = false, last = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int = (v, d) => { const n = parseFloat(v); return isFinite(n) ? n : d; };
+const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+const brl2 = (n, k) => 'R$ ' + n.toLocaleString('pt-BR', {minimumFractionDigits: k, maximumFractionDigits: k});
+const num = n => Math.round(n).toLocaleString('pt-BR');
+const hex = (v, d) => /^#[0-9a-f]{6}$/i.test(v) ? v : d;
+const rgb = h => [1,3,5].map(i => parseInt(h.substr(i,2),16));
+const lum = h => { const c = rgb(h).map(v => v/255).map(v => v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+const mix = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2,'0')).join('');
+const on = h => ratio(h, '#FFFFFF') >= ratio(h, '#070B1F') ? '#FFFFFF' : '#070B1F';
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = t => 1 - (1 - t) ** 3;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const hoje = () => { const d = new Date(); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); };
+const two = n => String(n).padStart(2, '0');
+
+const WMP = 'M0 0h16v100H0zM0 0h18l52 100H52zM54 0h16v100H54zM80 0h70v18H80zM80 41h70v18H80zM80 82h70v18H80z';
+const wm = (color, cls = '') => `<span class="wm ${cls}" style="color:${color}" role="img" aria-label="SkyNEO">SKY<svg viewBox="0 0 236 100" aria-hidden="true"><path d="${WMP}" fill="${color}"/><rect x="169" y="9" width="58" height="82" rx="14" fill="none" stroke="${color}" stroke-width="18"/></svg></span>`;
+$('topWm').outerHTML = wm('#070B1F');
+
+function nums(o) {
+  const x = {};
+  x.locL = String(o.hoteis || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 16).map(l => { const [a, ...b] = l.split('|'); return {nome: a.trim(), det: b.join('|').trim()}; });
+  x.hoteisL = x.locL.map(y => y.nome); x.nl = x.locL.length || 1;
+  x.n = Math.max(1, int(o.telas, x.nl)); x.telasDesc = String(o.telasDesc || '').trim();
+  x.exhN = int(o.exh, 15); x.horasN = int(o.horas, 20); x.diasN = int(o.dias, 30); x.segN = int(o.seg, 15); x.maxN = int(o.maxAnun, 10);
+  x.hCirc = x.exhN * x.n; x.dia = x.hCirc * x.horasN; x.mes = x.dia * x.diasN;
+  x.alcAN = int(o.alcA, 28100); x.alcMN = int(o.alcM, 21070); x.alcBN = int(o.alcB, 13890); x.estN = int(o.estadia, 5); x.passN = int(o.pass, 5);
+  x.imp = x.alcAN * x.estN * x.passN; x.uniA = x.alcAN * 4; x.uniAno = (x.alcAN + x.alcMN + x.alcBN) * 4;
+  return x;
+}
+function data() {
+  const d = {}; F.forEach(k => d[k] = $(k).value.trim());
+  d.c1 = hex(d.cor, '#4A2C1F'); d.c2 = hex(d.cor2, '#E8743B');
+  d.f1 = on(d.c1); d.f2 = on(d.c2);
+  d.panel = mix(d.c1, '#FFFFFF', .88);
+  d.dk = ratio(d.c1, d.panel) >= 4.5 ? d.c1 : ratio(mix(d.c1, '#000000', .5), d.panel) >= 4.5 ? mix(d.c1, '#000000', .5) : '#070B1F';
+  d.font = d.estilo === 'moderna' ? '"Inter Tight", sans-serif' : '"Playfair Display", serif';
+  d.D = d.dur === '10' ? 10 : 15;
+  d.faixasL = d.faixas.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
+  d.ideiasL = d.ideias.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
+  d.circ = circ;
+  if (circ === 'c') {
+    const H = d.H = nums({...DEF.h, ...(CV.h || {})}), R = d.R = nums({...DEF.r, ...(CV.r || {})});
+    Object.assign(d, H, {n: H.n + R.n, hCirc: H.hCirc + R.hCirc, dia: H.dia + R.dia, mes: H.mes + R.mes, nl: H.nl + R.nl, locL: [...H.locL, ...R.locL]});
+    d.hoteisL = d.locL.map(x => x.nome);
+  } else { Object.assign(d, nums(readCF())); d[circ === 'r' ? 'R' : 'H'] = nums(readCF()); }
+  const tm = int(d.tempMes, 0), tn = Math.max(1, int(d.tempN, 4)), vi = int(d.vista, 0), em = int(d.extMes, 0), en = Math.max(1, int(d.extN, 6)), am = int(d.anualMes, 0), an = Math.max(1, int(d.anualN, 12));
+  const ms = n => n + (n > 1 ? ' meses' : ' mês');
+  d.P = [
+    {nome: 'Temporada ' + tn + 'x', box: 'Pacote Alta Temporada', per: ms(tn), mes: brl(tm), total: tm * tn, ex: d.mes * tn},
+    em > 0 ? {nome: 'Temporada ' + en + 'x', box: 'Pacote Temporada de ' + ms(en), per: ms(en), mes: brl(em), total: em * en, ex: d.mes * en}
+      : vi > 0 ? {nome: 'Temporada à vista', box: 'Pacote Alta Temporada à vista', per: ms(tn), mes: 'único', total: vi, ex: d.mes * tn} : null,
+    {nome: 'Anual ' + an + 'x', box: 'Pacote Anual', per: ms(an), mes: brl(am), total: am * an, ex: d.mes * an}].filter(Boolean);
+  d.Pt = d.P[0]; d.Pa = d.P[d.P.length - 1];
+  d.P.forEach(p => { p.cpm = p.ex ? Math.floor(p.total / p.ex * 100000) / 100 : 0; p.un = p.ex ? Math.floor(p.total / p.ex * 1000) / 1000 : 0; });
+  d.vista = vi; const vp = tm * tn ? (1 - vi / (tm * tn)) * 100 : 0;
+  d.vLab = Math.round(vp) > 0 && Math.abs(vp - Math.round(vp)) < .05 ? `À vista (${Math.round(vp)}% de desconto)` : 'À vista, pagamento único';
+  Object.assign(d, {tm, tn, em, en, am, an});
+  d.lo = d.P.reduce((a, b, i) => b.cpm && b.cpm < d.P[a].cpm ? i : a, 0);
+  d.nomeM = d.marca || 'Sua marca'; d.vNome = d.vMarca || 'Sua marca';
+  return d;
+}
+
+/* ---------- vídeo: desenho em canvas, unidades de 256 x 768 ---------- */
+function rr(c, x, y, w, h, r) { r = Math.min(r, w/2, h/2); c.beginPath(); c.moveTo(x+r, y); c.arcTo(x+w, y, x+w, y+h, r); c.arcTo(x+w, y+h, x, y+h, r); c.arcTo(x, y+h, x, y, r); c.arcTo(x, y, x+w, y, r); c.closePath(); }
+function cover(c, img, x, y, w, h, z = 1, fx = .5, fy = .5) {
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  if (img) { const iw = img.width, ih = img.height, s = Math.max(w/iw, h/ih) * z, dw = iw*s, dh = ih*s; c.drawImage(img, x + (w-dw)*fx, y + (h-dh)*fy, dw, dh); }
+  else { c.fillStyle = '#333'; c.fillRect(x, y, w, h); }
+  c.restore();
+}
+function contain(c, img, x, y, w, h) { const s = Math.min(w/img.width, h/img.height), dw = img.width*s, dh = img.height*s; c.drawImage(img, x + (w-dw)/2, y + (h-dh)/2, dw, dh); }
+function wrap(c, text, maxW) {
+  const out = [];
+  String(text).split('\n').forEach(par => {
+    let line = '';
+    par.split(/\s+/).filter(Boolean).forEach(w => { const t = line ? line + ' ' + w : w; if (c.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; } });
+    if (line) out.push(line);
+  });
+  return out;
+}
+function fitText(c, text, maxW, maxL, s0, sMin, fn) {
+  let r;
+  for (let s = s0; s >= sMin; s--) { c.font = fn(s); const L = wrap(c, text, maxW); r = {lines: L.slice(0, maxL), size: s}; if (L.length <= maxL && L.every(l => c.measureText(l).width <= maxW)) return r; }
+  return r;
+}
+const sans = (s, w = 800) => `${w} ${s}px "Inter Tight", sans-serif`;
+const photo = k => { const P = A.photos.length ? A.photos : A.sample; return P[k % P.length]; };
+
+function sc0(c, lt, sd, d) {
+  cover(c, photo(0), 0, 0, W0, H0, 1.04 + .1 * (lt / sd));
+  const g = c.createLinearGradient(0, 0, 0, 320); g.addColorStop(0, 'rgba(0,0,0,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W0, 320);
+  const fn = s => `900 ${s}px ${d.font}`;
+  let size = 30, lines = [];
+  for (; size >= 14; size--) { c.font = fn(size); lines = d.faixasL.flatMap(l => wrap(c, l.toUpperCase(), 206)); if (lines.length <= 4 && lines.every(l => c.measureText(l).width <= 206)) break; }
+  lines = lines.slice(0, 4);
+  const h = Math.round(size * 1.45); let y = 30;
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  lines.forEach((ln, k) => {
+    const a = clamp((lt - .2 - .16 * k) / .5);
+    if (a > 0) {
+      c.font = fn(size); const pw = c.measureText(ln).width + size * 1.1, x = (W0 - pw) / 2 - (1 - ease(a)) * W0 * .7;
+      c.globalAlpha = Math.min(1, a * 1.6); c.fillStyle = d.c1; rr(c, x, y, pw, h, h / 2); c.fill();
+      c.fillStyle = d.f1; c.fillText(ln, x + pw / 2, y + h / 2 + size * .05);
+    }
+    y += h + 7;
+  });
+  c.globalAlpha = 1;
+  if (d.chamada) {
+    const a = clamp((lt - .35 - .16 * lines.length) / .45);
+    if (a > 0) {
+      const T = fitText(c, d.chamada.toUpperCase(), 196, 2, 18, 11, s => sans(s, 900));
+      const bh = T.lines.length * T.size * 1.15 + 18, by = y + 4 + (1 - ease(a)) * 14;
+      c.globalAlpha = a; c.fillStyle = d.c2; rr(c, 22, by, W0 - 44, bh, 10); c.fill();
+      c.fillStyle = d.f2; c.font = sans(T.size, 900);
+      T.lines.forEach((l, i) => c.fillText(l, W0 / 2, by + 9 + T.size * .6 + i * T.size * 1.15));
+      c.globalAlpha = 1;
+    }
+  }
+}
+function sc1(c, lt, sd, d) {
+  const top = Math.round(H0 * .47);
+  cover(c, photo(1), 0, top, W0, H0 - top, 1.18, .5, .15 + .7 * (lt / sd));
+  c.fillStyle = d.panel; c.fillRect(0, 0, W0, top);
+  const T = fitText(c, (d.frase || d.vNome).toUpperCase(), 216, 6, 34, 14, s => `900 ${s}px ${d.font}`);
+  const lh = T.size * 1.06, th = T.lines.length * lh, y0 = (top - th) / 2 - 8;
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `900 ${T.size}px ${d.font}`; c.fillStyle = d.dk;
+  T.lines.forEach((l, i) => { const a = clamp((lt - .15 - .1 * i) / .45); if (a <= 0) return; c.globalAlpha = a; c.fillText(l, W0 / 2, y0 + lh * i + lh / 2 + (1 - ease(a)) * 10); });
+  const a = clamp((lt - .5 - .1 * T.lines.length) / .5);
+  c.globalAlpha = 1; c.fillStyle = d.c2; const bw = 44 * ease(a); c.fillRect((W0 - bw) / 2, y0 + th + 12, bw, 4);
+}
+function sc2(c, lt, sd, d) {
+  cover(c, photo(2), 0, 0, W0, H0, 1.18 - .12 * (lt / sd));
+  if (!d.impacto) return;
+  const a = clamp((lt - .25) / .5), e = ease(a);
+  const g = c.createLinearGradient(0, H0/2 - 95, 0, H0/2 + 95);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.88)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.globalAlpha = a; c.fillStyle = g; c.fillRect(0, H0/2 - 95, W0, 190);
+  const T = fitText(c, d.impacto, 224, 2, 54, 20, s => `900 ${s}px ${d.font}`);
+  const lh = T.size * 1.05, sc = .85 + .15 * e;
+  c.save(); c.translate(W0/2, H0/2); c.scale(sc, sc);
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `900 ${T.size}px ${d.font}`; c.fillStyle = ratio(d.dk, '#FFFFFF') >= 4.5 ? d.dk : '#070B1F';
+  T.lines.forEach((l, i) => c.fillText(l, 0, (i - (T.lines.length - 1) / 2) * lh));
+  c.restore(); c.globalAlpha = 1;
+}
+function sc3(c, lt, sd, d) {
+  c.fillStyle = d.c1; c.fillRect(0, 0, W0, H0);
+  c.fillStyle = d.c2; c.beginPath(); c.moveTo(0, H0 - 150); c.lineTo(W0, H0 - 205); c.lineTo(W0, H0); c.lineTo(0, H0); c.closePath(); c.fill();
+  const a0 = ease(clamp(lt / .5));
+  c.globalAlpha = a0; c.textAlign = 'center'; c.textBaseline = 'middle';
+  if (A.logo) { c.save(); c.fillStyle = '#FFFFFF'; contain(c, A.logo, 33, 26 + (1 - a0) * 10, 190, 66); c.restore(); }
+  else { const T = fitText(c, d.vNome, 210, 2, 30, 14, s => `900 ${s}px ${d.font}`); c.font = `900 ${T.size}px ${d.font}`; c.fillStyle = d.f1; T.lines.forEach((l, i) => c.fillText(l, W0/2, 59 + (i - (T.lines.length - 1) / 2) * T.size * 1.05)); }
+  const a1 = ease(clamp((lt - .2) / .6)), cw = 204, ch = H0 - 408, cx = (W0 - cw) / 2, cy = 112;
+  c.globalAlpha = a1; c.save(); c.translate(W0/2, cy + ch/2); const s1 = .9 + .1 * a1; c.scale(s1, s1); c.translate(-W0/2, -(cy + ch/2));
+  rr(c, cx, cy, cw, ch, 14); c.save(); c.clip(); cover(c, photo(3), cx, cy, cw, ch, 1.12 - .08 * (lt / sd)); c.restore(); c.restore();
+  if (d.chamada) {
+    const a = ease(clamp((lt - .55) / .45)); c.globalAlpha = a;
+    const T = fitText(c, d.chamada, 196, 1, 19, 11, s => sans(s, 900)); c.font = sans(T.size, 900);
+    const pw = c.measureText(T.lines[0]).width + 34, ph = T.size * 2.1, py = cy + ch + 24 + (1 - a) * 10;
+    c.fillStyle = d.f1; rr(c, (W0 - pw) / 2, py, pw, ph, ph / 2); c.fill(); c.fillStyle = d.c1; c.fillText(T.lines[0], W0/2, py + ph/2 + 1);
+  }
+  const a2 = ease(clamp((lt - .8) / .45)); c.globalAlpha = a2;
+  let y = H0 - 188;
+  if (A.qr) { c.fillStyle = '#FFFFFF'; rr(c, W0/2 - 46, y, 92, 92, 8); c.fill(); c.drawImage(A.qr, W0/2 - 40, y + 6, 80, 80); y += 104; c.fillStyle = d.f2; c.font = sans(11, 800); c.fillText('Aponte a câmera', W0/2, y + 4); y += 20; }
+  if (d.instaMarca) { c.fillStyle = d.f2; c.font = sans(14, 800); c.fillText(d.instaMarca, W0/2, y + 6); }
+  c.globalAlpha = 1;
+}
+const SC = [sc0, sc1, sc2, sc3];
+function drawFrame(ctx, W, H, t, d) {
+  const u = W / W0, D = d.D, B = [0, .27, .54, .74, 1].map(x => x * D), TR = .45;
+  let i = 0; while (i < 3 && t >= B[i + 1]) i++;
+  const lt = t - B[i];
+  ctx.setTransform(u, 0, 0, H / H0, 0, 0);
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W0, H0);
+  if (i > 0 && lt < TR) {
+    const p = ease(lt / TR), pd = B[i] - B[i - 1];
+    ctx.save(); ctx.translate(0, -p * H0 * .3); SC[i - 1](ctx, pd, pd, d); ctx.restore();
+    ctx.save(); ctx.translate(0, (1 - p) * H0); ctx.beginPath(); ctx.rect(0, 0, W0, H0); ctx.clip(); SC[i](ctx, lt, B[i + 1] - B[i], d); ctx.restore();
+  } else SC[i](ctx, lt, B[i + 1] - B[i], d);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+}
+
+function makeSample(k) {
+  const c = document.createElement('canvas'); c.width = 900; c.height = 1200; const x = c.getContext('2d');
+  x.fillStyle = '#6b4630'; x.fillRect(0, 0, 900, 1200);
+  for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(${i % 2 ? '40,22,12' : '150,100,70'},.18)`; x.fillRect(0, i * 48 + (i * 13) % 17, 900, 3 + (i * 7) % 9); }
+  const cx = k ? 520 : 430, cy = k ? 560 : 640, s = k ? 1.35 : 1;
+  x.save(); x.translate(cx, cy); x.scale(s, s);
+  x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 50; x.shadowOffsetY = 24;
+  x.fillStyle = '#f3efe8'; x.beginPath(); x.arc(0, 0, 300, 0, 7); x.fill(); x.shadowColor = 'transparent';
+  x.fillStyle = '#e6dfd4'; x.beginPath(); x.arc(0, 0, 250, 0, 7); x.fill();
+  x.fillStyle = '#fbf8f3'; rr(x, 200, -40, 130, 80, 40); x.fill();
+  x.beginPath(); x.arc(0, 0, 215, 0, 7); x.fill();
+  const g = x.createRadialGradient(-30, -30, 20, 0, 0, 185); g.addColorStop(0, '#9a6236'); g.addColorStop(1, '#3d2214');
+  x.fillStyle = g; x.beginPath(); x.arc(0, 0, 182, 0, 7); x.fill();
+  x.fillStyle = '#ecd6b8'; x.beginPath(); x.arc(-42, -30, 52, 0, 7); x.arc(42, -30, 52, 0, 7); x.fill();
+  x.beginPath(); x.moveTo(-92, -14); x.lineTo(0, 100); x.lineTo(92, -14); x.closePath(); x.fill();
+  x.restore();
+  return c;
+}
+
+function makeQR() {
+  const url = $('link').value.trim(); A.qr = null;
+  if (window.QRCode && /^https?:\/\/\S+$/.test(url)) {
+    const t = $('qrTmp'); t.innerHTML = '';
+    try { new QRCode(t, {text: url, width: 256, height: 256, colorDark: '#070B1F', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M}); A.qr = t.querySelector('canvas'); } catch (e) {}
+  }
+}
+
+/* ---------- prévia ao vivo ---------- */
+const adCv = $('adCv'), adCtx = adCv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing = !reduce, tCur = 2.6, tBase = performance.now() - 2600;
+const mmss = s => Math.floor(s / 60) + ':' + two(Math.floor(s % 60));
+function paint() {
+  if (!CUR) return;
+  drawFrame(adCtx, adCv.width, adCv.height, tCur, CUR);
+  const lc = $('cena').querySelector('canvas');
+  if (lc) lc.getContext('2d').drawImage(adCv, 0, 0, lc.width, lc.height);
+  $('scrub').value = Math.round(tCur / CUR.D * 1000);
+  $('tlab').textContent = mmss(tCur) + ' / ' + mmss(CUR.D);
+}
+function tick(now) {
+  if (playing && !document.hidden && CUR && tab === 'v') { tCur = ((now - tBase) / 1000) % CUR.D; paint(); }
+  requestAnimationFrame(tick);
+}
+function setPlay(p) { playing = p; tBase = performance.now() - tCur * 1000; $('play').textContent = p ? '❚❚' : '▶'; $('play').setAttribute('aria-label', p ? 'Pausar' : 'Tocar'); if (!p) paint(); }
+$('play').addEventListener('click', () => setPlay(!playing));
+$('scrub').addEventListener('input', e => { tCur = e.target.value / 1000 * (CUR ? CUR.D : 15); setPlay(false); });
+
+/* ---------- cena do lobby ---------- */
+const LEAF = [[95,120,16,70,-8,'#3f6b45'],[60,150,14,62,-34,'#3f6b45'],[130,150,14,62,32,'#3f6b45'],[40,195,12,46,-58,'#3f6b45'],[150,195,12,46,56,'#3f6b45'],[110,105,10,56,14,'#2e5235'],[78,125,10,52,-22,'#2e5235']];
+const plant = `<div class="s-plant" aria-hidden="true"><b></b>${LEAF.map(([x, y, rx, ry, r, c]) => `<i style="left:${x - rx}px;top:${y - ry}px;width:${rx * 2}px;height:${ry * 2}px;transform:rotate(${r}deg);background:${c}"></i>`).join('')}</div>`;
+function scene(d) {
+  return `<div class="scene">
+    <div class="s-light"></div><div class="s-slat">${'<i></i>'.repeat(19)}</div><div class="s-floor"></div>
+    <div class="s-sign">Recepção</div>
+    <div class="s-lamp" style="left:170px;height:120px"><i></i></div><div class="s-lamp" style="left:330px;height:120px"><i></i></div>
+    <div class="s-desk"></div>
+    <div class="s-shadow" style="left:600px;width:300px"></div>
+    <div class="tt" style="left:640px;bottom:118px"><div class="tt-frame" style="box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 90px ${d.c1}88"><canvas width="340" height="1020" style="width:170px;height:510px"></canvas></div><div class="tt-base"></div></div>
+    ${plant}
+  </div>`;
+}
+
+/* ---------- proposta A4 ---------- */
+function poster(d) {
+  const c = document.createElement('canvas'); c.width = 384; c.height = 1152;
+  drawFrame(c.getContext('2d'), 384, 1152, d.D * .22, d);
+  return c.toDataURL('image/jpeg', .9);
+}
+const ft = (n, tot, dark) => `<div class="ft">${wm(dark ? '#EDEFF5' : '#070B1F')}<small>PROPOSTA COMERCIAL · ${two(n)}/${two(tot)}</small></div>`;
+const SAZ = [
+  ['Alta temporada', 'Dezembro a março', '90–100%', 'Perfil: famílias e turistas de lazer (SP, PR, RS e Mercosul) com alto ticket médio de consumo e estadia média de 4 a 7 dias.', 'Impacto na mídia: pico máximo de rotatividade e exposição em massa.'],
+  ['Média e feriados', 'Abr, jul, out e nov', '70–85%', 'Perfil: feriados prolongados, férias escolares de inverno e grandes eventos/congressos na cidade.', 'Impacto na mídia: público qualificado com alta disposição para gastronomia, compras e entretenimento.'],
+  ['Baixa temporada', 'Mai, jun, ago e set', '55–65%', 'Perfil: turismo corporativo, feiras de negócios e grupos da melhor idade (público com alta disponibilidade financeira e tempo livre). Momento ideal de promover o encantamento e entrar no radar para as férias de família.', 'Impacto na mídia: menor ruído publicitário na cidade e maior tempo de atenção no lobby.']];
+function capa(d) {
+  if (capSrc) return `<img src="${capSrc}" alt="" style="width:170px;height:510px;object-fit:cover">`;
+  const L = Math.max(4, ...d.nomeM.split(/\s+/).map(w => w.length)), fs = Math.max(16, Math.min(34, Math.floor(142 / (L * .64))));
+  return `<div class="ph" style="width:170px;height:510px"><i>ANÚNCIO · ${d.segN} S</i><b style="font-size:${fs}px">${d.marca ? esc(d.nomeM) : 'Sua marca'}</b><em>aqui</em>${wm('#070B1F')}</div>`;
+}
+const cols = (L, row) => { const h = Math.ceil(L.length / 2); return `<div>${L.slice(0, h).map((x, i) => row(x, i)).join('')}</div><div>${L.slice(h).map((x, i) => row(x, i + h)).join('')}</div>`; };
+
+function capaPg(d, post, ey, h1, lead, st) {
+  const M = esc(d.nomeM);
+  return `<section class="a4 cv">${wm('#EDEFF5', 'big')}
+  <div class="ey">${ey}</div>
+  <h1${d.circ === 'c' ? ' style="font-size:62px"' : ''}>${d.marca ? M : 'Sua marca'} ${h1}</h1>
+  <p class="lead">${lead}</p>
+  <div class="bt"><div class="tp"><div class="tt"><div class="tt-frame">${post}</div></div></div>
+  <div class="st">${st.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
+  <div class="who">${d.marca ? 'Preparada para ' + M : ''}${d.vendedor ? (d.marca ? ' por ' : 'Preparada por ') + esc(d.vendedor) : ''}${d.marca || d.vendedor ? ' · ' : ''}${hoje()}</div>
+</section>`;
+}
+function fmPg(d, n, tot, quarta, local, telasTxt) {
+  const M = esc(d.nomeM);
+  return `<section class="a4 fm"><div class="ey">Formato e exibição</div>
+  <h1>Como sua marca <em>aparece.</em></h1>
+  <div class="sp">
+    <div><i>Telas</i><p>${telasTxt || `<b>${d.n} ${d.circ === 'r' ? 'telas' : 'totens'}</b> ${esc(d.telasDesc)}`}</p></div>
+    <div><i>Inserção</i><p><b>${d.segN} segundos:</b> vídeo, animação ou arte</p></div>
+    <div><i>Exclusividade</i><p>No máximo <b>${d.maxN} anunciantes</b> por tela</p></div>
+    <div><i>${quarta[0]}</i><p>${quarta[1]}</p></div>
+  </div>
+  <div class="lp"><div class="ey">Dinâmica do loop</div>
+    <div class="r a">${d.marca ? M : 'Anunciante 1'}<small>${d.segN} S</small></div>
+    <div class="r b">${d.marca ? 'Outro anunciante' : 'Anunciante 2'}<small>${d.segN} S</small></div>
+    <div class="r c">Conteúdo do ${local}<small>${d.segN} S</small></div>
+    <p>Só 2 marcas por bloco: mais atenção do público e nenhuma poluição visual.</p></div>
+  ${ft(n, tot, 1)}</section>`;
+}
+function nuPg(d, n, tot, extra, est) {
+  return `<section class="a4 pa nu"><div class="ey">Números e alcance · por anunciante</div>
+  <h1>O que uma cota <em>entrega.</em></h1>
+  <div class="g">
+    <div><b>${num(d.exhN)}</b><span>exibições por hora <strong>em cada tela</strong></span></div>
+    <div><b>${num(d.hCirc)}</b><span>exibições por hora <strong>no circuito</strong></span></div>
+    <div><b>${num(d.dia)}</b><span>exibições <strong>por dia</strong></span></div>
+    <div><b>${num(d.mes)}</b><span>exibições <strong>por mês</strong></span></div>
+  </div>
+  ${extra}
+  <p class="ob"><strong>Estimativa:</strong> ${est}</p>
+  <p class="ob"><strong>Flexibilidade de criativo:</strong> o vídeo pode ser trocado durante a campanha (ex.: mudar de oferta de verão para campanha institucional em minutos, sem custo de impressão/lona).</p>
+  ${ft(n, tot)}</section>`;
+}
+function ivPg(d, n, tot, txtT, txtA) {
+  const T = d.Pt, A = d.Pa, eco = d.tm - d.am, pct = d.tm ? Math.round((1 - d.am / d.tm) * 100) : 0;
+  return `<section class="a4 iv"><div class="ey">Investimento</div>
+  <h1>Dois jeitos de <em>entrar</em> no circuito.</h1>
+  <div class="pk"><div class="hd"><i>${esc(d.tempNome)} · ${T.per}</i></div>
+    <h3>Pacote Alta Temporada</h3><b class="v">${d.tn}x ${brl(d.tm)}</b>
+    ${d.vista ? `<div class="ln"><span>${d.vLab}</span><b>${brl(d.vista)}</b></div>` : `<div class="ln"><span>Total</span><b>${brl(T.total)}</b></div>`}<p>${txtT}</p></div>
+  <div class="pk best"><div class="hd"><i>${A.per}</i>${d.lo === d.P.length - 1 ? '<em>MELHOR CUSTO-BENEFÍCIO</em>' : ''}</div>
+    <h3>Pacote Anual</h3><b class="v">${d.an}x ${brl(d.am)}</b>${eco > 0 ? `<p>${pct}% a menos por mês: ${brl(eco)} de economia</p>` : ''}
+    <div class="ln"><span>Total em ${A.per}</span><b>${brl(A.total)}</b></div><p>${txtA}</p></div>
+  ${d.condicoes ? `<p class="cd">${esc(d.condicoes)}</p>` : ''}
+  ${ft(n, tot, 1)}</section>`;
+}
+function cpPg(d, n, tot) {
+  const P = d.P, lo = P[d.lo];
+  return `<section class="a4 pa cp"><div class="ey">Comparativo</div>
+  <h1>Quanto custa cada <em>exibição.</em></h1>
+  <table><thead><tr><th></th>${P.map(p => `<th>${esc(p.nome)}</th>`).join('')}</tr></thead><tbody>
+    <tr><td>Período</td>${P.map(p => `<td>${p.per}</td>`).join('')}</tr>
+    <tr><td>Por mês</td>${P.map(p => `<td>${p.mes}</td>`).join('')}</tr>
+    <tr><td>Total</td>${P.map(p => `<td>${brl(p.total)}</td>`).join('')}</tr>
+    <tr><td>Exibições</td>${P.map(p => `<td>${num(p.ex)}</td>`).join('')}</tr>
+    <tr class="k"><td>Custo por mil exibições</td>${P.map((p, i) => `<td class="${i === d.lo ? 'lo' : ''}">${brl2(p.cpm, 2)}</td>`).join('')}</tr>
+  </tbody></table>
+  <div class="bx"><b>${brl2(lo.un, 3)}</b><p>é o custo de cada exibição no ${lo.box}, o menor entre as opções.</p></div>
+  <p class="ob">Base: ${num(d.mes)} exibições por mês por anunciante.</p>
+  ${ft(n, tot)}</section>`;
+}
+function pxPg(d, onde) {
+  const M = esc(d.nomeM);
+  return `<section class="a4 sk px"><div class="ey">Próximo passo</div>
+  <h1>O público que ${d.marca ? M : 'sua marca'} precisa <em>já está ${onde}.</em></h1>
+  <p class="lead">Escolha o pacote, envie a sua peça de ${d.segN} segundos e ${d.marca ? M : 'a sua marca'} entra no próximo loop do circuito. Vagas limitadas a ${d.maxN} anunciantes por tela.</p>
+  ${d.marca && (d.argumento || d.ideiasL.length) ? `<div class="id"><h3>Por que ${M}</h3>${d.argumento ? `<p>${esc(d.argumento)}</p>` : ''}${d.ideiasL.length ? `<ul>${d.ideiasL.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+  <div class="ct">${d.vendedor ? `<div>Fale com ${esc(d.vendedor)}</div>` : ''}${d.whats ? `<div>WhatsApp ${esc(d.whats)}</div>` : ''}${d.email ? `<div>${esc(d.email)}</div>` : ''}${d.instaSky ? `<div>${esc(d.instaSky)}</div>` : ''}</div>
+  ${wm('#070B1F', 'big')}</section>`;
+}
+
+const estH = H => `média de ${num(H.exhN)} exibições por hora em cada uma das ${H.n} telas, com ${num(H.horasN)} horas de operação por dia e ${num(H.diasN)} dias por mês.`;
+const impH = H => ` Impactos: ${num(H.alcAN)} hóspedes/mês na alta temporada × ${num(H.estN)} dias de estadia × ${num(H.passN)} passagens pelo lobby por dia.`;
+const g3 = H => `<div class="g3"><div><b>${num(H.imp)}</b><span>impactos por mês na alta temporada</span></div><div><b>${num(H.uniA)}</b><span>hóspedes únicos na alta temporada (dez a mar)</span></div><div><b>${num(H.uniAno)}</b><span>hóspedes únicos no ano (3 temporadas)</span></div></div>`;
+const hP2 = (n, t) => `<section class="a4 pa pq"><div class="ey">Por que o lobby</div>
+  <h1>A decisão de compra do turista acontece no <em>momento zero.</em></h1>
+  <p class="lead">Aqui é onde o espetáculo da sua marca começa, no momento certo, no exato momento de decisão do roteiro, garantindo a compra por impulso antes que ele saia da cidade ou gaste seu orçamento em outras atrações.</p>
+  <div class="pt"><h3><i>01</i>Público altamente qualificado e com alto poder de compra</h3><p>Quem se hospeda nos hotéis de Balneário Camboriú já investiu em viagem, estadia e está na cidade com orçamento disponível para consumir.</p><p>O anunciante fala diretamente com turistas de alto poder aquisitivo vindos de todo o Brasil (e do Mercosul) que buscam experiências, gastronomia, entretenimento e investimentos.</p></div>
+  <div class="pt"><h3><i>02</i>Atenção plena em momentos de espera e planejamento</h3><p>É no lobby do hotel que o espetáculo da sua marca começa, com o hóspede relaxado, receptivo e literalmente procurando o que fazer na cidade. A taxa de absorção da mensagem é muito superior.</p></div>
+  <div class="pt"><h3><i>03</i>Ocupação recorde</h3><p>Balneário Camboriú tem a maior taxa de ocupação hoteleira de Santa Catarina.</p></div>
+  ${ft(n, t)}</section>`;
+function hP3(H, n, t) {
+  const EST = [
+    ['Verão & alta temporada', 'Dez a mar · 4 meses', '95%', H.alcAN, 'lazer, famílias e turismo internacional.'],
+    ['Feriados & meia estação', 'Abr/jul/out/nov · 4 meses', '78%', H.alcMN, 'feriadões, férias de julho e eventos.'],
+    ['Corporativo & eventos', 'Mai/jun/ago/set · 4 meses', '60%', H.alcBN, 'congressos, feiras, negócios e melhor idade.']];
+  return `<section class="a4 ci"><div class="ey">O circuito${t > 9 ? ' de hotéis' : ''}</div>
+  <h1>${H.nl} hotéis. Um só <em>circuito.</em></h1>
+  <p class="lead" style="color:#C5D3F7">A vitrine da sua marca na recepção dos hotéis mais conceituados de Balneário Camboriú e região.</p>
+  <div class="lst">${cols(H.locL, (x, i) => `<p><i>${two(i + 1)}</i>${esc(x.nome)}</p>`)}</div>
+  <div class="ss">${EST.map(e => `<div><i>${e[0]}<br>${e[1]}</i><b>${e[2]}</b><span>de ocupação<br>Alcance: ${num(e[3])} pessoas/mês<br>Foco: ${e[4]}</span></div>`).join('')}</div>
+  ${ft(n, t, 1)}</section>`;
+}
+const hP4 = (n, t) => `<section class="a4 sz"><div class="ey">Sazonalidade</div>
+  <h1>Sazonalidade e fluxo <em>hoteleiro.</em></h1>
+  <p class="lead" style="color:#C5D3F7">Audiência contínua: alta ocupação o ano inteiro em Balneário Camboriú. Diferente de outros destinos de praia, Balneário Camboriú mantém fluxo hoteleiro ativo nos 12 meses do ano, garantindo visibilidade constante para a marca anunciante.</p>
+  <div class="rw">${SAZ.map(r => `<div><div><i>${r[0]}<br>${r[1]}</i><b>${r[2]}</b><span>de ocupação</span></div><div><p>${r[3]}</p><p>${r[4]}</p></div></div>`).join('')}</div>
+  <p class="fim">Média anual consolidada: ~75% de ocupação, gerando um fluxo contínuo de milhares de hóspedes únicos todos os meses nos pontos do circuito.</p>
+  ${ft(n, t, 1)}</section>`;
+const rP2 = (n, t) => `<section class="a4 pa pq"><div class="ey">Por que o restaurante</div>
+  <h1>Atenção total durante o <em>consumo.</em></h1>
+  <p class="lead">À mesa, o cliente está sem pressa, relaxado e olhando ao redor. Sua marca aparece para moradores e turistas em pontos de grande movimento gastronômico de Balneário Camboriú.</p>
+  <div class="pt"><h3><i>01</i>Polo gastronômico e turístico</h3><p>O Passeio San Miguel é um dos principais polos gastronômicos e turísticos da cidade. Um totem LED de alto impacto recebe quem chega no Passeio.</p></div>
+  <div class="pt"><h3><i>02</i>Alta retenção visual durante o consumo</h3><p>Na Pizzaria Bis, seis telas indoor acompanham o cliente durante toda a refeição.</p></div>
+  <div class="pt"><h3><i>03</i>Público qualificado</h3><p>O Restaurante Le Bistrot (antigo Paris) é um restaurante tradicional, com público qualificado. As telas ficam no salão e nos banheiros.</p></div>
+  ${ft(n, t)}</section>`;
+const rP3 = (R, n, t) => `<section class="a4 ci ri"><div class="ey">O circuito${t > 9 ? ' de restaurantes' : ''}</div>
+  <h1>${R.n} telas. Um só <em>circuito.</em></h1>
+  <p class="lead" style="color:#C5D3F7">Pontos de grande movimento gastronômico em Balneário Camboriú, para falar com quem mora e com quem visita a cidade.</p>
+  <div class="loc">${R.locL.map((x, i) => `<div><i>${two(i + 1)}</i><div><b>${esc(x.nome)}</b>${x.det ? `<span>${esc(x.det)}</span>` : ''}</div></div>`).join('')}</div>
+  <div class="big"><div><b>${R.n}</b><span>telas digitais</span></div><div><b>${R.nl}</b><span>pontos no circuito</span></div></div>
+  ${ft(n, t, 1)}</section>`;
+
+/* hotéis: 9 páginas */
+const pagesH = (d, post) => [
+  capaPg(d, post, 'Proposta comercial · mídia DOOH', 'no <em>lobby</em> dos melhores hotéis.', 'Circuito SkyNEO Hospitality: telas LED verticais na recepção dos maiores hotéis de Balneário Camboriú e região.', [[d.n, 'telas, uma em cada hotel'], ['1,90 m', 'de altura, na linha do olhar'], [d.segN + ' s', 'por inserção']]),
+  hP2(2, 9), hP3(d, 3, 9), hP4(4, 9),
+  fmPg(d, 5, 9, ['Resolução e proporção exata', 'Full HD Vertical 256 × 768 px'], 'hotel'),
+  nuPg(d, 6, 9, g3(d), estH(d) + impH(d)),
+  ivPg(d, 7, 9, 'Ideal para o pico de turistas na cidade.', 'Presença em feriados e datas comemorativas.'),
+  cpPg(d, 8, 9), pxPg(d, 'no lobby')];
+
+/* restaurantes: 8 páginas */
+const pagesR = (d, post) => [
+  capaPg(d, post, 'Proposta comercial · mídia DOOH · restaurantes', 'à <em>mesa</em> com moradores e turistas.', 'Circuito de Restaurantes SkyNEO: telas digitais em pontos gastronômicos de Balneário Camboriú, do Passeio San Miguel ao Le Bistrot.', [[d.n, 'telas digitais no circuito'], [d.segN + ' s', 'por inserção'], [d.maxN, 'anunciantes no máximo por tela']]),
+  rP2(2, 8), rP3(d, 3, 8),
+  fmPg(d, 4, 8, ['Frequência', `Média de <b>${num(d.exhN)} exibições por hora</b> em cada tela`], 'local'),
+  nuPg(d, 5, 8, '', estH(d)),
+  ivPg(d, 6, 8, 'Ideal para capturar o pico máximo de turistas e movimento na cidade.', 'Melhor custo-benefício para fortalecer a marca o ano inteiro, tanto com moradores quanto com turistas.'),
+  cpPg(d, 7, 8), pxPg(d, 'à mesa')];
+
+/* hotéis + restaurantes: 11 páginas */
+const pagesC = (d, post) => { const H = d.H, R = d.R, t = 11; return [
+  capaPg(d, post, 'Proposta comercial · mídia DOOH · hotéis e restaurantes', 'nos <em>hotéis</em> e restaurantes da cidade.', 'Do lobby dos hotéis à mesa dos restaurantes de Balneário Camboriú: sua marca fala com turistas e moradores o dia todo.', [[d.n, `telas: ${H.n} nos hotéis e ${R.n} nos restaurantes`], ['2', 'circuitos no mesmo plano'], [d.segN + ' s', 'por inserção']]),
+  hP2(2, t), hP3(H, 3, t), hP4(4, t), rP2(5, t), rP3(R, 6, t),
+  fmPg(d, 7, t, ['Resolução dos totens dos hotéis', 'Full HD Vertical 256 × 768 px'], 'local', `<b>${d.n} telas:</b> ${H.n} totens LED de 1,90 m nos hotéis e ${R.n} telas nos restaurantes (${esc(R.telasDesc.replace(/^digitais:\s*/, ''))})`),
+  nuPg(d, 8, t, g3(H), `nos hotéis, ${estH(H)} Nos restaurantes, ${estH(R)}${impH(H)}`),
+  ivPg(d, 9, t, 'Ideal para o pico de turistas na cidade, no lobby e à mesa.', 'Presença o ano inteiro, com turistas e moradores, nos dois circuitos.'),
+  cpPg(d, 10, t), pxPg(d, 'no lobby e à mesa')]; };
+const pages = (d, post) => d.circ === 'r' ? pagesR(d, post) : d.circ === 'c' ? pagesC(d, post) : pagesH(d, post);
+
+/* ---------- render ---------- */
+function fit(box) { const sc = box.firstElementChild; if (!sc || !sc.firstElementChild) return; sc.style.transform = `scale(${box.clientWidth / sc.firstElementChild.offsetWidth})`; }
+const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
+ro.observe($('cenaFit'));
+function render() {
+  CUR = data();
+  if (tCur > CUR.D) tCur = 0;
+  $('cena').innerHTML = scene(CUR); fit($('cenaFit'));
+  paint();
+  const P = $('pages'), ps = pages(CUR, capa(CUR));
+  if (P.children.length !== ps.length) { P.innerHTML = ps.map(() => '<div class="fit page-fit"><div class="sc"></div></div>').join(''); [...P.children].forEach(b => ro.observe(b)); }
+  ps.forEach((h, i) => { const b = P.children[i]; b.firstElementChild.innerHTML = h; fit(b); });
+  save();
+}
+
+function save() { try { const d = {}; F.forEach(k => { if (!CF.includes(k)) d[k] = $(k).value; }); d.circ = circ; d.logo = logoSrc.length < 1500000 ? logoSrc : ''; d.capa = capSrc.length < 1500000 ? capSrc : ''; localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+const readCF = () => Object.fromEntries(CF.map(k => [k, $(k).value]));
+const writeCF = o => CF.forEach(k => { $(k).value = o[k] ?? ''; });
+function applyCirc() {
+  document.body.dataset.c = circ; $('circ').value = circ;
+  $('locLab').textContent = circ === 'r' ? 'Locais (nome | detalhe, um por linha)' : 'Hotéis (um por linha)';
+  $('locNote').textContent = circ === 'r' ? 'Antes da barra vai o nome do local; depois dela, as telas que ele tem.' : 'Um hotel por linha, na ordem em que aparecem na proposta.';
+  $('circNote').textContent = circ === 'r' ? 'Passeio San Miguel, Pizzaria Bis e Le Bistrot. Proposta de 8 páginas.' : circ === 'c' ? 'Os dois circuitos numa proposta de 11 páginas. Locais e números vêm de cada circuito: para mudar, ajuste em Hotéis ou em Restaurantes. Aqui ficam só os pacotes do combo.' : 'Hotéis de Balneário Camboriú e região. Proposta de 9 páginas, no modelo do Canva.';
+}
+$('circ').addEventListener('change', e => { CV[circ] = readCF(); circ = ['r', 'c'].includes(e.target.value) ? e.target.value : 'h'; writeCF(Object.assign({}, DEF[circ], CV[circ] || {})); applyCirc(); render(); });
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (d) {
+      F.forEach(k => { if (!CF.includes(k) && d[k] != null) $(k).value = d[k]; });
+      if (typeof d.logo === 'string' && d.logo.startsWith('data:image/')) setLogo(d.logo);
+      if (typeof d.capa === 'string' && d.capa.startsWith('data:image/')) setCapa(d.capa);
+      circ = ['r', 'c'].includes(d.circ) ? d.circ : 'h';
+    }
+  } catch (e) {}
+  writeCF(Object.assign({}, DEF[circ], CV[circ] || {}));
+  applyCirc();
+}
+
+function setCapa(src) { capSrc = src; $('capRow').hidden = !src; if (src) $('capPrev').src = src; else $('capPrev').removeAttribute('src'); }
+function setLogo(src) {
+  logoSrc = src; $('logoRow').hidden = !src; A.logo = null;
+  if (!src) { $('logoPrev').removeAttribute('src'); return; }
+  $('logoPrev').src = src; const im = new Image(); im.onload = () => { A.logo = im; render(); }; im.src = src;
+}
+
+function thumbs() {
+  $('thumbs').innerHTML = A.photos.map((p, i) => `<figure><img src="${p.th}" alt="Foto ${i + 1}"><b>${i + 1}</b><span class="ctl">${i ? `<button type="button" data-a="l" data-i="${i}" aria-label="Mover foto ${i + 1} para antes">←</button>` : ''}<button type="button" data-a="x" data-i="${i}" aria-label="Tirar foto ${i + 1}">×</button></span></figure>`).join('');
+  $('fotosNote').textContent = A.photos.length ? `${A.photos.length} foto${A.photos.length > 1 ? 's' : ''}. A 1ª abre o vídeo, a 2ª fica sob a frase, a 3ª com a palavra de impacto e a 4ª no fechamento.` : 'Sem fotos, o vídeo usa uma imagem de exemplo. A 1ª foto abre o vídeo, a 2ª fica sob a frase, a 3ª com a palavra de impacto e a 4ª no fechamento.';
+}
+async function loadPhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const s = Math.min(1, 1500 / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const t = document.createElement('canvas'), ts = 180 / Math.max(c.width, c.height); t.width = Math.round(c.width * ts); t.height = Math.round(c.height * ts);
+    t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+    c.th = t.toDataURL('image/jpeg', .8); return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+$('fotos').addEventListener('change', async e => {
+  const files = [...e.target.files].slice(0, 6 - A.photos.length); let bad = 0;
+  for (const f of files) { try { A.photos.push(await loadPhoto(f)); } catch (er) { bad++; } }
+  e.target.value = ''; thumbs(); render();
+  msg(bad ? `${bad} arquivo${bad > 1 ? 's' : ''} não abriu. Use JPG, PNG ou WebP.` : '');
+});
+$('thumbs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i;
+  if (b.dataset.a === 'x') A.photos.splice(i, 1); else [A.photos[i - 1], A.photos[i]] = [A.photos[i], A.photos[i - 1]];
+  thumbs(); render();
+});
+
+let tm;
+$('f').addEventListener('input', e => { if (e.target.type === 'file') return; clearTimeout(tm); tm = setTimeout(() => { if (e.target.id === 'link') makeQR(); render(); }, 150); });
+$('f').addEventListener('submit', e => e.preventDefault());
+$('logo').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader(); r.onload = () => { if (String(r.result).startsWith('data:image/')) setLogo(r.result); }; r.readAsDataURL(file);
+});
+$('logoX').addEventListener('click', () => { setLogo(''); $('logo').value = ''; render(); });
+$('capa').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const c = document.createElement('canvas'); c.width = 384; c.height = 1152;
+    const s = Math.max(384 / im.naturalWidth, 1152 / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    c.getContext('2d').drawImage(im, (384 - w) / 2, (1152 - h) / 2, w, h);
+    setCapa(c.toDataURL('image/jpeg', .88)); render(); msg('');
+  } catch (er) { msg('Esse arquivo não abriu. Use JPG, PNG ou WebP.'); }
+  finally { URL.revokeObjectURL(url); e.target.value = ''; }
+});
+$('capX').addEventListener('click', () => { setCapa(''); render(); });
+
+function showTab() {
+  tab = location.hash === '#videos' ? 'v' : location.hash === '#historico' ? 'h' : 'p';
+  document.body.dataset.t = tab;
+  [['p', 'tabP'], ['v', 'tabV'], ['h', 'tabH']].forEach(([t, id]) => { if (t === tab) $(id).setAttribute('aria-current', 'page'); else $(id).removeAttribute('aria-current'); });
+  if (tab === 'h') carregarHist();
+  msg('');
+  requestAnimationFrame(() => { fit($('cenaFit')); [...$('pages').children].forEach(fit); paint(); });
+}
+addEventListener('hashchange', showTab);
+
+/* ---------- arquivos ---------- */
+const msg = t => $('msg').textContent = t;
+const prog = p => { $('bar').hidden = p == null; $('barI').style.width = Math.round((p || 0) * 100) + '%'; };
+const nome = (d, s, v) => ('SkyNEO - ' + (v ? d.vNome : d.nomeM) + (s ? ' - ' + s : '')).replace(/[^\p{L}\p{N} _.-]/gu, '').replace(/\s+/g, ' ').trim();
+async function shoot(html, w, h, scale) {
+  const R = $('render'); R.innerHTML = html; R.style.visibility = 'visible';
+  const root = R.firstElementChild, cvs = R.querySelector('canvas');
+  let rect = null;
+  if (cvs) { const a = root.getBoundingClientRect(), b = cvs.getBoundingClientRect(); rect = [(b.left - a.left) * scale, (b.top - a.top) * scale, b.width * scale, b.height * scale]; }
+  const c = await html2canvas(root, {scale, width: w, height: h, scrollX: 0, scrollY: 0, backgroundColor: '#000000', useCORS: true, logging: false});
+  R.style.visibility = 'hidden'; R.innerHTML = ''; c.rect = rect; return c;
+}
+async function busy(on) { $('busy').hidden = !on; if (on) { window.__y = window.scrollY; window.scrollTo(0, 0); await document.fonts.ready; } else window.scrollTo(0, window.__y || 0); }
+function lock(on) { working = on; ['vidBtn','lobBtn','capBtn','pdfBtn'].forEach(id => $(id).disabled = on); }
+
+async function encode(W, H, dur, fps, draw) {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  const N = Math.round(dur * fps);
+  if (window.VideoEncoder && window.VideoFrame && window.Mp4Muxer) {
+    const base = {width: W, height: H, bitrate: Math.max(2e6, Math.min(12e6, Math.round(W * H * fps * .3))), framerate: fps};
+    let cfg = null;
+    for (const codec of ['avc1.640033','avc1.4d0033','avc1.640028','avc1.4d0028','avc1.42e028','avc1.42e01f']) { try { const r = await VideoEncoder.isConfigSupported({...base, codec}); if (r.supported) { cfg = {...base, codec}; break; } } catch (e) {} }
+    if (cfg) {
+      const muxer = new Mp4Muxer.Muxer({target: new Mp4Muxer.ArrayBufferTarget(), video: {codec: 'avc', width: W, height: H, frameRate: fps}, fastStart: 'in-memory'});
+      let err = null;
+      const enc = new VideoEncoder({output: (ch, m) => muxer.addVideoChunk(ch, m), error: e => err = e});
+      enc.configure({...cfg, avc: {format: 'avc'}});
+      for (let i = 0; i < N; i++) {
+        if (err) throw err;
+        draw(ctx, W, H, i / fps);
+        const fr = new VideoFrame(cv, {timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps)});
+        enc.encode(fr, {keyFrame: i % fps === 0}); fr.close();
+        while (enc.encodeQueueSize > 6) await sleep(4);
+        if (i % 6 === 0) { prog(i / N); await sleep(0); }
+      }
+      await enc.flush(); if (err) throw err; muxer.finalize(); enc.close();
+      return {blob: new Blob([muxer.target.buffer], {type: 'video/mp4'}), ext: 'mp4'};
+    }
+  }
+  if (!window.MediaRecorder || !cv.captureStream) throw new Error('sem-video');
+  const mime = ['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(m => MediaRecorder.isTypeSupported(m));
+  if (!mime) throw new Error('sem-video');
+  draw(ctx, W, H, 0);
+  const st = cv.captureStream(fps), rec = new MediaRecorder(st, {mimeType: mime, videoBitsPerSecond: Math.max(2e6, Math.min(10e6, W * H * fps * .3))}), parts = [];
+  rec.ondataavailable = e => e.data.size && parts.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  rec.start(250); const t0 = performance.now();
+  await new Promise(res => { const f = () => { const t = (performance.now() - t0) / 1000; if (t >= dur) return res(); draw(ctx, W, H, t); prog(t / dur); requestAnimationFrame(f); }; f(); });
+  rec.stop(); await done; st.getTracks().forEach(t => t.stop());
+  return {blob: new Blob(parts, {type: mime.split(';')[0]}), ext: mime.includes('mp4') ? 'mp4' : 'webm'};
+}
+async function deliver(blob, filename, wide) {
+  last = {blob, filename};
+  const v = $('outV'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(blob); v.play().catch(() => {});
+  $('out').hidden = false; $('out').classList.toggle('wide', !!wide);
+  $('outT').textContent = filename + ' · ' + (blob.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
+  await saveLast();
+}
+async function saveLast() {
+  if (!last) return;
+  try { await downloads.save({filename: last.filename, data: last.blob}); msg('Arquivo salvo.'); }
+  catch (e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não deu para salvar agora. Tente de novo.'); }
+}
+$('outSave').addEventListener('click', saveLast);
+const videoErr = e => msg(e && e.message === 'sem-video' ? 'Este navegador não grava vídeo. Use o Chrome, o Edge ou o Safari atualizados.' : 'Não deu para gerar o vídeo agora. Tente de novo.');
+
+$('vidBtn').addEventListener('click', async () => {
+  if (working) return; lock(true); await document.fonts.ready;
+  const d = data(), k = d.res === '3' ? 3 : 1;
+  try {
+    msg('Gerando o vídeo…'); prog(0);
+    const r = await encode(256 * k, 768 * k, d.D, 30, (c, W, H, t) => drawFrame(c, W, H, t, d));
+    prog(null); await deliver(r.blob, nome(d, 'totem ' + (256 * k) + 'x' + (768 * k), 1) + '.' + r.ext);
+  } catch (e) { prog(null); videoErr(e); }
+  lock(false);
+});
+
+$('lobBtn').addEventListener('click', async () => {
+  if (working) return;
+  if (!window.html2canvas) { msg('A biblioteca de imagem não carregou. Recarregue a página.'); return; }
+  lock(true); const d = data(), k = 1.5;
+  try {
+    await busy(true); const bg = await shoot(scene(d), 1200, 760, k); await busy(false);
+    const [rx, ry, rw, rh] = bg.rect, ad = document.createElement('canvas'); ad.width = 400; ad.height = 1200; const ac = ad.getContext('2d');
+    msg('Gerando o vídeo no lobby…'); prog(0);
+    const r = await encode(1800, 1140, d.D, 30, (c, W, H, t) => {
+      c.drawImage(bg, 0, 0, W, H); drawFrame(ac, 400, 1200, t, d);
+      c.save(); rr(c, rx, ry, rw, rh, 6 * k); c.clip(); c.drawImage(ad, rx, ry, rw, rh); c.restore();
+    });
+    prog(null); await deliver(r.blob, nome(d, 'lobby', 1) + '.' + r.ext, true);
+  } catch (e) { await busy(false); prog(null); videoErr(e); }
+  lock(false);
+});
+
+$('pdfBtn').addEventListener('click', async () => {
+  if (working) return;
+  if (!window.html2canvas || !window.jspdf) { msg('As bibliotecas do PDF não carregaram. Recarregue a página.'); return; }
+  lock(true); const d = data(); await busy(true);
+  try {
+    const doc = new window.jspdf.jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4', compress: true});
+    const ps = pages(d, capa(d));
+    for (let i = 0; i < ps.length; i++) { const c = await shoot(ps[i], 794, 1123, 2); if (i) doc.addPage('a4', 'portrait'); doc.addImage(c.toDataURL('image/jpeg', .88), 'JPEG', 0, 0, 210, 297); }
+    const blob = doc.output('blob'); await busy(false);
+    await downloads.save({filename: nome(d, 'proposta A4') + '.pdf', data: blob});
+    msg(await registrar(d) ? 'PDF baixado e guardado no histórico.' : 'PDF baixado. Não deu para guardar no histórico agora.');
+  } catch (e) { await busy(false); msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não deu para salvar o PDF agora. Tente de novo.'); }
+  lock(false);
+});
+
+$('txtBtn').addEventListener('click', async () => {
+  const d = data(), P = d.P, R = d.circ === 'r';
+  const C = d.circ === 'c';
+  const onde = C ? `nas ${d.n} telas da SkyNEO em Balneário Camboriú: ${d.H.n} totens LED de 1,90 m nas recepções de ${d.H.nl} hotéis (${d.H.hoteisL.join(', ')}) e ${d.R.n} telas no Circuito de Restaurantes (${d.R.hoteisL.join(', ')}).` : R ? `nas ${d.n} telas digitais do Circuito de Restaurantes SkyNEO, em Balneário Camboriú: ${d.locL.map(x => x.nome + (x.det ? ' (' + x.det + ')' : '')).join('; ')}.` : `nas telas LED de 1,90 m das recepções de ${d.nl} hotéis de Balneário Camboriú e região: ${d.hoteisL.join(', ')}.`;
+  const t = [`*Proposta SkyNEO para ${d.nomeM}*`, '', `${d.nomeM} ${onde}`, '', d.argumento, '',
+    `${num(d.exhN)} exibições por hora em cada tela, ${num(d.dia)} por dia e ${num(d.mes)} por mês no circuito. Inserção de ${d.segN} segundos, no máximo ${d.maxN} anunciantes por tela.`, '',
+    R ? '' : `Nos hotéis, na alta temporada são ${num(d.imp)} impactos por mês e ${num(d.uniA)} hóspedes únicos de dezembro a março.`,
+    `*Pacote Alta Temporada* (${d.tempNome}): ${d.tn}x ${brl(d.tm)}, total ${brl(d.Pt.total)}.${d.vista ? ` ${d.vLab}: ${brl(d.vista)}.` : ''}`,
+    d.em > 0 ? `*Temporada de ${P[1].per}*: ${d.en}x ${brl(d.em)}, total ${brl(P[1].total)}.` : '',
+    `*Pacote Anual*: ${d.an}x ${brl(d.am)}, total ${brl(d.Pa.total)}. Custo por exibição: ${brl2(d.Pa.un, 3)}.`, d.condicoes, '',
+    [d.vendedor, d.whats, d.email, d.instaSky].filter(Boolean).join(' · ')].filter((x, k, a) => x !== '' || a[k - 1] !== '').join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  try { await navigator.clipboard.writeText(t); msg('Texto copiado.'); } catch (e) { msg('Não deu para copiar. Tente de novo.'); }
+});
+
+/* ---------- textos prontos e pedido para a IA (sem custo) ---------- */
+const lines = (r, k, id) => { const v = r[k]; if (Array.isArray(v)) $(id).value = v.filter(x => typeof x === 'string').slice(0, 3).join('\n'); else if (typeof v === 'string' && v.trim()) $(id).value = v.trim(); };
+const str = (r, ks) => ks.forEach(k => { if (typeof r[k] === 'string' && r[k].trim()) $(k).value = r[k].trim(); });
+const PUB = 'O público são hóspedes: turistas de todo o Brasil e do Mercosul, em clima de férias, longe de casa, procurando onde comer, comprar e passear. A alta temporada vai de dezembro a março.';
+const RESP = 'Responda só com o JSON, sem nenhum texto antes ou depois, neste formato:';
+function pedidoP(d) {
+  return `Você escreve propostas comerciais para a SkyNEO, empresa de mídia em telas digitais em Balneário Camboriú (SC). ${d.circ === 'c' ? `A proposta junta dois circuitos: totens LED de 1,90 m nas recepções de ${d.H.nl} hotéis, falando com turistas hospedados, e ${d.R.n} telas em restaurantes (${d.R.hoteisL.join(', ')}), falando com moradores e turistas à mesa. Fale do público dos dois circuitos.` : d.circ === 'r' ? `Este é o Circuito de Restaurantes: ${d.n} telas digitais em ${d.locL.map(x => x.nome).join(', ')}. O público são moradores e turistas à mesa, sem pressa, em pontos de grande movimento gastronômico.` : `Este é o circuito de hotéis: telas LED verticais de 1,90 m nas recepções de ${d.nl} hotéis da cidade e região. ${PUB}`}
+
+Marca: ${d.marca}
+Segmento: ${d.segmento}
+Sobre a marca: ${d.sobre || '(não informado)'}
+
+Escreva em português do Brasil, direto, sem emoji. Não invente preços, descontos, endereços, prêmios ou números da marca: use só o que foi informado acima.
+
+${RESP}
+{"argumento": "2 a 3 frases dizendo por que o público deste circuito é o público desta marca", "ideias": ["3 ideias curtas de como a marca pode usar as telas do circuito, cada uma com até 12 palavras"]}`;
+}
+function pedidoV(d) {
+  return `Você escreve anúncios para a SkyNEO, rede de telas digitais em hotéis e restaurantes de Balneário Camboriú (SC). ${PUB} O anúncio é um vídeo vertical de ${d.D} segundos em quatro cenas: 1) título em faixas sobre uma foto, 2) uma frase grande, 3) uma palavra de impacto sobre uma foto, 4) logo, chamada e QR code.
+
+Marca: ${d.vMarca}
+Segmento: ${d.vSegmento}
+Sobre a marca: ${d.vSobre || '(não informado)'}
+
+Escreva em português do Brasil, direto, sem emoji, sem exclamação em excesso. Não invente preços, descontos, endereços, prêmios ou números da marca: use só o que foi informado acima. Se não houver oferta informada, a chamada convida a conhecer, sem prometer desconto.
+
+${RESP}
+{"faixas": ["2 ou 3 pedaços curtos do título, cada um com até 3 palavras, que lidos em sequência formam uma frase"], "frase": "frase da cena 2, até 10 palavras", "impacto": "palavra ou expressão de impacto da cena 3, até 2 palavras, pode terminar com reticências", "chamada": "chamada curta, até 4 palavras"}`;
+}
+async function copiar(texto, out) {
+  try { await navigator.clipboard.writeText(texto); out.textContent = 'Pedido copiado. Cole no Claude ou no ChatGPT e traga a resposta para o campo abaixo.'; }
+  catch (e) { out.textContent = 'Não deu para copiar. Tente de novo.'; }
+}
+function lerJSON(t) {
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { const r = JSON.parse(t.slice(a, b + 1)); return r && typeof r === 'object' ? r : null; } catch (e) { return null; }
+}
+$('pedP').addEventListener('click', () => copiar(pedidoP(data()), $('aiMsg')));
+$('pedV').addEventListener('click', () => copiar(pedidoV(data()), $('aiMsgV')));
+$('usarP').addEventListener('click', () => {
+  const r = lerJSON($('respP').value);
+  if (!r) { $('aiMsg').textContent = 'Não reconheci a resposta. Cole a resposta inteira da IA, com as chaves { }.'; return; }
+  str(r, ['argumento']); lines(r, 'ideias', 'ideias'); $('respP').value = ''; render();
+  $('aiMsg').textContent = 'Pronto. Revise e ajuste o que quiser.';
+});
+$('usarV').addEventListener('click', () => {
+  const r = lerJSON($('respV').value);
+  if (!r) { $('aiMsgV').textContent = 'Não reconheci a resposta. Cole a resposta inteira da IA, com as chaves { }.'; return; }
+  str(r, ['frase', 'impacto', 'chamada']); lines(r, 'faixas', 'faixas'); $('respV').value = ''; render();
+  $('aiMsgV').textContent = 'Pronto. Revise e ajuste o que quiser.';
+});
+const comMarca = (t, m) => String(t || '').split('{marca}').join(m || 'a marca');
+function preencherSeg() {
+  const op = '<option value="">Escolha um segmento…</option>' + TEXTOS.map((t, i) => `<option value="${i}">${esc(t.segmento)}</option>`).join('');
+  $('segP').innerHTML = op; $('segV').innerHTML = op;
+}
+$('segP').addEventListener('change', e => {
+  const t = TEXTOS[e.target.value]; if (!t) return; const m = $('marca').value.trim();
+  if (t.argumento) $('argumento').value = comMarca(t.argumento, m);
+  if (t.ideias) $('ideias').value = comMarca(t.ideias, m);
+  e.target.value = ''; render(); $('aiMsg').textContent = `Texto de "${t.segmento}" aplicado. Revise e ajuste o que quiser.`;
+});
+$('segV').addEventListener('change', e => {
+  const t = TEXTOS[e.target.value]; if (!t) return; const m = $('vMarca').value.trim();
+  ['faixas', 'frase', 'impacto', 'chamada'].forEach(k => { if (t[k]) $(k).value = comMarca(t[k], m); });
+  e.target.value = ''; render(); $('aiMsgV').textContent = `Texto de "${t.segmento}" aplicado. Revise e ajuste o que quiser.`;
+});
+
+/* ---------- valores padrão dos circuitos ---------- */
+$('restBtn').addEventListener('click', () => { CV[circ] = null; writeCF(DEF[circ]); render(); msg('Valores padrão do circuito de volta.'); });
+$('padraoBtn').addEventListener('click', async () => {
+  if (!sb || !eu || eu.papel !== 'admin') return;
+  const dados = readCF(), b = $('padraoBtn'); b.disabled = true;
+  const {error} = await sb.from('circuitos').update({dados, atualizado_em: new Date().toISOString(), atualizado_por: uid}).eq('id', circ);
+  b.disabled = false;
+  if (error) { msg('Não deu para salvar o padrão. Tente de novo.'); return; }
+  DEF[circ] = dados; msg('Padrão do circuito salvo para toda a equipe.');
+});
+
+/* ---------- histórico ---------- */
+const NOMEC = {h: 'Hotéis', r: 'Restaurantes', c: 'Hotéis + Restaurantes'};
+const PCAMPOS = ['marca', 'segmento', 'sobre', 'argumento', 'ideias', 'condicoes', 'vendedor', 'whats', 'email', 'instaSky'];
+async function registrar(d) {
+  if (!sb || !uid) return false;
+  const dados = {circ, cf: readCF(), campos: Object.fromEntries(PCAMPOS.map(k => [k, $(k).value]))};
+  if (circ === 'c') { dados.h = {...DEF.h, ...(CV.h || {})}; dados.r = {...DEF.r, ...(CV.r || {})}; }
+  const resumo = {alta: `${d.tn}x ${brl(d.tm)}`, anual: `${d.an}x ${brl(d.am)}`, vista: d.vista ? brl(d.vista) : '', telas: d.n};
+  const {error} = await sb.from('propostas').insert({vendedor_id: uid, vendedor_nome: d.vendedor || (eu && eu.nome) || '', marca: d.nomeM, circuito: circ, resumo, dados});
+  if (!error && tab === 'h') carregarHist();
+  return !error;
+}
+async function carregarHist() {
+  if (!sb || !uid) return;
+  $('histNote').textContent = 'Carregando…';
+  const {data: rows, error} = await sb.from('propostas').select('id, criado_em, vendedor_nome, marca, circuito, resumo, dados').order('criado_em', {ascending: false}).limit(300);
+  if (error) { $('histNote').textContent = 'Não deu para carregar o histórico agora.'; return; }
+  HIST = rows || []; mostrarHist();
+}
+function mostrarHist() {
+  const q = $('busca').value.trim().toLowerCase();
+  const L = HIST.filter(p => !q || (p.marca || '').toLowerCase().includes(q) || (p.vendedor_nome || '').toLowerCase().includes(q));
+  $('histNote').textContent = (eu && eu.papel === 'admin' ? 'Todas as propostas da equipe. ' : 'As propostas que você gerou. ') + `${L.length} de ${HIST.length}.`;
+  const tb = $('histT').tBodies[0];
+  if (!L.length) { tb.innerHTML = `<tr><td colspan="7" class="vazio">${HIST.length ? 'Nada encontrado para essa busca.' : 'Nenhuma proposta ainda. Cada PDF baixado na aba Propostas entra aqui.'}</td></tr>`; return; }
+  tb.innerHTML = L.map(p => { const r = p.resumo || {}; return `<tr>
+    <td data-l="Data">${esc(new Date(p.criado_em).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}))}</td>
+    <td data-l="Marca"><b>${esc(p.marca)}</b></td>
+    <td data-l="Circuito">${esc(NOMEC[p.circuito] || p.circuito)}</td>
+    <td data-l="Vendedor">${esc(p.vendedor_nome || '')}</td>
+    <td data-l="Alta temporada">${esc(r.alta || '')}</td>
+    <td data-l="Anual">${esc(r.anual || '')}</td>
+    <td data-l=""><button class="btn ghost" type="button" data-id="${Number(p.id)}">Abrir</button></td></tr>`; }).join('');
+}
+$('busca').addEventListener('input', mostrarHist);
+$('histT').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  const p = HIST.find(x => String(x.id) === b.dataset.id); if (!p || !p.dados) return;
+  const D = p.dados;
+  if (D.campos) PCAMPOS.forEach(k => { if (D.campos[k] != null) $(k).value = D.campos[k]; });
+  circ = ['r', 'c'].includes(D.circ) ? D.circ : 'h';
+  CV[circ] = D.cf || null; if (circ === 'c') { CV.h = D.h || null; CV.r = D.r || null; }
+  writeCF(Object.assign({}, DEF[circ], CV[circ] || {})); applyCirc(); render();
+  location.hash = '#propostas'; msg(`Proposta de ${p.marca} aberta. Ajuste o que quiser e baixe de novo.`);
+});
+
+/* ---------- login ---------- */
+function sairTela(t) { document.body.classList.add('deslogado'); document.body.classList.remove('adm'); eu = null; uid = null; if (t != null) $('lmsg').textContent = t; }
+async function entrar(session) {
+  uid = session.user.id;
+  const {data: row, error} = await sb.from('equipe').select('nome, papel, whatsapp, email').eq('user_id', uid).maybeSingle();
+  if (error || !row) { await sb.auth.signOut(); sairTela(error ? 'Não deu para conferir o seu acesso. Tente de novo.' : 'Seu usuário ainda não está na equipe. Fale com a Eliane.'); return; }
+  eu = row;
+  const [c, t] = await Promise.all([sb.from('circuitos').select('id, dados'), sb.from('textos').select('*').order('ordem')]);
+  if (c.error) { sairTela('Não deu para carregar os pacotes. Tente de novo.'); return; }
+  (c.data || []).forEach(x => { if (DEF[x.id]) DEF[x.id] = x.dados || {}; });
+  TEXTOS = t.data || []; preencherSeg();
+  document.body.classList.remove('deslogado'); document.body.classList.toggle('adm', eu.papel === 'admin'); $('lmsg').textContent = '';
+  $('quem').textContent = (eu.nome || eu.email || '') + (eu.papel === 'admin' ? ' · admin' : '');
+  load();
+  if (!$('vendedor').value) $('vendedor').value = eu.nome || '';
+  if (eu.whatsapp && !$('whats').value) $('whats').value = eu.whatsapp;
+  makeQR(); thumbs(); render(); showTab();
+}
+function iniciarAuth() {
+  const C = window.SKYNEO_SUPABASE || {};
+  if (!C.url || !C.anonKey || !window.supabase) { sairTela('Área em configuração: o banco de dados da equipe ainda não foi ligado.'); $('lb').disabled = true; return; }
+  sb = window.supabase.createClient(C.url, C.anonKey);
+  sb.auth.getSession().then(({data: s}) => { if (s.session) entrar(s.session); else sairTela(''); });
+  sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') setTimeout(() => sairTela(null), 0); });
+}
+$('lf').addEventListener('submit', async e => {
+  e.preventDefault(); if (!sb) return;
+  const b = $('lb'); b.disabled = true; $('lmsg').textContent = 'Entrando…';
+  const {data: r, error} = await sb.auth.signInWithPassword({email: $('le').value.trim(), password: $('ls').value});
+  b.disabled = false;
+  if (error) { $('lmsg').textContent = /invalid/i.test(error.message) ? 'E-mail ou senha incorretos.' : 'Não deu para entrar agora. Tente de novo.'; return; }
+  $('ls').value = ''; entrar(r.session);
+});
+$('sair').addEventListener('click', async () => { if (sb) await sb.auth.signOut(); sairTela(''); });
+
+$('capBtn').addEventListener('click', async () => {
+  if (working) return;
+  lock(true); await document.fonts.ready; const d = data();
+  try {
+    const c = document.createElement('canvas'); c.width = 768; c.height = 2304; drawFrame(c.getContext('2d'), 768, 2304, d.D * .22, d);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    await downloads.save({filename: nome(d, 'quadro', 1) + '.png', data: blob}); msg('Quadro salvo. Se a mesma marca tiver proposta, envie em "Anúncio na capa".');
+  } catch (e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não deu para salvar agora. Tente de novo.'); }
+  lock(false);
+});
+
+A.sample = [makeSample(0), makeSample(1)];
+showTab(); load(); makeQR(); thumbs(); render(); setPlay(playing); requestAnimationFrame(tick);
+if (document.fonts) Promise.all(['900 40px "Playfair Display"', '900 40px "Inter Tight"', '800 40px "Inter Tight"'].map(f => document.fonts.load(f).catch(() => {}))).then(() => document.fonts.ready).then(() => render());
+
+iniciarAuth();
+}
+</script>
+</body>
+</html>
