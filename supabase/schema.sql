@@ -1,5 +1,8 @@
 -- SkyNEO · Área da equipe
 -- Rode este arquivo inteiro uma vez no SQL Editor do projeto Supabase da SkyNEO.
+-- Este arquivo fica num repositório público: não tem e-mails reais nem preços.
+-- Antes de rodar, troque ceo@exemplo.com pelo e-mail de quem será admin. Os pacotes entram com valor 0:
+-- o admin define os valores reais pelo site (Propostas > Pacotes > "Salvar como padrão do circuito").
 -- Cria: equipe (quem pode entrar), circuitos (pacotes e números), textos (textos prontos por segmento)
 -- e propostas (histórico). Tudo protegido por RLS: só quem está na tabela equipe lê; só admin altera.
 
@@ -67,7 +70,7 @@ begin
     new.id,
     coalesce(nullif(new.raw_user_meta_data ->> 'nome', ''), split_part(new.email, '@', 1)),
     new.email,
-    case when lower(new.email) = 'cellariuseliane@gmail.com' then 'admin' else 'vendedor' end
+    case when lower(new.email) = 'ceo@exemplo.com' then 'admin' else 'vendedor' end
   )
   on conflict (user_id) do nothing;
   return new;
@@ -81,7 +84,7 @@ create trigger ao_criar_usuario after insert on auth.users
 -- Usuários que já existiam antes deste arquivo
 insert into public.equipe (user_id, nome, email, papel)
 select id, split_part(email, '@', 1), email,
-       case when lower(email) = 'cellariuseliane@gmail.com' then 'admin' else 'vendedor' end
+       case when lower(email) = 'ceo@exemplo.com' then 'admin' else 'vendedor' end
 from auth.users
 on conflict (user_id) do nothing;
 
@@ -129,22 +132,22 @@ create policy "propostas: admin apaga" on public.propostas for delete to authent
 -- ---------- valores iniciais dos circuitos (o admin muda depois pelo site) ----------
 insert into public.circuitos (id, nome, dados) values
 ('h', 'Hotéis · Circuito SkyNEO Hospitality', '{
-  "tempMes": 10450, "tempN": 4, "tempNome": "Dezembro a março", "vista": 37620, "extMes": 7590, "extN": 6,
-  "anualMes": 6479, "anualN": 12,
+  "tempMes": 0, "tempN": 4, "tempNome": "Dezembro a março", "vista": 0, "extMes": 0, "extN": 6,
+  "anualMes": 0, "anualN": 12,
   "hoteis": "Hotel Sibara\nIlha da Madeira\nHotel dos Açores\nPlaza Camboriú\nHamburgo Palace\nMarambaia\nHilton Garden Inn\nD’Sintra\nSan Marino\nSanta Inn\nMercure",
   "telas": 11, "telasDesc": "LED verticais de 1,90 m de altura", "exh": 15, "horas": 20, "dias": 30, "seg": 15, "maxAnun": 10,
   "estadia": 5, "alcA": 28100, "alcM": 21070, "alcB": 13890, "pass": 5
 }'),
 ('r', 'Restaurantes · Circuito de Restaurantes', '{
-  "tempMes": 2800, "tempN": 4, "tempNome": "Dezembro a março", "vista": 10000, "extMes": "", "extN": 6,
-  "anualMes": 2200, "anualN": 12,
+  "tempMes": 0, "tempN": 4, "tempNome": "Dezembro a março", "vista": 0, "extMes": "", "extN": 6,
+  "anualMes": 0, "anualN": 12,
   "hoteis": "Passeio San Miguel | 1 totem LED de alto impacto na área de circulação, para quem chega no Passeio\nPizzaria Bis (Passeio San Miguel) | 6 telas indoor, com alta retenção visual durante o consumo\nRestaurante Le Bistrot (antigo Paris) | 3 telas: uma em cada banheiro e uma no salão",
   "telas": 10, "telasDesc": "digitais: 9 indoor e 1 totem LED", "exh": 15, "horas": 12, "dias": 30, "seg": 15, "maxAnun": 10,
   "estadia": "", "alcA": "", "alcM": "", "alcB": "", "pass": ""
 }'),
 ('c', 'Hotéis + Restaurantes', '{
-  "tempMes": 13250, "tempN": 4, "tempNome": "Dezembro a março", "vista": 47620, "extMes": "", "extN": 6,
-  "anualMes": 8679, "anualN": 12
+  "tempMes": 0, "tempN": 4, "tempNome": "Dezembro a março", "vista": 0, "extMes": "", "extN": 6,
+  "anualMes": 0, "anualN": 12
 }')
 on conflict (id) do nothing;
 

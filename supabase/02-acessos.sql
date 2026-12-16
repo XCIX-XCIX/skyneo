@@ -86,7 +86,8 @@ revoke execute on function public.so_liberados(), public.novo_membro(), public.s
 revoke execute on function public.sou_membro(), public.sou_admin(), public.ve_tudo(), public.reiniciar_senha(text) from public, anon;
 grant execute on function public.sou_membro(), public.sou_admin(), public.ve_tudo(), public.reiniciar_senha(text) to authenticated;
 
+-- Primeiro acesso: troque pelo e-mail e nome reais de quem será admin antes de rodar.
+-- Este arquivo é público: não deixe e-mails reais nele. Os outros acessos são liberados pelo site (aba Equipe).
 insert into public.acessos (email, nome, papel) values
-  ('cellariuseliane@gmail.com', 'Eliane Cellarius', 'admin'),
-  ('ricardosimasrichter@gmail.com', 'Ricardo Richter', 'gerente')
+  ('ceo@exemplo.com', 'Nome da CEO', 'admin')
 on conflict (email) do update set nome = excluded.nome, papel = excluded.papel;

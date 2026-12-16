@@ -25,6 +25,3 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke execute on function public.ocupacao() from public, anon;
 grant execute on function public.ocupacao() to authenticated;
-
--- 15/12/2026: Ricardo com o mesmo acesso da CEO
-update public.acessos set papel = 'admin' where email = 'ricardosimasrichter@gmail.com';
