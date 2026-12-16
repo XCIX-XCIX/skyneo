@@ -14,24 +14,26 @@ Login da equipe de vendas com os geradores de proposta (A4, circuitos de hotéis
 
 ### Configurar (uma vez)
 
-1. **Eliane** cria a conta em supabase.com com cellariuseliane@gmail.com, cria a organização "SkyNEO" (plano Free) e o projeto "skyneo" na região South America (São Paulo).
-2. No projeto, **SQL Editor > New query**: colar todo o `supabase/schema.sql` e clicar em Run.
-3. **Authentication > Sign In / Providers**: desligar "Allow new users to sign up" (ninguém se cadastra sozinho). Deixar o login por e-mail ligado.
-4. **Authentication > URL Configuration**: Site URL = `https://skyneomidia.com.br`.
-5. **Project Settings > API**: copiar a "Project URL" e a chave "anon public" para o `equipe/config.js`.
+Projeto Supabase "Skyneo" (organização SkyNeo, dona Eliane Cellarius), já configurado em 15/12/2026.
+
+1. **SQL Editor**: rodar `supabase/schema.sql` e depois `supabase/02-acessos.sql` (lista de e-mails liberados, papel de gerente).
+2. **Authentication > Sign In / Providers > Email**: cadastro ligado ("Allow new users to sign up") e **"Confirm email" desligado**. É seguro: o banco recusa qualquer conta cujo e-mail não esteja na lista de acessos.
+3. **Authentication > URL Configuration**: Site URL = `https://skyneomidia.com.br/equipe/`.
+4. `equipe/config.js`: Project URL e chave "anon public" (já preenchidos).
 
 ### Pôr alguém na equipe
 
-**Authentication > Users > Add user > Create new user**: e-mail, senha inicial e "Auto Confirm User" marcado. A pessoa entra como vendedora automaticamente (a Eliane entra como admin). Nenhum e-mail é enviado.
+Pelo próprio site, logada como admin: aba **Histórico > Acessos da equipe**, preencher nome, e-mail e papel e clicar em "Liberar acesso". A pessoa abre `skyneomidia.com.br/equipe/`, toca em **"Primeiro acesso? Crie sua senha"** e escolhe a senha dela. Ninguém mais vê essa senha.
 
-- Mudar o nome que aparece ou dar papel de admin: **Table Editor > equipe** (coluna `nome` e `papel` = `admin` ou `vendedor`).
-- Esqueceu a senha: em Users, abrir a pessoa e definir uma nova.
-- Tirar alguém da equipe: em Users, apagar o usuário.
+- Esqueceu a senha: "Liberar nova senha" na lista; a pessoa refaz o primeiro acesso.
+- Tirar alguém da equipe: "Tirar acesso" na lista (o acesso cai na hora).
+- Mudar papel ou nome: liberar de novo o mesmo e-mail com o papel ou nome novo.
 
 ### O que cada papel pode
 
 - **Vendedor**: usa os geradores, vê os pacotes e os textos prontos e vê só as próprias propostas no histórico.
-- **Admin**: tudo isso, vê o histórico da equipe inteira e muda os pacotes de cada circuito pelo botão "Salvar como padrão do circuito". Textos prontos novos: **Table Editor > textos** (`{marca}` vira o nome da marca).
+- **Gerente**: tudo isso e vê o histórico da equipe inteira.
+- **Admin**: tudo isso, muda os pacotes de cada circuito ("Salvar como padrão do circuito") e libera ou tira acessos. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
 
 ### Plano gratuito
 

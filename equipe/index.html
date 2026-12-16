@@ -424,6 +424,11 @@ Brunch de domingo nos fins de semana</textarea></label>
 .hist th{text-align:left;font-weight:800;padding:12px;border-bottom:1px solid var(--line);font-size:14px}
 .hist td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
 .hist td .btn{min-height:40px;padding:8px 14px}
+.hist .acf{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
+.hist .acf label{display:grid;gap:6px;flex:1 1 200px}
+.hist .acf input{max-width:none}
+.login .pa{display:none}
+.login.primeiro .pa{display:grid}
 .hist .vazio{padding:28px 12px;color:var(--mute)}
 @media(max-width:700px){.hist thead{display:none}.hist tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.hist td{display:flow-root;border:0;padding:3px 12px 3px 8.5em}.hist td::before{content:attr(data-l);float:left;width:8em;margin-left:-8em;color:var(--mute)}}
 .login{display:none;min-height:calc(100vh - 140px);place-items:center;padding:30px 20px}
@@ -435,11 +440,13 @@ body.deslogado .login{display:grid}
 </style>
 <section class="login" aria-label="Entrar">
   <form id="lf" autocomplete="on">
-    <h2>Entrar na <em>área da equipe</em></h2>
-    <p class="note">Acesso só para a equipe da SkyNEO. Esqueceu a senha? Peça à Eliane para criar uma nova.</p>
+    <h2 id="lh">Entrar na <em>área da equipe</em></h2>
+    <p class="note" id="lnote">Acesso só para a equipe da SkyNEO. Esqueceu a senha? Peça à Eliane para liberar uma nova.</p>
     <label><span>E-mail</span><input id="le" type="email" autocomplete="username" required></label>
-    <label><span>Senha</span><input id="ls" type="password" autocomplete="current-password" required></label>
+    <label><span>Senha</span><input id="ls" type="password" autocomplete="current-password" minlength="8" required></label>
+    <label class="pa"><span>Repita a senha</span><input id="ls2" type="password" autocomplete="new-password" minlength="8"></label>
     <button class="btn sky" type="submit" id="lb">Entrar</button>
+    <button class="btn ghost" type="button" id="lmodo">Primeiro acesso? Crie sua senha</button>
     <p id="lmsg" role="status"></p>
   </form>
 </section>
@@ -448,6 +455,19 @@ body.deslogado .login{display:grid}
   <div class="hbar"><h2>Histórico de <em>propostas</em></h2><input id="busca" type="search" placeholder="Buscar por marca ou vendedor" aria-label="Buscar no histórico"></div>
   <p class="note" id="histNote" style="margin-top:8px"></p>
   <table id="histT"><thead><tr><th>Data</th><th>Marca</th><th>Circuito</th><th>Vendedor</th><th>Alta temporada</th><th>Anual</th><th></th></tr></thead><tbody></tbody></table>
+
+  <div class="adm" id="acessos">
+    <div class="hbar" style="margin-top:48px"><h2>Acessos da <em>equipe</em></h2></div>
+    <p class="note" style="margin-top:8px">Só quem está nesta lista consegue criar senha e entrar. Depois de liberar, a pessoa abre esta página, toca em "Primeiro acesso" e cria a senha dela. Gerente vê o histórico de todos; vendedor vê só o dele; admin também muda pacotes e acessos.</p>
+    <form id="acF" class="acf">
+      <label><span>Nome</span><input id="acN" required></label>
+      <label><span>E-mail</span><input id="acE" type="email" required></label>
+      <label><span>Papel</span><select id="acP"><option value="vendedor">Vendedor</option><option value="gerente">Gerente</option><option value="admin">Admin</option></select></label>
+      <button class="btn sky" type="submit">Liberar acesso</button>
+    </form>
+    <p class="note" id="acMsg" role="status" style="margin-top:8px"></p>
+    <table id="acT"><thead><tr><th>Nome</th><th>E-mail</th><th>Papel</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table>
+  </div>
 </section>
 
 <div id="render" style="position:fixed;left:0;top:0;z-index:998;pointer-events:none;visibility:hidden"></div>
@@ -990,7 +1010,7 @@ function showTab() {
   tab = location.hash === '#videos' ? 'v' : location.hash === '#historico' ? 'h' : 'p';
   document.body.dataset.t = tab;
   [['p', 'tabP'], ['v', 'tabV'], ['h', 'tabH']].forEach(([t, id]) => { if (t === tab) $(id).setAttribute('aria-current', 'page'); else $(id).removeAttribute('aria-current'); });
-  if (tab === 'h') carregarHist();
+  if (tab === 'h') { carregarHist(); carregarAcessos(); }
   msg('');
   requestAnimationFrame(() => { fit($('cenaFit')); [...$('pages').children].forEach(fit); paint(); });
 }
@@ -1221,7 +1241,7 @@ async function carregarHist() {
 function mostrarHist() {
   const q = $('busca').value.trim().toLowerCase();
   const L = HIST.filter(p => !q || (p.marca || '').toLowerCase().includes(q) || (p.vendedor_nome || '').toLowerCase().includes(q));
-  $('histNote').textContent = (eu && eu.papel === 'admin' ? 'Todas as propostas da equipe. ' : 'As propostas que você gerou. ') + `${L.length} de ${HIST.length}.`;
+  $('histNote').textContent = (eu && ['admin', 'gerente'].includes(eu.papel) ? 'Todas as propostas da equipe. ' : 'As propostas que você gerou. ') + `${L.length} de ${HIST.length}.`;
   const tb = $('histT').tBodies[0];
   if (!L.length) { tb.innerHTML = `<tr><td colspan="7" class="vazio">${HIST.length ? 'Nada encontrado para essa busca.' : 'Nenhuma proposta ainda. Cada PDF baixado na aba Propostas entra aqui.'}</td></tr>`; return; }
   tb.innerHTML = L.map(p => { const r = p.resumo || {}; return `<tr>
@@ -1250,14 +1270,14 @@ function sairTela(t) { document.body.classList.add('deslogado'); document.body.c
 async function entrar(session) {
   uid = session.user.id;
   const {data: row, error} = await sb.from('equipe').select('nome, papel, whatsapp, email').eq('user_id', uid).maybeSingle();
-  if (error || !row) { await sb.auth.signOut(); sairTela(error ? 'Não deu para conferir o seu acesso. Tente de novo.' : 'Seu usuário ainda não está na equipe. Fale com a Eliane.'); return; }
+  if (error || !row) { await sb.auth.signOut(); sairTela(error ? 'Não deu para conferir o seu acesso. Tente de novo.' : 'Seu e-mail não está liberado na equipe. Fale com a Eliane.'); return; }
   eu = row;
   const [c, t] = await Promise.all([sb.from('circuitos').select('id, dados'), sb.from('textos').select('*').order('ordem')]);
   if (c.error) { sairTela('Não deu para carregar os pacotes. Tente de novo.'); return; }
   (c.data || []).forEach(x => { if (DEF[x.id]) DEF[x.id] = x.dados || {}; });
   TEXTOS = t.data || []; preencherSeg();
   document.body.classList.remove('deslogado'); document.body.classList.toggle('adm', eu.papel === 'admin'); $('lmsg').textContent = '';
-  $('quem').textContent = (eu.nome || eu.email || '') + (eu.papel === 'admin' ? ' · admin' : '');
+  $('quem').textContent = (eu.nome || eu.email || '') + (eu.papel === 'admin' ? ' · admin' : eu.papel === 'gerente' ? ' · gerente' : '');
   load();
   if (!$('vendedor').value) $('vendedor').value = eu.nome || '';
   if (eu.whatsapp && !$('whats').value) $('whats').value = eu.whatsapp;
@@ -1270,13 +1290,76 @@ function iniciarAuth() {
   sb.auth.getSession().then(({data: s}) => { if (s.session) entrar(s.session); else sairTela(''); });
   sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') setTimeout(() => sairTela(null), 0); });
 }
+let primeiro = false;
+function modoLogin(p) {
+  primeiro = p; document.querySelector('.login').classList.toggle('primeiro', p);
+  $('lh').innerHTML = p ? 'Crie sua <em>senha</em>' : 'Entrar na <em>área da equipe</em>';
+  $('lnote').textContent = p ? 'Use o e-mail que a Eliane liberou e escolha uma senha com pelo menos 8 caracteres.' : 'Acesso só para a equipe da SkyNEO. Esqueceu a senha? Peça à Eliane para liberar uma nova.';
+  $('lb').textContent = p ? 'Criar senha e entrar' : 'Entrar';
+  $('lmodo').textContent = p ? 'Já tenho senha' : 'Primeiro acesso? Crie sua senha';
+  $('ls').autocomplete = p ? 'new-password' : 'current-password'; $('ls2').required = p; $('lmsg').textContent = '';
+}
+$('lmodo').addEventListener('click', () => modoLogin(!primeiro));
 $('lf').addEventListener('submit', async e => {
   e.preventDefault(); if (!sb) return;
-  const b = $('lb'); b.disabled = true; $('lmsg').textContent = 'Entrando…';
-  const {data: r, error} = await sb.auth.signInWithPassword({email: $('le').value.trim(), password: $('ls').value});
+  const email = $('le').value.trim().toLowerCase(), senha = $('ls').value, b = $('lb');
+  if (primeiro && senha !== $('ls2').value) { $('lmsg').textContent = 'As duas senhas não são iguais.'; return; }
+  b.disabled = true; $('lmsg').textContent = primeiro ? 'Criando sua senha…' : 'Entrando…';
+  if (primeiro) {
+    const {data: r, error} = await sb.auth.signUp({email, password: senha, options: {emailRedirectTo: location.origin + location.pathname}});
+    b.disabled = false;
+    if (error) {
+      const m = error.message || '';
+      $('lmsg').textContent = /database error|nao_liberado|saving new user/i.test(m) ? 'Este e-mail não está liberado. Fale com a Eliane.'
+        : /already|registered|exists/i.test(m) ? 'Este e-mail já tem senha. Toque em "Já tenho senha" e entre.'
+        : /password/i.test(m) ? 'Escolha uma senha mais forte, com pelo menos 8 caracteres.'
+        : 'Não deu para criar a senha agora. Tente de novo.';
+      return;
+    }
+    if (r.user && Array.isArray(r.user.identities) && !r.user.identities.length) { $('lmsg').textContent = 'Este e-mail já tem senha. Toque em "Já tenho senha" e entre.'; return; }
+    $('ls').value = ''; $('ls2').value = '';
+    if (r.session) { modoLogin(false); entrar(r.session); }
+    else { modoLogin(false); $('lmsg').textContent = 'Senha criada. Abra o e-mail de confirmação que enviamos e depois entre aqui.'; }
+    return;
+  }
+  const {data: r, error} = await sb.auth.signInWithPassword({email, password: senha});
   b.disabled = false;
-  if (error) { $('lmsg').textContent = /invalid/i.test(error.message) ? 'E-mail ou senha incorretos.' : 'Não deu para entrar agora. Tente de novo.'; return; }
+  if (error) { $('lmsg').textContent = /not confirmed/i.test(error.message) ? 'Confirme o seu e-mail pelo link que enviamos e tente de novo.' : /invalid/i.test(error.message) ? 'E-mail ou senha incorretos.' : 'Não deu para entrar agora. Tente de novo.'; return; }
   $('ls').value = ''; entrar(r.session);
+});
+
+/* ---------- acessos (só admin) ---------- */
+const PAPEL = {admin: 'Admin', gerente: 'Gerente', vendedor: 'Vendedor'};
+async function carregarAcessos() {
+  if (!sb || !eu || eu.papel !== 'admin') return;
+  const [a, q] = await Promise.all([sb.from('acessos').select('email, nome, papel').order('criado_em'), sb.from('equipe').select('email')]);
+  if (a.error) { $('acMsg').textContent = 'Não deu para carregar os acessos agora.'; return; }
+  const com = new Set((q.data || []).map(x => (x.email || '').toLowerCase()));
+  $('acT').tBodies[0].innerHTML = (a.data || []).map(x => `<tr>
+    <td data-l="Nome"><b>${esc(x.nome)}</b></td>
+    <td data-l="E-mail">${esc(x.email)}</td>
+    <td data-l="Papel">${esc(PAPEL[x.papel] || x.papel)}</td>
+    <td data-l="Situação">${com.has(x.email) ? 'Já criou a senha' : 'Liberado, falta criar a senha'}</td>
+    <td data-l="">${x.email === (eu.email || '').toLowerCase() ? '' : `${com.has(x.email) ? `<button class="btn ghost" type="button" data-senha="${esc(x.email)}">Liberar nova senha</button> ` : ''}<button class="btn ghost" type="button" data-tirar="${esc(x.email)}">Tirar acesso</button>`}</td></tr>`).join('');
+}
+$('acF').addEventListener('submit', async e => {
+  e.preventDefault(); if (!sb) return;
+  const email = $('acE').value.trim().toLowerCase(), nome = $('acN').value.trim(), papel = $('acP').value;
+  const {error} = await sb.from('acessos').upsert({email, nome, papel});
+  if (error) { $('acMsg').textContent = 'Não deu para liberar agora. Confira o e-mail e tente de novo.'; return; }
+  $('acF').reset(); $('acMsg').textContent = `${nome} liberado como ${PAPEL[papel].toLowerCase()}. Peça para abrir ${location.origin + location.pathname} e tocar em "Primeiro acesso".`;
+  carregarAcessos();
+});
+$('acT').addEventListener('click', async e => {
+  const t = e.target.closest('button[data-tirar]'), n = e.target.closest('button[data-senha]');
+  if (t) {
+    const {error} = await sb.from('acessos').delete().eq('email', t.dataset.tirar);
+    $('acMsg').textContent = error ? 'Não deu para tirar o acesso agora.' : `Acesso de ${t.dataset.tirar} retirado.`;
+  } else if (n) {
+    const {error} = await sb.rpc('reiniciar_senha', {alvo: n.dataset.senha});
+    $('acMsg').textContent = error ? 'Não deu para liberar uma nova senha agora.' : `Pronto. ${n.dataset.senha} pode criar uma senha nova em "Primeiro acesso".`;
+  } else return;
+  carregarAcessos();
 });
 $('sair').addEventListener('click', async () => { if (sb) await sb.auth.signOut(); sairTela(''); });
 
