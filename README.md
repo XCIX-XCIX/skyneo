@@ -45,7 +45,7 @@ Pelo próprio site, logado como admin: aba **Equipe**, preencher nome, e-mail e 
 
 O site inteiro usa o mesmo design: home (`/`), área da equipe (`/equipe/`) e página não encontrada (`404.html`).
 
-- Home: identidade azul céu, totem rodando a grade, números com a conta explicada (15 por hora × 11 telas × 20 horas × 30 dias), hotéis, restaurantes, cotas, dúvidas e contato. Sem link de e-mail e Instagram enquanto não houver os endereços reais.
+- Home: identidade azul céu, totem rodando a grade, números com a conta explicada (15 por hora × 11 telas × 20 horas × 30 dias), hotéis, restaurantes, cotas, dúvidas e contato. Instagram oficial: [@skyneomidia](https://www.instagram.com/skyneomidia/) (no contato, no rodapé e nos dados estruturados). Sem link de e-mail enquanto não houver o endereço real. O acesso da equipe aparece como botão "Equipe" no menu (computador), como "Área da equipe" no fim do menu do celular e no rodapé.
 - Área da equipe: menu lateral (barra de abas no celular), tela de entrada com o totem, Painel como página inicial com a lista "Em aberto", Histórico com filtros e planilha (CSV), Equipe com "Copiar convite", tema claro/escuro. `/equipe/?demo` abre com dados fictícios, sem login e sem tocar no banco.
 - Fontes: `assets/fonts/` (servidas pelo próprio site). Imagem da prévia do link (WhatsApp, redes): `og.png`.
 - Os endereços usados na revisão (`/v2/` e `/equipe/v2/`) redirecionam para as páginas principais.

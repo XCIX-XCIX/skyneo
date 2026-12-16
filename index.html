@@ -80,9 +80,12 @@ h2{font-size:clamp(36px,5vw,68px);font-weight:900;letter-spacing:-.034em;line-he
 .pill ul a{display:block;padding:10px 13px;border-radius:11px;font-size:15px;font-weight:600;text-decoration:none}
 .pill ul a:hover{background:rgba(7,11,31,.07)}
 .pill .btn{min-height:44px;padding:8px 18px;font-size:15px;border-radius:12px;margin-left:6px}
+.lk{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.pill .eq{gap:7px;padding:8px 14px;font-weight:700;border-color:rgba(7,11,31,.24)}
+.pill .eq:hover{background:rgba(7,11,31,.07)}
 .mm{display:none}
 @media(max-width:1000px){
-.pill>ul{display:none}
+.pill>ul,.pill>.eq{display:none}
 .mm{display:block}
 .mm summary{list-style:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer}
 .mm summary::-webkit-details-marker{display:none}
@@ -93,6 +96,9 @@ h2{font-size:clamp(36px,5vw,68px);font-weight:900;letter-spacing:-.034em;line-he
 .mm ul{position:absolute;left:0;right:0;top:calc(100% + 8px);display:grid;gap:2px;padding:10px;border-radius:19px;background:#fff;box-shadow:0 0 0 1px rgba(7,11,31,.06),0 24px 50px -20px rgba(7,11,31,.45)}
 .mm ul a{display:block;padding:14px 16px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none}
 .mm ul a:hover{background:var(--paper)}
+.mm ul .mm-eq{margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+.mm ul .mm-eq a{display:flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid rgba(7,11,31,.24);font-size:17px}
+.mm ul .mm-eq .lk{width:18px;height:18px}
 }
 @media(max-width:420px){.pill{padding-left:16px}.pill .wm{font-size:20px}.pill .btn{padding:8px 13px}}
 
@@ -236,6 +242,9 @@ h1{font-size:clamp(44px,6.5vw,98px);font-weight:900;letter-spacing:-.042em;line-
 .crow .lead{color:var(--on-ink)}
 .close .btn{min-height:66px;padding:14px 28px;font-size:19px;border-radius:17px;display:inline-grid;grid-template-columns:auto;gap:1px;text-align:left;justify-items:start}
 .close .btn small{font-size:14px;font-weight:600;opacity:.8}
+.cbtns{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:560px){.cbtns{display:grid;grid-template-columns:minmax(0,1fr);width:100%}}
+.on-ink .b-line:hover{background:rgba(237,239,245,.1)}
 footer{background:var(--ink);color:var(--paper);padding:0 0 28px;overflow:clip}
 .giant{display:flex;font-size:min(22.4vw,318px);color:#111838;line-height:.8;padding-top:8px;user-select:none}
 .fgrid{display:flex;flex-wrap:wrap;gap:28px 72px;justify-content:space-between;border-top:1px solid var(--line-ink);margin-top:clamp(20px,3vw,40px);padding-top:26px;font-size:15px}
@@ -245,6 +254,8 @@ footer{background:var(--ink);color:var(--paper);padding:0 0 28px;overflow:clip}
 .fgrid nav b{font-size:13px;font-weight:700;color:#8F9AC4}
 .fgrid a{text-decoration:none;color:var(--paper)}
 .fgrid a:hover{text-decoration:underline;text-underline-offset:4px}
+.fgrid .fbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1.5px solid #3A4780;border-radius:12px;font-weight:700}
+.fgrid .fbtn:hover{text-decoration:none;background:#111838;border-color:var(--sky)}
 .legal{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:34px;font-size:13.5px;color:#8F9AC4}
 </style>
 <script type="application/ld+json">
@@ -262,6 +273,9 @@ footer{background:var(--ink);color:var(--paper);padding:0 0 28px;overflow:clip}
     "@type": "City",
     "name": "Balneário Camboriú"
    },
+   "sameAs": [
+    "https://www.instagram.com/skyneomidia/"
+   ],
    "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "sales",
@@ -332,6 +346,7 @@ footer{background:var(--ink);color:var(--paper);padding:0 0 28px;overflow:clip}
       <li><a href="#duvidas">Dúvidas</a></li>
       <li><a href="#para-hoteis">Sou hotel</a></li>
     </ul>
+    <a class="btn eq" href="/equipe/" aria-label="Área da equipe"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Equipe</a>
     <a class="btn b-ink" href="https://wa.me/5547988156832?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20SkyNEO%20e%20quero%20uma%20proposta%20para%20anunciar%20no%20Circuito%20Hospitality." target="_blank" rel="noopener">Pedir proposta</a>
     <details class="mm">
       <summary aria-label="Menu"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary>
@@ -342,6 +357,7 @@ footer{background:var(--ink);color:var(--paper);padding:0 0 28px;overflow:clip}
         <li><a href="#cotas">Cotas</a></li>
         <li><a href="#duvidas">Dúvidas</a></li>
         <li><a href="#para-hoteis">Sou hotel</a></li>
+        <li class="mm-eq"><a href="/equipe/"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Área da equipe</a></li>
       </ul>
     </details>
   </div>
@@ -515,7 +531,10 @@ footer{background:var(--ink);color:var(--paper);padding:0 0 28px;overflow:clip}
     <h2>Vamos <em>conversar?</em></h2>
     <div class="crow">
       <p class="lead">Conte o que a sua marca quer comunicar e montamos a proposta para o Circuito Hospitality.</p>
-      <a class="btn b-sky" href="https://wa.me/5547988156832?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20SkyNEO%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Chamar no WhatsApp<small>(47) 98815-6832</small></a>
+      <div class="cbtns">
+        <a class="btn b-sky" href="https://wa.me/5547988156832?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20SkyNEO%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Chamar no WhatsApp<small>(47) 98815-6832</small></a>
+        <a class="btn b-line" href="https://www.instagram.com/skyneomidia/" target="_blank" rel="noopener">Seguir no Instagram<small>@skyneomidia</small></a>
+      </div>
     </div>
   </div>
 </section>
@@ -529,8 +548,8 @@ footer{background:var(--ink);color:var(--paper);padding:0 0 28px;overflow:clip}
       <p>Mídia digital OOH em Balneário Camboriú e região.</p>
       <nav aria-label="Rodapé">
         <div><b>Circuito</b><a href="#como-funciona">Como funciona</a><a href="#hoteis">Hotéis</a><a href="#restaurantes">Restaurantes</a><a href="#cotas">Cotas</a></div>
-        <div><b>Contato</b><a href="https://wa.me/5547988156832?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20SkyNEO%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp (47) 98815-6832</a><a href="#para-hoteis">Sou hotel</a></div>
-        <div><b>Equipe</b><a href="/equipe/">Área da equipe</a></div>
+        <div><b>Contato</b><a href="https://wa.me/5547988156832?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20SkyNEO%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp (47) 98815-6832</a><a href="https://www.instagram.com/skyneomidia/" target="_blank" rel="noopener">Instagram @skyneomidia</a><a href="#para-hoteis">Sou hotel</a></div>
+        <div><b>Equipe</b><a class="fbtn" href="/equipe/"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Área da equipe</a></div>
       </nav>
     </div>
     <div class="legal"><span>© 2026 SkyNEO. Todos os direitos reservados.</span><span>Balneário Camboriú, SC</span></div>
