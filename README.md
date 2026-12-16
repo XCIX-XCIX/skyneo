@@ -41,14 +41,25 @@ Pelo próprio site, logado como admin: aba **Equipe**, preencher nome, e-mail e 
 - **Gerente**: tudo isso e vê o histórico e o painel da equipe inteira.
 - **Admin**: tudo isso, muda os pacotes de cada circuito ("Salvar como padrão do circuito") e libera ou tira acessos. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
 
-### v2 do design (em revisão)
+### v2 do design do site inteiro (em revisão)
 
-`equipe/v2/` é a nova versão do design da área da equipe, publicada ao lado da atual para aprovação. Usa o mesmo banco e o mesmo login.
+A v2 é o mesmo design novo em todas as páginas, publicada ao lado da versão atual para aprovação.
 
-- Ver com dados fictícios, sem login: `https://skyneomidia.com.br/equipe/v2/?demo` (nada é salvo e nada vem do banco).
-- O que muda: menu lateral (barra de abas no celular), tela de entrada com o totem rodando o loop, Painel como página inicial com comparação com o período anterior e a lista "Em aberto", Histórico com filtros por situação e exportação em planilha (CSV), Equipe com "Copiar convite", tema claro/escuro e fontes servidas pelo próprio site (`equipe/fonts/`).
-- É uma cópia independente: até a troca, mudança de lógica feita em `equipe/index.html` precisa ser repetida em `equipe/v2/index.html`.
-- Para trocar: copiar `equipe/v2/index.html` para `equipe/index.html` e mudar `../config.js` para `config.js`.
+| Página | Atual | v2 (em revisão) |
+|---|---|---|
+| Home | `/` | `/v2/` |
+| Área da equipe | `/equipe/` | `/equipe/v2/` (com `?demo` abre com dados fictícios, sem login) |
+| Página não encontrada | (padrão do GitHub) | `/404.html`, já valendo |
+
+- Home v2: identidade azul céu, totem rodando a grade, números com a conta explicada (15 por hora × 11 telas × 20 horas × 30 dias), hotéis, restaurantes, cotas, dúvidas e contato. Mesmo conteúdo da home atual. Sem link de e-mail e Instagram enquanto não houver os endereços reais. Tem `noindex` enquanto está em revisão.
+- Área da equipe v2: menu lateral (barra de abas no celular), tela de entrada com o totem, Painel como página inicial com a lista "Em aberto", Histórico com filtros e planilha (CSV), Equipe com "Copiar convite", tema claro/escuro. Usa o mesmo banco e o mesmo login. É uma cópia independente: até a troca, mudança de lógica feita em `equipe/index.html` precisa ser repetida em `equipe/v2/index.html`.
+- Fontes de todas as páginas v2: `assets/fonts/` (servidas pelo próprio site). Imagem da prévia do link (WhatsApp, redes): `og.png`.
+
+Para trocar o site pela v2:
+
+1. Home: copiar `v2/index.html` para `index.html`, tirar a linha `<meta name="robots" content="noindex">` e trocar o link `/equipe/v2/` por `/equipe/`.
+2. Área da equipe: copiar `equipe/v2/index.html` para `equipe/index.html`, trocar `../config.js` por `config.js` e o link `/v2/` por `/`.
+3. Apagar as pastas `v2/` e `equipe/v2/`.
 
 ### Ícone do site
 
