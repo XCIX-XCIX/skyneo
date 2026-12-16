@@ -85,7 +85,7 @@ h2{font-size:clamp(36px,5vw,68px);font-weight:900;letter-spacing:-.034em;line-he
 .pill .eq:hover{background:rgba(7,11,31,.07)}
 .mm{display:none}
 @media(max-width:1000px){
-.pill>ul,.pill>.eq{display:none}
+.pill>ul{display:none}
 .mm{display:block}
 .mm summary{list-style:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer}
 .mm summary::-webkit-details-marker{display:none}
@@ -100,7 +100,10 @@ h2{font-size:clamp(36px,5vw,68px);font-weight:900;letter-spacing:-.034em;line-he
 .mm ul .mm-eq a{display:flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid rgba(7,11,31,.24);font-size:17px}
 .mm ul .mm-eq .lk{width:18px;height:18px}
 }
+@media(max-width:519px){.pill>.eq{display:none}}
+@media(min-width:520px){.mm .mm-eq{display:none}}
 @media(max-width:420px){.pill{padding-left:16px}.pill .wm{font-size:20px}.pill .btn{padding:8px 13px}}
+@media(max-width:340px){.pill .btn{padding:8px 10px;font-size:14px;white-space:nowrap}}
 
 /* abertura */
 .hero{background:var(--sky);position:relative;display:flex;flex-direction:column;min-height:100svh;padding-top:clamp(104px,14vh,150px)}
