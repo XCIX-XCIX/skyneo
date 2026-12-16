@@ -41,25 +41,15 @@ Pelo próprio site, logado como admin: aba **Equipe**, preencher nome, e-mail e 
 - **Gerente**: tudo isso e vê o histórico e o painel da equipe inteira.
 - **Admin**: tudo isso, muda os pacotes de cada circuito ("Salvar como padrão do circuito") e libera ou tira acessos. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
 
-### v2 do design do site inteiro (em revisão)
+### Design v2 (no ar desde 16/12/2026)
 
-A v2 é o mesmo design novo em todas as páginas, publicada ao lado da versão atual para aprovação.
+O site inteiro usa o mesmo design: home (`/`), área da equipe (`/equipe/`) e página não encontrada (`404.html`).
 
-| Página | Atual | v2 (em revisão) |
-|---|---|---|
-| Home | `/` | `/v2/` |
-| Área da equipe | `/equipe/` | `/equipe/v2/` (com `?demo` abre com dados fictícios, sem login) |
-| Página não encontrada | (padrão do GitHub) | `/404.html`, já valendo |
-
-- Home v2: identidade azul céu, totem rodando a grade, números com a conta explicada (15 por hora × 11 telas × 20 horas × 30 dias), hotéis, restaurantes, cotas, dúvidas e contato. Mesmo conteúdo da home atual. Sem link de e-mail e Instagram enquanto não houver os endereços reais. Tem `noindex` enquanto está em revisão.
-- Área da equipe v2: menu lateral (barra de abas no celular), tela de entrada com o totem, Painel como página inicial com a lista "Em aberto", Histórico com filtros e planilha (CSV), Equipe com "Copiar convite", tema claro/escuro. Usa o mesmo banco e o mesmo login. É uma cópia independente: até a troca, mudança de lógica feita em `equipe/index.html` precisa ser repetida em `equipe/v2/index.html`.
-- Fontes de todas as páginas v2: `assets/fonts/` (servidas pelo próprio site). Imagem da prévia do link (WhatsApp, redes): `og.png`.
-
-Para trocar o site pela v2:
-
-1. Home: copiar `v2/index.html` para `index.html`, tirar a linha `<meta name="robots" content="noindex">` e trocar o link `/equipe/v2/` por `/equipe/`.
-2. Área da equipe: copiar `equipe/v2/index.html` para `equipe/index.html`, trocar `../config.js` por `config.js` e o link `/v2/` por `/`.
-3. Apagar as pastas `v2/` e `equipe/v2/`.
+- Home: identidade azul céu, totem rodando a grade, números com a conta explicada (15 por hora × 11 telas × 20 horas × 30 dias), hotéis, restaurantes, cotas, dúvidas e contato. Sem link de e-mail e Instagram enquanto não houver os endereços reais.
+- Área da equipe: menu lateral (barra de abas no celular), tela de entrada com o totem, Painel como página inicial com a lista "Em aberto", Histórico com filtros e planilha (CSV), Equipe com "Copiar convite", tema claro/escuro. `/equipe/?demo` abre com dados fictícios, sem login e sem tocar no banco.
+- Fontes: `assets/fonts/` (servidas pelo próprio site). Imagem da prévia do link (WhatsApp, redes): `og.png`.
+- Os endereços usados na revisão (`/v2/` e `/equipe/v2/`) redirecionam para as páginas principais.
+- Para voltar ao site anterior: o ramo `v1-no-ar` guarda o estado de antes da troca.
 
 ### Ícone do site
 
