@@ -1,0 +1,16 @@
+{
+  "name": "SkyNEO Equipe",
+  "short_name": "SkyNEO Equipe",
+  "description": "Área da equipe SkyNEO: propostas, vídeos, histórico e painel comercial",
+  "lang": "pt-BR",
+  "start_url": "/equipe/",
+  "scope": "/equipe/",
+  "display": "standalone",
+  "background_color": "#EDEFF5",
+  "theme_color": "#8EA8E8",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
