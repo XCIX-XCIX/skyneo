@@ -309,7 +309,7 @@ Brunch de domingo nos fins de semana</textarea></label>
       <label><span>À vista, pagamento único (R$)</span><input id="vista" type="number" min="0" step="1"></label>
     </div>
     <div class="row2">
-      <label><span>Temporada estendida, por mês (R$)</span><input id="extMes" type="number" min="0" step="1"></label>
+      <label><span>Semestral, por mês (R$)</span><input id="extMes" type="number" min="0" step="1"></label>
       <label><span>Meses</span><input id="extN" type="number" min="1" max="12"></label>
     </div>
     <div class="row2">
@@ -531,6 +531,12 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
 .iv .pk .ln{display:flex;justify-content:space-between;border-top:1px solid rgba(142,168,232,.3);margin-top:18px;padding-top:14px;font-size:19px}
 .iv .pk.best .ln{border-color:rgba(7,11,31,.2)}
 .iv .cd{margin:18px 0 0;font-size:15px;color:#A9B3D6}
+.iv.t3 .pk{padding:20px 26px 20px;margin-top:18px}
+.iv.t3 .pk h3{font-size:24px;margin-top:8px}
+.iv.t3 .pk b.v{font-size:50px}
+.iv.t3 .pk .ln{margin-top:12px;padding-top:12px;font-size:18px}
+.iv.t3 .pk p{margin-top:6px;font-size:16px}
+.iv.t3 .cd{margin-top:14px}
 .cp table{width:100%;border-collapse:collapse;margin-top:36px;font-size:18px}
 .cp th{text-align:right;font-weight:800;font-size:18px;padding:0 0 14px;line-height:1.2;vertical-align:bottom}
 .cp th:first-child,.cp td:first-child{text-align:left}
@@ -955,9 +961,9 @@ function data() {
   const tm = int(d.tempMes, 0), tn = Math.max(1, int(d.tempN, 4)), vi = int(d.vista, 0), em = int(d.extMes, 0), en = Math.max(1, int(d.extN, 6)), am = int(d.anualMes, 0), an = Math.max(1, int(d.anualN, 12));
   const ms = n => n + (n > 1 ? ' meses' : ' mês');
   d.P = [
-    {nome: 'Temporada ' + tn + 'x', box: 'Pacote Alta Temporada', per: ms(tn), mes: brl(tm), total: tm * tn, ex: d.mes * tn},
-    em > 0 ? {nome: 'Temporada ' + en + 'x', box: 'Pacote Temporada de ' + ms(en), per: ms(en), mes: brl(em), total: em * en, ex: d.mes * en}
-      : vi > 0 ? {nome: 'Temporada à vista', box: 'Pacote Alta Temporada à vista', per: ms(tn), mes: 'único', total: vi, ex: d.mes * tn} : null,
+    {nome: 'Alta Temporada ' + tn + 'x', box: 'Pacote Alta Temporada', per: ms(tn), mes: brl(tm), total: tm * tn, ex: d.mes * tn},
+    em > 0 ? {nome: (en === 6 ? 'Semestral ' : ms(en) + ' ') + en + 'x', box: en === 6 ? 'Pacote Semestral' : 'Pacote de ' + ms(en), sem: 1, per: ms(en), mes: brl(em), total: em * en, ex: d.mes * en}
+      : vi > 0 ? {nome: 'Alta Temporada à vista', box: 'Pacote Alta Temporada à vista', per: ms(tn), mes: 'único', total: vi, ex: d.mes * tn} : null,
     {nome: 'Anual ' + an + 'x', box: 'Pacote Anual', per: ms(an), mes: brl(am), total: am * an, ex: d.mes * an}].filter(Boolean);
   d.Pt = d.P[0]; d.Pa = d.P[d.P.length - 1];
   d.P.forEach(p => { p.cpm = p.ex ? Math.floor(p.total / p.ex * 100000) / 100 : 0; p.un = p.ex ? Math.floor(p.total / p.ex * 1000) / 1000 : 0; });
@@ -1212,15 +1218,22 @@ function nuPg(d, n, tot, extra, est) {
   ${ft(n, tot)}</section>`;
 }
 function ivPg(d, n, tot, txtT, txtA) {
-  const T = d.Pt, A = d.Pa, eco = d.tm - d.am, pct = d.tm ? Math.round((1 - d.am / d.tm) * 100) : 0;
-  return `<section class="a4 iv"><div class="ey">Investimento</div>
-  <h1>Dois jeitos de <em>entrar</em> no circuito.</h1>
-  <div class="pk"><div class="hd"><i>${esc(d.tempNome)} · ${T.per}</i></div>
+  const T = d.Pt, A = d.Pa, S = d.P.find(p => p.sem), tres = !!S;
+  const eco = m => d.tm - m, pct = m => d.tm ? Math.round((1 - m / d.tm) * 100) : 0;
+  const ecoP = m => eco(m) > 0 ? `<p>${pct(m)}% a menos por mês: ${brl(eco(m))} de economia</p>` : '';
+  const selo = p => d.P[d.lo] === p ? '<em>MELHOR CUSTO-BENEFÍCIO</em>' : '';
+  const cls = p => 'pk' + (d.P[d.lo] === p ? ' best' : '');
+  return `<section class="a4 iv${tres ? ' t3' : ''}"><div class="ey">Investimento</div>
+  <h1>${tres ? 'Três' : 'Dois'} jeitos de <em>entrar</em> no circuito.</h1>
+  <div class="${cls(T)}"><div class="hd"><i>${esc(d.tempNome)} · ${T.per}</i>${selo(T)}</div>
     <h3>Pacote Alta Temporada</h3><b class="v">${d.tn}x ${brl(d.tm)}</b>
     ${d.vista ? `<div class="ln"><span>${d.vLab}</span><b>${brl(d.vista)}</b></div>` : `<div class="ln"><span>Total</span><b>${brl(T.total)}</b></div>`}<p>${txtT}</p></div>
-  <div class="pk best"><div class="hd"><i>${A.per}</i>${d.lo === d.P.length - 1 ? '<em>MELHOR CUSTO-BENEFÍCIO</em>' : ''}</div>
-    <h3>Pacote Anual</h3><b class="v">${d.an}x ${brl(d.am)}</b>${eco > 0 ? `<p>${pct}% a menos por mês: ${brl(eco)} de economia</p>` : ''}
-    <div class="ln"><span>Total em ${A.per}</span><b>${brl(A.total)}</b></div><p>${txtA}</p></div>
+  ${tres ? `<div class="${cls(S)}"><div class="hd"><i>${S.per}</i>${selo(S)}</div>
+    <h3>${S.box}</h3><b class="v">${d.en}x ${brl(d.em)}</b>
+    <div class="ln"><span>Total em ${S.per}</span><b>${brl(S.total)}</b></div>${ecoP(d.em)}</div>` : ''}
+  <div class="${cls(A)}"><div class="hd"><i>${A.per}</i>${selo(A)}</div>
+    <h3>Pacote Anual</h3><b class="v">${d.an}x ${brl(d.am)}</b>
+    <div class="ln"><span>Total em ${A.per}</span><b>${brl(A.total)}</b></div>${ecoP(d.am)}${tres ? '' : `<p>${txtA}</p>`}</div>
   ${d.condicoes ? `<p class="cd">${esc(d.condicoes)}</p>` : ''}
   ${ft(n, tot, 1)}</section>`;
 }
@@ -1551,7 +1564,7 @@ $('txtBtn').addEventListener('click', async () => {
     `${num(d.exhN)} exibições por hora em cada tela, ${num(d.dia)} por dia e ${num(d.mes)} por mês no circuito. Inserção de ${d.segN} segundos, no máximo ${d.maxN} anunciantes por tela.`, '',
     R ? '' : `Nos hotéis, na alta temporada são ${num(d.imp)} impactos por mês e ${num(d.uniA)} hóspedes únicos de dezembro a março.`,
     `*Pacote Alta Temporada* (${d.tempNome}): ${d.tn}x ${brl(d.tm)}, total ${brl(d.Pt.total)}.${d.vista ? ` ${d.vLab}: ${brl(d.vista)}.` : ''}`,
-    d.em > 0 ? `*Temporada de ${P[1].per}*: ${d.en}x ${brl(d.em)}, total ${brl(P[1].total)}.` : '',
+    d.em > 0 ? `*${P[1].box}*: ${d.en}x ${brl(d.em)}, total ${brl(P[1].total)}.` : '',
     `*Pacote Anual*: ${d.an}x ${brl(d.am)}, total ${brl(d.Pa.total)}. Custo por exibição: ${brl2(d.Pa.un, 3)}.`, d.condicoes, '',
     [d.vendedor, d.whats, d.email, d.instaSky].filter(Boolean).join(' · ')].filter((x, k, a) => x !== '' || a[k - 1] !== '').join('\n').replace(/\n{3,}/g, '\n\n').trim();
   try { await navigator.clipboard.writeText(t); msg('Texto copiado.'); } catch (e) { msg('Não deu para copiar. Tente de novo.'); }
@@ -1711,7 +1724,7 @@ async function registrar(d) {
   if (!sb || !uid) return false;
   const dados = {circ, cf: readCF(), campos: Object.fromEntries(PCAMPOS.map(k => [k, $(k).value]))};
   if (circ === 'c') { dados.h = {...DEF.h, ...(CV.h || {})}; dados.r = {...DEF.r, ...(CV.r || {})}; }
-  const resumo = {alta: `${d.tn}x ${brl(d.tm)}`, anual: `${d.an}x ${brl(d.am)}`, vista: d.vista ? brl(d.vista) : '', telas: d.n};
+  const resumo = {alta: `${d.tn}x ${brl(d.tm)}`, semestral: d.em > 0 ? `${d.en}x ${brl(d.em)}` : '', anual: `${d.an}x ${brl(d.am)}`, vista: d.vista ? brl(d.vista) : '', telas: d.n};
   const {error} = await sb.from('propostas').insert({vendedor_id: uid, vendedor_nome: d.vendedor || (eu && eu.nome) || '', marca: d.nomeM, circuito: circ, resumo, dados});
   if (!error) { DADOS_EM = 0; carregarDados(); }
   return !error;
@@ -1776,8 +1789,8 @@ $('conteudo').addEventListener('click', e => { const b = e.target.closest('butto
 $('csvBtn').addEventListener('click', async () => {
   const {L} = filtroHist(); if (!L.length) { avisar('Não há propostas na lista para exportar.'); return; }
   const cel = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const linhas = [['Data', 'Marca', 'Circuito', 'Vendedor', 'Situação', 'Plano fechado', 'Valor fechado (R$)', 'Alta temporada', 'Anual']].concat(L.map(p => { const r = p.resumo || {};
-    return [new Date(p.criado_em).toLocaleString('pt-BR'), p.marca, NOMEC[p.circuito] || p.circuito, p.vendedor_nome || '', SIT[p.status || 'enviada'], p.plano ? PLANO[p.plano] : '', p.valor != null ? String(p.valor).replace('.', ',') : '', r.alta || '', r.anual || '']; }));
+  const linhas = [['Data', 'Marca', 'Circuito', 'Vendedor', 'Situação', 'Plano fechado', 'Valor fechado (R$)', 'Alta temporada', 'Semestral', 'Anual']].concat(L.map(p => { const r = p.resumo || {};
+    return [new Date(p.criado_em).toLocaleString('pt-BR'), p.marca, NOMEC[p.circuito] || p.circuito, p.vendedor_nome || '', SIT[p.status || 'enviada'], p.plano ? PLANO[p.plano] : '', p.valor != null ? String(p.valor).replace('.', ',') : '', r.alta || '', r.semestral || '', r.anual || '']; }));
   const blob = new Blob(['﻿' + linhas.map(l => l.map(cel).join(';')).join('\r\n')], {type: 'text/csv;charset=utf-8'});
   try { await downloads.save({filename: `skyneo-propostas-${new Date().toISOString().slice(0, 10)}.csv`, data: blob}); avisar('Planilha salva. Abre no Excel e no Google Planilhas.'); }
   catch (e) { avisar('Não deu para salvar a planilha agora. Tente de novo.'); }
@@ -1785,7 +1798,7 @@ $('csvBtn').addEventListener('click', async () => {
 
 /* ---------- situação das propostas ---------- */
 const SIT = {enviada: 'Enviada', negociacao: 'Em negociação', fechada: 'Fechada', perdida: 'Perdida'};
-const PLANO = {alta: 'Alta Temporada', temporada: 'Temporada', anual: 'Anual'};
+const PLANO = {alta: 'Alta Temporada', temporada: 'Semestral', anual: 'Anual'};
 const MESES_PLANO = {alta: 4, temporada: 6, anual: 12};
 function pacoteDe(p) { const cf = Object.assign({}, DEF[p.circuito] || {}, (p.dados && p.dados.cf) || {}); return cf; }
 function valorPlano(p, plano) {
