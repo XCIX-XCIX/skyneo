@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · SkyNEO Equipe</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070B1F">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/equipe/manifest.webmanifest">
+<script>try{var t=localStorage.getItem("skyneo-equipe-tema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&display=swap">
+<style>
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url(/equipe/fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(/equipe/fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:800;font-display:swap;src:url(/equipe/fonts/inter-tight-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:900;font-display:swap;src:url(/equipe/fonts/inter-tight-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/equipe/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/equipe/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(/equipe/fonts/lexend-latin-500-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--bg:light-dark(#EDEFF5,#070B1F);--ink:light-dark(#070B1F,#EDEFF5);--card:light-dark(#FFFFFF,#0E1430);--card2:light-dark(#F5F6FA,#131A3B);
+--line:light-dark(#DCE0EA,#1F2850);--line2:light-dark(#C5CBDB,#2E3966);--mute:light-dark(#4A5275,#A9B3D6);--faint:light-dark(#626A89,#8A94B8);
+--sky:#8EA8E8;--deep:#3552A8;--hi:#C5D3F7;--ink0:#070B1F;
+--acc:light-dark(#3552A8,#8EA8E8);--acc-bg:light-dark(#E4EAFA,#1A2450);
+--ok:light-dark(#0A6B1A,#4FCB63);--ok-bg:light-dark(#DDF2E0,#10301A);
+--warn:light-dark(#7A4F00,#F2B33D);--warn-bg:light-dark(#FAEECF,#33290C);
+--bad:light-dark(#A8281F,#F0857F);
+--side:#070B1F;--side-ink:#EDEFF5;--side-mute:#98A3CB;--side-line:#1A2347;--side-on:#141D42;
+--r:12px;--r2:8px;--sh:0 1px 2px rgba(7,11,31,.05),0 12px 32px -16px rgba(7,11,31,.22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.wm{display:inline-flex;align-items:center;gap:.1em;font-family:Lexend,sans-serif;font-weight:500;letter-spacing:.03em;line-height:1;white-space:nowrap}
+.wm svg{height:.74em;width:auto;display:block}
+.a4,.scene{font-size:16px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- peças comuns ---------- */
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;font-weight:700}
+.skip:focus{left:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:var(--r2);border:1px solid transparent;font-weight:700;font-size:14px;line-height:1.2;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;white-space:nowrap}
+.btn:hover{opacity:.9}
+.btn.sky{background:var(--sky);color:var(--ink0)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{opacity:1;background:var(--card2)}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:13px;gap:6px}
+.btn.sm .ic{width:15px;height:15px}
+.btn[disabled]{opacity:.55;cursor:progress}
+.note{font-size:13px;color:var(--mute);margin:0}
+.av{width:26px;height:26px;flex:none;border-radius:50%;display:inline-grid;place-items:center;font-size:10.5px;font-weight:800;letter-spacing:.02em;background:var(--acc-bg);color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;line-height:1.2;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.chip i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--faint)}
+.chip.s-negociacao{background:var(--acc-bg);border-color:transparent}.chip.s-negociacao i{background:var(--acc)}
+.chip.s-fechada{background:var(--ok-bg);border-color:transparent}.chip.s-fechada i{background:var(--ok)}
+.chip.s-perdida{color:var(--mute)}.chip.s-perdida i{background:none;border:1.5px solid var(--faint)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:300;max-width:min(92vw,560px);background:var(--ink);color:var(--bg);border-radius:10px;padding:11px 16px;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 10px 32px rgba(7,11,31,.3)}
+
+/* ---------- casca: menu lateral, barra do celular ---------- */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100dvh;font-size:14.5px;line-height:1.5;background:linear-gradient(90deg,var(--side) 240px,transparent 240px)}
+body.deslogado .shell,body:not(.deslogado) .login{display:none}
+.side{position:sticky;top:0;height:100dvh;background:var(--side);color:var(--side-ink);border-right:1px solid var(--side-line);display:flex;flex-direction:column;padding:18px 12px 12px;overflow-y:auto}
+.brand{display:flex;align-items:baseline;gap:8px;padding:4px 10px 16px;color:inherit;text-decoration:none;border-radius:8px}
+.brand .wm{font-size:22px}
+.brand small{font-size:12px;font-weight:600;color:var(--side-mute)}
+.navg{display:grid;gap:2px}
+.navg .grp{font-size:12px;font-weight:600;color:var(--side-mute);padding:14px 10px 6px}
+.navg a{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 10px;border-radius:8px;color:#C9D1EC;text-decoration:none;font-weight:600;font-size:14.5px}
+.navg a:hover{background:var(--side-on);color:#fff}
+.navg a[aria-current=page]{background:var(--sky);color:var(--ink0)}
+.cnt{margin-left:auto;font-size:12px;font-weight:700;min-width:22px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:var(--side-on);color:var(--side-ink)}
+.navg a[aria-current=page] .cnt{background:rgba(7,11,31,.16);color:var(--ink0)}
+.shell .side :is(a,button):focus-visible,.tabbar a:focus-visible,.shell .mtop :is(a,button):focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.shell .navg a[aria-current=page]:focus-visible{outline-color:#fff}
+#conteudo:focus{outline:0}
+body.carregando .login{visibility:hidden}
+.side-foot{margin-top:auto;display:grid;gap:10px;padding-top:16px}
+.side-foot .ext{display:flex;align-items:center;gap:10px;min-height:34px;padding:0 10px;border-radius:8px;color:var(--side-mute);text-decoration:none;font-size:13px;font-weight:600}
+.side-foot .ext:hover{color:#fff;background:var(--side-on)}
+.theme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--side-on);border-radius:8px;padding:2px}
+.theme button{min-height:30px;border:0;border-radius:6px;background:transparent;color:var(--side-mute);cursor:pointer;display:grid;place-items:center;font-size:12px;font-weight:700}
+.theme button .ic{width:15px;height:15px}
+.theme button[aria-pressed=true]{background:#2A3670;color:#fff}
+.me{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 6px 4px;border-top:1px solid var(--side-line)}
+.me b{display:block;font-size:14px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me small{display:block;font-size:12px;color:var(--side-mute)}
+.me .av,.mtop .av{background:var(--sky);color:var(--ink0);width:32px;height:32px;font-size:12px}
+.me button,.mtop button{width:36px;height:36px;border-radius:8px;border:0;background:transparent;color:var(--side-mute);cursor:pointer;display:grid;place-items:center}
+.me button:hover,.mtop button:hover{background:var(--side-on);color:#fff}
+.col{display:grid;grid-template-rows:auto auto minmax(0,1fr);align-content:start}
+.mtop{display:none}
+.tabbar{display:none}
+.demo-bar{background:var(--warn-bg);color:var(--ink);font-size:13.5px;font-weight:600;padding:9px clamp(16px,2.4vw,32px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.demo-bar a{color:var(--acc);font-weight:700}
+.main{padding:22px clamp(16px,2.4vw,32px) 72px;display:grid;gap:18px;align-content:start;width:100%;max-width:1520px}
+.view{display:grid;gap:16px;align-content:start}
+.vh{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.vh h1{font-size:26px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.vh .note{margin-top:3px;font-size:14px}
+.vha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([data-t=h]) [data-tab=h],body:not([data-t=d]) [data-tab=d],body:not([data-t=e]) [data-tab=e],body:not([data-t=p]):not([data-t=v]) .gen,body:not(.adm) .adm,body:not(.vt) .vt,body[data-c=r] .oh,body[data-c=c] .nc{display:none!important}
+@media(max-width:860px){
+.shell{grid-template-columns:minmax(0,1fr);background:none}
+.side{display:none}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:40;background:var(--side);color:var(--side-ink);padding:8px 10px 8px 16px}
+.mtop .wm{font-size:20px}
+.mtop div{display:flex;align-items:center;gap:6px}
+.main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+.vh h1{font-size:24px}
+.tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--side);border-top:1px solid var(--side-line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:7px 2px 5px;border-radius:10px;color:var(--side-mute);text-decoration:none;font-size:11px;font-weight:600;line-height:1.2}
+.tabbar a[aria-current=page]{background:var(--side-on);color:#fff}
+.tabbar .ic{width:21px;height:21px}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body class="deslogado carregando">
+<script>setTimeout(function(){document.body.classList.remove("carregando")},4000)</script>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-painel" viewBox="0 0 24 24"><path d="M4 4h6v9H4zM14 4h6v5h-6zM14 13h6v7h-6zM4 17h6v3H4z"/></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-prop" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.8 9.6v4.8l3.6-2.4z"/></symbol>
+<symbol id="i-equipe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0M16 4.9a3.2 3.2 0 0 1 0 6.2M17.6 14a6 6 0 0 1 3.4 5.5"/></symbol>
+<symbol id="i-sair" viewBox="0 0 24 24"><path d="M9.5 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3.5M15 16l4-4-4-4M19 12H9.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-dn" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4h.01"/></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+<symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/></symbol>
+<symbol id="i-site" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 7H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/></symbol>
+</svg>
+
+<div class="shell">
+<aside class="side" aria-label="Menu">
+  <a class="brand" href="#painel" aria-label="SkyNEO, área da equipe"><span class="wm" id="topWm">SKYNEO</span><small>equipe</small></a>
+  <nav class="navg" aria-label="Ferramentas">
+    <span class="grp">Acompanhar</span>
+    <a href="#painel" data-nav="d"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg>Painel</a>
+    <a href="#historico" data-nav="h"><svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>Histórico<span class="cnt" data-cnt="ab" title="Propostas em aberto" hidden></span></a>
+    <span class="grp">Criar</span>
+    <a href="#propostas" data-nav="p"><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Propostas</a>
+    <a href="#videos" data-nav="v"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Vídeos</a>
+    <span class="grp adm">Administrar</span>
+    <a href="#equipe" data-nav="e" class="adm"><svg class="ic" aria-hidden="true"><use href="#i-equipe"/></svg>Equipe</a>
+  </nav>
+  <div class="side-foot">
+    <a class="ext" href="/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg>Abrir o site da SkyNEO</a>
+    <div class="theme" role="group" aria-label="Tema da tela">
+      <button type="button" data-th="light" aria-pressed="false" aria-label="Tema claro" title="Claro"><svg class="ic" aria-hidden="true"><use href="#i-sol"/></svg></button>
+      <button type="button" data-th="auto" aria-pressed="true" title="Igual ao do aparelho">Auto</button>
+      <button type="button" data-th="dark" aria-pressed="false" aria-label="Tema escuro" title="Escuro"><svg class="ic" aria-hidden="true"><use href="#i-lua"/></svg></button>
+    </div>
+    <div class="me">
+      <span class="av" data-eu="av" aria-hidden="true"></span>
+      <div><b id="quem"></b><small id="euPapel"></small></div>
+      <button type="button" id="sair" aria-label="Sair" title="Sair"><svg class="ic" aria-hidden="true"><use href="#i-sair"/></svg></button>
+    </div>
+  </div>
+</aside>
+
+<div class="col">
+<div class="demo-bar" id="demoBar" hidden><span>Demonstração com dados fictícios. Nada do que você mudar aqui é salvo.</span><a href="./">Entrar na área da equipe</a></div>
+<header class="mtop">
+  <a href="#painel" aria-label="SkyNEO, área da equipe" style="color:inherit;text-decoration:none"><span class="wm" id="mWm">SKYNEO</span></a>
+  <div><span class="av" data-eu="av" aria-hidden="true"></span><button type="button" id="sairM" aria-label="Sair"><svg class="ic" aria-hidden="true"><use href="#i-sair"/></svg></button></div>
+</header>
+<div class="main" id="conteudo" tabindex="-1">
+
+<div class="view gen">
+<header class="vh"><div><h1 id="genT">Propostas</h1><p class="note" id="genS"></p></div></header>
+<style>
+/* ---------- geradores: painel de campos ---------- */
+.app{display:grid;grid-template-columns:minmax(0,368px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1080px){.app{grid-template-columns:minmax(0,1fr)}}
+.app form{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.app fieldset{border:0;border-top:1px solid var(--line);border-radius:0;background:none;margin:-1px 0 0;padding:16px 16px 18px;display:grid;gap:12px}
+.app legend{float:left;width:100%;padding:0;font-weight:800;font-size:15px;line-height:1.3}
+.app legend+*{clear:both}
+details.fs{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:12px 16px}
+details.fs summary{font-weight:800;font-size:15px;cursor:pointer;min-height:32px}
+details.fs .in{display:grid;gap:12px;padding-top:10px}
+:is(.shell,.login) label{display:grid;gap:5px;font-size:13px;color:var(--mute)}
+:is(.shell,.login) label span{color:var(--ink);font-weight:600}
+:is(.shell,.login) :is(input,select,textarea){width:100%;min-height:40px;padding:8px 11px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card);font-size:15px;line-height:1.35}
+.shell select{appearance:none;-webkit-appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237C86A8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:14px}
+.shell textarea{min-height:84px;resize:vertical}
+.shell input[type=color]{padding:3px;height:40px}
+.shell input[type=file]{padding:7px 8px;font-size:13px}
+:is(.shell,.login) :is(input,select,textarea,button,summary,a):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){:is(.shell,.login) :is(input,select,textarea){font-size:16px;min-height:44px}.btn{min-height:44px}.btn.sm{min-height:38px}}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ai{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.txt{display:grid;gap:10px;border:1px dashed var(--line2);border-radius:var(--r2);padding:12px;background:var(--card2)}
+.logo-row{display:flex;gap:10px;align-items:center}
+.logo-row img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.thumbs figure{margin:0;position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:2/3}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs b{position:absolute;left:6px;top:6px;background:#070B1F;color:#fff;font-size:12px;border-radius:99px;padding:1px 7px}
+.thumbs .ctl{position:absolute;right:4px;bottom:4px;display:flex;gap:4px}
+.thumbs .ctl button{width:32px;height:32px;border-radius:99px;border:0;background:#fff;color:#070B1F;font-weight:800;cursor:pointer}
+</style>
+<main class="app">
+<form id="f" autocomplete="off">
+  <fieldset data-tab="p">
+    <legend>Circuito</legend>
+    <label><span>Circuito da proposta</span><select id="circ"><option value="h">Hotéis · Circuito SkyNEO Hospitality</option><option value="r">Restaurantes · Circuito de Restaurantes</option><option value="c">Hotéis + Restaurantes · os dois circuitos</option></select></label>
+    <p class="note" id="circNote"></p>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Marca da proposta</legend>
+    <p class="note">Preenchido com um exemplo fictício para mostrar o resultado.</p>
+    <label><span>Nome da marca</span><input id="marca" value="Café Atlântico"></label>
+    <label><span>Segmento</span><input id="segmento" value="Cafeteria e confeitaria na Avenida Atlântica"></label>
+    <label><span>Sobre a marca (opcional)</span><textarea id="sobre">Café especial, doces da casa e brunch aos fins de semana. Fica a duas quadras da praia.</textarea></label>
+    <div class="txt">
+      <label><span>Texto pronto por segmento</span><select id="segP"><option value="">Escolha um segmento…</option></select></label>
+      <div class="ai"><button class="btn sky" type="button" id="pedP">Copiar pedido para a IA</button><span class="note" id="aiMsg">Para um texto sob medida: cole o pedido no Claude ou no ChatGPT e traga a resposta para cá.</span></div>
+      <label><span>Resposta da IA</span><textarea id="respP" placeholder="Cole aqui a resposta inteira da IA" style="min-height:70px"></textarea></label>
+      <div class="ai"><button class="btn ghost" type="button" id="usarP">Usar a resposta</button><span class="note">Preenche o argumento e as ideias de uso.</span></div>
+    </div>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Anúncio na capa</legend>
+    <p class="note">Envie a arte vertical da marca, se houver. Sem imagem, a capa mostra o espaço reservado com o nome da marca, como no modelo.</p>
+    <label><span>Imagem do anúncio (opcional)</span><input id="capa" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <div class="logo-row" id="capRow" hidden><img id="capPrev" alt="Imagem da capa" style="width:44px;height:132px;object-fit:cover"><button class="btn ghost" type="button" id="capX">Tirar imagem</button></div>
+  </fieldset>
+
+  <fieldset data-tab="v">
+    <legend>Marca do vídeo</legend>
+    <p class="note">Preenchido com um exemplo fictício para mostrar o resultado.</p>
+    <label><span>Nome da marca</span><input id="vMarca" value="Café Atlântico"></label>
+    <label><span>Segmento</span><input id="vSegmento" value="Cafeteria e confeitaria na Avenida Atlântica"></label>
+    <label><span>Sobre a marca (opcional)</span><textarea id="vSobre">Café especial, doces da casa e brunch aos fins de semana. Fica a duas quadras da praia.</textarea></label>
+    <div class="txt">
+      <label><span>Texto pronto por segmento</span><select id="segV"><option value="">Escolha um segmento…</option></select></label>
+      <div class="ai"><button class="btn sky" type="button" id="pedV">Copiar pedido para a IA</button><span class="note" id="aiMsgV">Para um texto sob medida: cole o pedido no Claude ou no ChatGPT e traga a resposta para cá.</span></div>
+      <label><span>Resposta da IA</span><textarea id="respV" placeholder="Cole aqui a resposta inteira da IA" style="min-height:70px"></textarea></label>
+      <div class="ai"><button class="btn ghost" type="button" id="usarV">Usar a resposta</button><span class="note">Preenche as faixas, a frase, a palavra de impacto e a chamada.</span></div>
+    </div>
+    <div class="row2">
+      <label><span>Cor principal</span><input id="cor" type="color" value="#4A2C1F"></label>
+      <label><span>Cor de destaque</span><input id="cor2" type="color" value="#E8743B"></label>
+    </div>
+    <label><span>Logo</span><input id="logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+    <div class="logo-row" id="logoRow" hidden><img id="logoPrev" alt="Logo enviado"><button class="btn ghost" type="button" id="logoX">Tirar logo</button></div>
+    <div class="row2">
+      <label><span>Link do QR code</span><input id="link" type="url" value="https://instagram.com/" placeholder="https://"></label>
+      <label><span>@ da marca</span><input id="instaMarca" value="@cafeatlantico" placeholder="@marca"></label>
+    </div>
+  </fieldset>
+
+  <fieldset data-tab="v">
+    <legend>Vídeo do totem</legend>
+    <label><span>Fotos (até 6)</span><input id="fotos" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+    <p class="note" id="fotosNote">Sem fotos, o vídeo usa uma imagem de exemplo. A 1ª foto abre o vídeo, a 2ª fica sob a frase, a 3ª com a palavra de impacto e a 4ª no fechamento.</p>
+    <div class="thumbs" id="thumbs"></div>
+    <label><span>Título em faixas (uma por linha, até 3)</span><textarea id="faixas">Seu café
+da manhã
+continua aqui</textarea></label>
+    <label><span>Frase</span><input id="frase" value="Brunch, doces da casa e café especial a duas quadras do hotel"></label>
+    <div class="row2">
+      <label><span>Palavra de impacto</span><input id="impacto" value="humm…"></label>
+      <label><span>Chamada</span><input id="chamada" value="10% para hóspedes"></label>
+    </div>
+    <div class="row3">
+      <label><span>Letra</span><select id="estilo"><option value="classica">Clássica</option><option value="moderna">Moderna</option></select></label>
+      <label><span>Duração</span><select id="dur"><option value="15">15 s</option><option value="10">10 s</option></select></label>
+      <label><span>Tamanho</span><select id="res"><option value="1">256 × 768</option><option value="3">768 × 2304</option></select></label>
+    </div>
+    <p class="note">256 × 768 é a resolução exata da tela do totem. 768 × 2304 é a mesma peça em alta, para apresentações.</p>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Texto da proposta</legend>
+    <label><span>Por que o público do circuito é o público da marca</span><textarea id="argumento">Quem se hospeda em Balneário Camboriú está de férias, longe de casa e procurando onde comer e passear. O lobby é o ponto de partida de cada saída, e o Café Atlântico está a poucos minutos a pé dos hotéis do circuito.</textarea></label>
+    <label><span>Ideias de uso (uma por linha)</span><textarea id="ideias">Café da manhã em destaque nas primeiras horas do dia
+Cupom de 10% para hóspedes pelo QR code
+Brunch de domingo nos fins de semana</textarea></label>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Pacotes</legend>
+    <p class="note">Valores do circuito escolhido. Deixe em branco o pacote que não existir nele.</p>
+    <div class="row2">
+      <label><span>Alta Temporada, por mês (R$)</span><input id="tempMes" type="number" min="0" step="1"></label>
+      <label><span>Meses</span><input id="tempN" type="number" min="1" max="12"></label>
+    </div>
+    <div class="row2">
+      <label><span>Período da temporada</span><input id="tempNome"></label>
+      <label><span>À vista, pagamento único (R$)</span><input id="vista" type="number" min="0" step="1"></label>
+    </div>
+    <div class="row2">
+      <label><span>Temporada estendida, por mês (R$)</span><input id="extMes" type="number" min="0" step="1"></label>
+      <label><span>Meses</span><input id="extN" type="number" min="1" max="12"></label>
+    </div>
+    <div class="row2">
+      <label><span>Anual, por mês (R$)</span><input id="anualMes" type="number" min="0" step="1"></label>
+      <label><span>Meses</span><input id="anualN" type="number" min="1" max="36"></label>
+    </div>
+    <label><span>Condições</span><input id="condicoes" value="Proposta válida por 15 dias."></label>
+    <div class="ai"><button class="btn ghost" type="button" id="restBtn">Voltar aos valores padrão</button><button class="btn ghost adm" type="button" id="padraoBtn">Salvar como padrão do circuito</button></div>
+    <p class="note adm">Como admin, "Salvar como padrão" muda os pacotes e números deste circuito para toda a equipe.</p>
+  </fieldset>
+
+  <fieldset data-tab="p" class="nc">
+    <legend>Locais e números do circuito</legend>
+    <div class="row2">
+      <label><span>Telas no circuito</span><input id="telas" type="number" min="1"></label>
+      <label><span>Exibições/hora por tela</span><input id="exh" type="number" min="1"></label>
+    </div>
+    <label><span>Como são as telas</span><input id="telasDesc"></label>
+    <label><span id="locLab">Hotéis (um por linha)</span><textarea id="hoteis" style="min-height:130px"></textarea></label>
+    <p class="note" id="locNote"></p>
+    <div class="row3">
+      <label><span>Horas/dia</span><input id="horas" type="number" min="1" max="24"></label>
+      <label><span>Dias/mês</span><input id="dias" type="number" min="1" max="31"></label>
+      <label><span>Segundos</span><input id="seg" type="number" min="5"></label>
+    </div>
+    <label><span>Máximo de anunciantes por tela</span><input id="maxAnun" type="number" min="1"></label>
+    <div class="oh" style="display:grid;gap:12px">
+      <p class="note">Hóspedes por mês em cada temporada, dias de estadia e passagens de cada hóspede pelo lobby por dia.</p>
+      <div class="row2">
+        <label><span>Alta (dez a mar)</span><input id="alcA" type="number" min="0"></label>
+        <label><span>Meia estação</span><input id="alcM" type="number" min="0"></label>
+      </div>
+      <div class="row3">
+        <label><span>Corporativo</span><input id="alcB" type="number" min="0"></label>
+        <label><span>Estadia (dias)</span><input id="estadia" type="number" min="1"></label>
+        <label><span>Passagens/dia</span><input id="pass" type="number" min="1"></label>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset data-tab="p">
+    <legend>Quem envia</legend>
+    <label><span>Nome</span><input id="vendedor" placeholder="Seu nome"></label>
+    <div class="row2">
+      <label><span>WhatsApp</span><input id="whats" inputmode="tel" value="(47) 98815-6832"></label>
+      <label><span>E-mail</span><input id="email" type="email" placeholder="voce@skyneomidia.com.br"></label>
+    </div>
+    <label><span>Instagram da SkyNEO</span><input id="instaSky" value="Skyneomidia" placeholder="@skyneomidia"></label>
+  </fieldset>
+</form>
+
+<style>
+/* ---------- geradores: prévia ---------- */
+.prev{display:grid;gap:14px;position:sticky;top:16px}
+body[data-t=p] .prev{position:static}
+@media(max-width:1080px){.prev{position:static}}
+.stage{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:end}
+@media(max-width:560px){.stage{grid-template-columns:minmax(0,1fr)}.stage .solo{max-width:200px;margin:0 auto}}
+.solo canvas{display:block;width:100%;aspect-ratio:1/3;border-radius:10px;background:#000}
+.player{display:flex;align-items:center;gap:10px}
+.player button{width:40px;height:40px;flex:none;border-radius:99px;border:1px solid var(--line2);background:var(--card);cursor:pointer;font-weight:900}
+.shell .player input{flex:1;min-height:auto;padding:0;border:0;background:none;accent-color:var(--acc)}
+.player output{font:500 13px "JetBrains Mono",monospace;color:var(--mute);flex:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prev>.acts,.prev [data-tab=v]>.acts{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--sh)}
+@media(max-width:860px){body[data-t=p] .prev>.acts{top:64px}}
+.fit{width:100%;overflow:hidden;border-radius:10px;position:relative;background:#000}
+.fit>.sc{transform-origin:0 0;position:absolute;left:0;top:0}
+.fit.scene-fit{aspect-ratio:1200/760}
+.fit.page-fit{aspect-ratio:794/1123;border:1px solid var(--line);border-radius:6px;box-shadow:var(--sh)}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+#msg{font-size:14px;color:var(--mute);margin:0;min-height:1.4em}
+.out{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.out video{width:120px;max-height:300px;border-radius:8px;background:#000;flex:none}
+.out.wide video{width:260px}
+.out p{margin:0 0 10px;font-size:15px}
+.h{font-weight:800;font-size:18px;margin:6px 0 0}
+</style>
+<section class="prev" aria-label="Prévia">
+  <div data-tab="v" style="display:grid;gap:16px">
+  <div class="stage">
+    <div class="solo"><canvas id="adCv" width="512" height="1536" aria-label="Prévia do vídeo do anúncio"></canvas></div>
+    <div class="fit scene-fit" id="cenaFit"><div class="sc" id="cena"></div></div>
+  </div>
+  <div class="player"><button type="button" id="play" aria-label="Pausar">❚❚</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Posição no vídeo"><output id="tlab">0:00 / 0:15</output></div>
+  <div class="acts">
+    <button class="btn sky" type="button" id="vidBtn">Baixar vídeo do totem</button>
+    <button class="btn ghost" type="button" id="lobBtn">Baixar vídeo no lobby</button>
+    <button class="btn ghost" type="button" id="capBtn">Baixar quadro (PNG)</button>
+  </div>
+  <div class="bar" id="bar" hidden><i id="barI"></i></div>
+  </div>
+  <div class="acts" data-tab="p">
+    <button class="btn sky" type="button" id="pdfBtn">Baixar proposta A4</button>
+    <button class="btn ghost" type="button" id="txtBtn">Copiar texto para WhatsApp</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <div class="out" id="out" data-tab="v" hidden><video id="outV" controls playsinline muted loop></video><div><p id="outT"></p><button class="btn ghost" type="button" id="outSave">Salvar de novo</button></div></div>
+  <div class="pages" id="pages" data-tab="p"></div>
+</section>
+</main>
+</div><!-- .gen -->
+
+<style>
+/* cena do lobby, 1200x760 */
+.scene{width:1200px;height:760px;position:relative;overflow:hidden;background:linear-gradient(180deg,#2a2520 0 70px,#dccdb6 70px,#cdb99c 578px);font-family:"Inter Tight",sans-serif}
+.s-light{position:absolute;left:0;right:0;top:64px;height:6px;background:#fff4da;box-shadow:0 0 50px 16px rgba(255,232,180,.5)}
+.s-slat{position:absolute;right:40px;top:70px;width:420px;height:508px;background:#6c4f37;display:flex;gap:6px}
+.s-slat i{width:16px;flex:none;background:#8d6b4b}
+.s-plant i{position:absolute;border-radius:50%}
+.s-plant b{position:absolute;left:58px;top:230px;width:74px;height:70px;background:#2f2822;border-radius:4px 4px 14px 14px}
+.s-floor{position:absolute;left:0;right:0;bottom:0;height:182px;background:linear-gradient(180deg,#a99d8c,#e7e0d4 22%,#d6cdbf)}
+.s-floor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 238px,rgba(120,105,85,.25) 238px 240px)}
+.s-desk{position:absolute;left:60px;bottom:150px;width:380px;height:176px;background:linear-gradient(#f2ece2,#d6ccbc);border-radius:6px;box-shadow:0 24px 40px rgba(40,30,20,.25)}
+.s-desk::before{content:"";position:absolute;left:-12px;right:-12px;top:-16px;height:18px;background:#3a2f25;border-radius:5px}
+.s-sign{position:absolute;left:150px;top:300px;font-family:"Instrument Serif",serif;font-style:italic;font-size:48px;color:#5a4836}
+.s-lamp{position:absolute;top:70px;width:2px;background:#2a2520}
+.s-lamp i{position:absolute;left:-26px;bottom:-30px;width:54px;height:34px;border-radius:27px 27px 6px 6px;background:#2f2822;box-shadow:0 26px 40px 10px rgba(255,226,170,.45)}
+.s-shadow{position:absolute;bottom:104px;height:34px;border-radius:50%;background:rgba(40,30,20,.35);filter:blur(10px)}
+.s-plant{position:absolute;right:110px;bottom:120px;width:190px;height:300px}
+.tt{position:absolute;display:flex;flex-direction:column;align-items:center}
+.tt-frame{background:#0c0e15;border-radius:18px;padding:12px}
+.tt-frame canvas,.tt-frame img{display:block;border-radius:6px;background:#000}
+.tt-base{width:58%;height:28px;background:linear-gradient(#1c2030,#0c0e15);border-radius:0 0 10px 10px}
+</style>
+
+<style>
+/* páginas A4, 794x1123 */
+.a4{width:794px;height:1123px;position:relative;overflow:hidden;padding:58px 58px 0;font-family:"Inter Tight",sans-serif;background:#070B1F;color:#EDEFF5}
+.a4.pa{background:#EDEFF5;color:#070B1F}
+.a4.sk{background:#8EA8E8;color:#070B1F}
+.a4 .ey{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8EA8E8}
+.a4.pa .ey{color:#3552A8}.a4.sk .ey{color:#070B1F}
+.a4 h1{font-size:60px;font-weight:900;letter-spacing:-.04em;line-height:.98;margin:10px 0 0}
+.a4 h1 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em;color:#8EA8E8}
+.a4.pa h1 em{color:#3552A8}.a4.sk h1 em{color:#070B1F}
+.a4 .lead{font-size:20px;line-height:1.4;margin:18px 0 0;max-width:660px}
+.a4 .ft{position:absolute;left:58px;right:58px;bottom:34px;padding-top:18px;border-top:1px solid rgba(142,168,232,.25);display:flex;justify-content:space-between;align-items:center}
+.a4.pa .ft{border-color:#C4CADB}
+.a4 .ft .wm{font-size:22px}
+.a4 .ft small{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em}
+.cv .wm.big{font-size:38px}
+.cv .ey{margin-top:56px}
+.cv h1{font-size:72px;margin-top:16px}
+.cv .lead{color:#C5D3F7}
+.cv .bt{position:absolute;left:0;right:58px;bottom:0;height:560px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:40px}
+.cv .tp{background:#000;display:flex;justify-content:center;align-items:flex-end}
+.cv .tp .tt{position:static}
+.cv .ph{background:#8EA8E8;color:#070B1F;border-radius:6px;padding:20px 16px 18px;display:flex;flex-direction:column}
+.cv .ph i{font:500 9px "JetBrains Mono",monospace;letter-spacing:.14em;font-style:normal}
+.cv .ph b{margin-top:auto;font-weight:900;letter-spacing:-.03em;line-height:.95;text-transform:uppercase;overflow-wrap:anywhere}
+.cv .ph em{font-family:"Instrument Serif",serif;font-size:34px;line-height:1}
+.cv .ph .wm{font-size:16px;margin-top:26px}
+.cv .tp .tt-frame{border-radius:16px 16px 0 0;padding:10px 10px 0;background:#1a1f30}
+.cv .st{align-self:end;padding-bottom:92px}
+.cv .st div{border-top:1px solid #24305C;padding:16px 0 14px}
+.cv .st b{display:block;font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.cv .st span{font-size:17px;color:#A9B3D6}
+.cv .who{position:absolute;right:58px;bottom:34px;font-size:14px;color:#A9B3D6;text-align:right}
+.pq .pt{margin-top:26px;border-top:1px solid #C4CADB;padding-top:20px}
+.pq h3{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.pq h3 i{font:500 13px "JetBrains Mono",monospace;color:#3552A8;font-style:normal;margin-right:16px;vertical-align:5px}
+.pq .pt p{margin:10px 0 0;font-size:16px;line-height:1.45;color:#24305C}
+.ci .lst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;margin-top:40px}
+.ci .lst p{margin:0;border-top:1px solid #24305C;padding:13px 0;font-size:22px;font-weight:800;letter-spacing:-.01em;display:flex;gap:16px;align-items:baseline}
+.ci .lst i{font:500 12px "JetBrains Mono",monospace;color:#8EA8E8;font-style:normal;width:22px}
+.ci .ss{position:absolute;left:58px;right:58px;bottom:122px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.ci .ss div{border-top:2px solid #8EA8E8;padding-top:14px}
+.ci .ss i{display:block;font:500 10px/1.5 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#A9B3D6;font-style:normal}
+.ci .ss b{display:block;font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1;margin-top:12px}
+.ci .ss span{display:block;font-size:14px;line-height:1.4;color:#A9B3D6;margin-top:6px}
+.sz .rw{margin-top:26px}
+.sz .rw>div{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;border-top:1px solid #24305C;padding:18px 0}
+.sz .rw i{display:block;font:500 10px/1.5 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#8EA8E8;font-style:normal}
+.sz .rw b{display:block;font-size:40px;font-weight:900;letter-spacing:-.035em;line-height:1.05;margin-top:8px}
+.sz .rw span{font-size:14px;color:#A9B3D6}
+.sz .rw p{margin:0 0 8px;font-size:15px;line-height:1.45;color:#C5D3F7}
+.sz .fim{margin:0;border-top:1px solid #24305C;padding-top:18px;font-size:17px;line-height:1.45}
+.nu .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:24px 0;border-bottom:1px solid #C4CADB}
+.nu .g3 b{display:block;font-size:40px;font-weight:900;letter-spacing:-.035em;line-height:1}
+.nu .g3 span{display:block;margin-top:8px;font-size:15px;color:#4A5275;line-height:1.3}
+.ri .loc{margin-top:40px}
+.ri .loc>div{display:flex;gap:18px;border-top:1px solid #24305C;padding:20px 0}
+.ri .loc i{font:500 12px "JetBrains Mono",monospace;color:#8EA8E8;font-style:normal;width:22px;flex:none;padding-top:8px}
+.ri .loc b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.ri .loc span{display:block;font-size:18px;color:#A9B3D6;margin-top:6px;line-height:1.4}
+.ci .big{position:absolute;left:58px;right:58px;bottom:120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.ci .big div{border-top:2px solid #8EA8E8;padding-top:18px}
+.ci .big b{display:block;font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.ci .big span{font-size:19px;color:#A9B3D6}
+.fm .sp{margin-top:34px}
+.fm .sp div{border-top:1px solid #24305C;padding:14px 0 16px}
+.fm .sp i{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;color:#8EA8E8;font-style:normal;text-transform:uppercase}
+.fm .sp p{margin:6px 0 0;font-size:22px}
+.fm .lp{margin-top:34px;border-top:1px solid #24305C;padding-top:22px}
+.fm .lp .r{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:16px 20px;margin-top:12px;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.fm .lp .r small{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em}
+.fm .lp .r.a{background:#8EA8E8;color:#070B1F}.fm .lp .r.b{background:#EDEFF5;color:#070B1F}.fm .lp .r.c{background:#111733;border:1px solid #24305C}
+.fm .lp p{margin:16px 0 0;text-align:center;font-size:16px;color:#A9B3D6}
+.nu .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:40px;border-top:1px solid #C4CADB}
+.nu .g div{padding:22px 28px 24px 0;border-bottom:1px solid #C4CADB}
+.nu .g div:nth-child(even){padding-left:28px;border-left:1px solid #C4CADB}
+.nu .g b{display:block;font-size:76px;font-weight:900;letter-spacing:-.045em;line-height:1}
+.nu .g span{display:block;margin-top:14px;font-size:20px;color:#4A5275;line-height:1.3}
+.nu .g span strong{color:#070B1F}
+.nu .ob{margin:18px 0 0;font-size:15px;color:#4A5275;line-height:1.45}
+.nu .ob strong{color:#070B1F}
+.iv .pk{border-radius:16px;padding:24px 28px;margin-top:26px;background:#111733;border:1px solid #24305C}
+.iv .pk.best{background:#8EA8E8;color:#070B1F;border:0}
+.iv .pk .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.iv .pk .hd i{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;font-style:normal;text-transform:uppercase;opacity:.85}
+.iv .pk .hd em{font:500 10px "JetBrains Mono",monospace;letter-spacing:.12em;font-style:normal;background:#070B1F;color:#EDEFF5;border-radius:99px;padding:6px 12px}
+.iv .pk h3{font-size:28px;font-weight:600;margin-top:12px}
+.iv .pk b.v{display:block;font-size:58px;font-weight:900;letter-spacing:-.04em;line-height:1.05}
+.iv .pk p{margin:8px 0 0;font-size:18px;opacity:.85}
+.iv .pk .ln{display:flex;justify-content:space-between;border-top:1px solid rgba(142,168,232,.3);margin-top:18px;padding-top:14px;font-size:19px}
+.iv .pk.best .ln{border-color:rgba(7,11,31,.2)}
+.iv .cd{margin:18px 0 0;font-size:15px;color:#A9B3D6}
+.cp table{width:100%;border-collapse:collapse;margin-top:36px;font-size:18px}
+.cp th{text-align:right;font-weight:800;font-size:18px;padding:0 0 14px;line-height:1.2;vertical-align:bottom}
+.cp th:first-child,.cp td:first-child{text-align:left}
+.cp td{text-align:right;padding:15px 0;border-top:1px solid #C4CADB;color:#4A5275}
+.cp td:first-child{color:#4A5275}
+.cp tr.k td{font-weight:800;color:#070B1F;border-top:1px solid #070B1F}
+.cp tr.k td.lo{color:#3552A8}
+.cp .bx{margin-top:44px;background:#070B1F;color:#EDEFF5;border-radius:16px;padding:30px 32px}
+.cp .bx b{display:block;font-size:60px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#C5D3F7}
+.cp .bx p{margin:12px 0 0;font-size:21px;line-height:1.35}
+.cp .ob{margin:22px 0 0;font-size:15px;color:#4A5275}
+.px h1{font-size:66px}
+.px .id{margin-top:36px;border-top:1px solid rgba(7,11,31,.25);padding-top:20px}
+.px .id h3{font-size:22px;font-weight:800}
+.px .id p{margin:10px 0 0;font-size:18px;line-height:1.45}
+.px .id ul{margin:10px 0 0;padding:0;list-style:none}
+.px .id li{font-size:19px;padding:9px 0;border-bottom:1px solid rgba(7,11,31,.15)}
+.px .ct{position:absolute;left:58px;right:58px;bottom:150px;border-top:1px solid rgba(7,11,31,.25);padding-top:18px;display:grid;gap:6px;font-size:21px;font-weight:800}
+.px .ct small{font-weight:600;opacity:.7;font-size:15px}
+.px .wm.big{position:absolute;left:58px;bottom:56px;font-size:58px;color:#070B1F}
+</style>
+
+<style>
+/* ---------- tabelas, filtros, cartões ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 18px;display:grid;gap:12px;align-content:start;margin:0}
+.card-h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-start;justify-content:space-between}
+.card h2{font-size:16px;font-weight:800;line-height:1.25}
+.card .sub{font-size:13px;color:var(--mute);margin:2px 0 0}
+.lk{color:var(--acc);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.lk:hover{text-decoration:underline}
+.tbw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tbw.flat{border:0;border-radius:0;margin:0 -18px -18px;border-top:1px solid var(--line)}
+.tbx{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th{font-size:12.5px;font-weight:600;color:var(--mute);text-align:left;padding:9px 14px;background:var(--card2);border-bottom:1px solid var(--line);white-space:nowrap}
+.tb td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tb tbody tr:last-child td{border-bottom:0}
+.tb tbody tr:hover{background:var(--card2)}
+.tb .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb .dt{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.tb .act{text-align:right;white-space:nowrap}
+.tb .act .btn+.btn{margin-left:6px}
+.tb td>small,.pes small{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.tb .vazio{padding:30px 14px;color:var(--mute);text-align:left}
+.tb .mk{min-width:170px}
+#abT td:first-child{max-width:230px}
+@media(min-width:761px){#abT :is(th,td){padding-left:12px;padding-right:12px}}
+#abT td:first-child :is(b,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pes{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.parada{display:inline-flex;align-items:center;gap:5px;color:var(--warn);font-weight:700}
+.parada .ic{width:15px;height:15px}
+.tfoot{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);background:var(--card2)}
+.tfoot:empty{display:none}
+.st{display:flex;gap:6px;flex-wrap:wrap}
+.shell select.sel{width:auto;min-height:30px;padding:3px 28px 3px 11px;border-radius:999px;font-size:13px;font-weight:600;background-position:right 8px center;background-size:12px;border-color:var(--line2);cursor:pointer}
+.shell select.sel.s-negociacao{background-color:var(--acc-bg);border-color:transparent}
+.shell select.sel.s-fechada{background-color:var(--ok-bg);border-color:transparent}
+.shell select.sel.s-perdida{color:var(--mute)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar .search{display:flex;align-items:center;gap:8px;flex:1 1 240px;max-width:340px;min-height:40px;padding:0 11px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card);color:var(--faint)}
+.toolbar .search:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.shell .toolbar .search input{border:0;padding:0;min-height:38px;background:none;color:var(--ink);outline:0}
+.shell .toolbar select{width:auto}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:13.5px;font-weight:600;cursor:pointer;color:var(--mute)}
+.fchips button b{font-weight:700;font-size:12px;min-width:20px;padding:1px 6px;border-radius:999px;background:var(--card2);color:var(--mute);font-variant-numeric:tabular-nums}
+.fchips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fchips button[aria-pressed=true] b{background:light-dark(rgba(255,255,255,.2),rgba(7,11,31,.14));color:var(--bg)}
+@media(max-width:760px){
+.tb thead{display:none}
+.tb tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+.tb tbody tr:last-child{border-bottom:0}
+.tb td{display:flow-root;border:0;padding:3px 14px 3px 8.6em;text-align:left!important;white-space:normal!important}
+.tb td::before{content:attr(data-l);float:left;width:7.6em;margin-left:-7.6em;color:var(--mute);font-size:13px}
+.tb td.act{padding-left:14px;padding-top:8px}
+.tb td.act::before{content:none}
+.tb .mk{min-width:0}
+#abT td:first-child{max-width:none}
+.tb .dt small{display:inline;margin-left:6px}
+.fchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px;scrollbar-width:none;flex:1 1 100%}
+.fchips button{flex:none}
+.tb .vazio{padding:22px 14px}
+}
+
+/* ---------- entrar ---------- */
+.login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:100dvh;background:var(--card);font-size:15px;line-height:1.5}
+.lform{display:grid;place-items:center;padding:40px 24px}
+.lform form{width:100%;max-width:372px;display:grid;gap:14px}
+.lform .wm{font-size:24px;margin-bottom:26px;justify-self:start}
+.lform h1{font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.lform h1 em{font-family:"Instrument Serif",serif;font-weight:400}
+.lform .note{font-size:14px}
+.lform .btn{min-height:46px;font-size:15px}
+.login .pa{display:none}
+.login.primeiro .pa{display:grid}
+#lmsg{margin:0;min-height:1.4em;font-size:14px;color:var(--mute)}
+.lstage{position:relative;overflow:hidden;background:var(--sky);color:var(--ink0);display:grid;grid-template-columns:auto minmax(0,340px);gap:clamp(28px,5vw,76px);align-items:center;justify-content:center;padding:48px clamp(28px,4vw,64px)}
+.ltotem{display:grid;justify-items:center;filter:drop-shadow(0 30px 34px rgba(7,11,31,.28))}
+.lscreen{width:clamp(150px,15vw,196px);aspect-ratio:1/3;background:#070B1F;border:9px solid #070B1F;border-radius:22px;position:relative;overflow:hidden}
+.lbase{display:block;width:44%;height:22px;background:#070B1F;border-radius:0 0 10px 10px;margin-top:-2px}
+.ls{position:absolute;inset:0;border-radius:13px;box-shadow:inset 0 0 0 1.5px rgba(142,168,232,.3);display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;padding:14px;opacity:0;animation:lsl 9s infinite both}
+.ls small{font-size:13px;font-weight:700;letter-spacing:.02em}
+.ls b{font-size:44px;line-height:.95;font-weight:900;letter-spacing:-.03em}
+.ls1{background:#070B1F;color:#EDEFF5}
+.ls1 small{color:#8EA8E8}
+.ls1 b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:64px;letter-spacing:0}
+.ls2{background:#EDEFF5;color:#070B1F;animation-delay:3s}
+.ls2 b{font-size:84px}
+.ls3{background:#3552A8;color:#EDEFF5;animation-delay:6s}
+.ls3 b{font-size:34px}
+@keyframes lsl{0%{opacity:0;transform:translateY(5%)}4%,33.3%{opacity:1;transform:none}37.3%,100%{opacity:0;transform:translateY(-5%)}}
+.lcopy{display:grid;gap:18px}
+.lcopy p{margin:0}
+.lcap{font-size:14px;font-weight:700}
+.lloop{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lloop li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;padding:9px 12px;border-radius:10px;border:1.5px solid rgba(7,11,31,.28);animation:lli 9s infinite both}
+.lloop li:nth-child(2){animation-delay:3s}.lloop li:nth-child(3){animation-delay:6s}
+.lloop li span{margin-left:auto;font-weight:600;font-size:13px;opacity:.8}
+@keyframes lli{0%,3%{background:transparent;color:#070B1F}4%,33.3%{background:#070B1F;color:#EDEFF5;border-color:#070B1F}37.3%,100%{background:transparent;color:#070B1F}}
+.lbig{font-size:clamp(24px,2.3vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+@media (prefers-reduced-motion:reduce){.ls1{opacity:1}}
+@media(max-width:1020px){.lstage{grid-template-columns:auto}.lcopy{display:none}}
+@media(max-width:860px){.login{grid-template-columns:minmax(0,1fr);border-top:6px solid var(--sky)}.lstage{display:none}.lform{place-items:start center;padding:44px 22px}}
+
+/* ---------- equipe ---------- */
+.acf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,.8fr) auto;gap:10px;align-items:end}
+@media(max-width:900px){.acf{grid-template-columns:minmax(0,1fr)}}
+.roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px;font-size:13.5px;color:var(--mute)}
+.roles b{display:block;color:var(--ink);font-weight:700}
+@media(max-width:760px){.roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<section class="view hist" data-tab="h" aria-label="Histórico de propostas">
+  <header class="vh">
+    <div><h1>Histórico</h1><p class="note" id="histNote"></p></div>
+    <div class="vha"><button class="btn ghost" type="button" id="csvBtn"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Exportar planilha</button></div>
+  </header>
+  <div class="toolbar">
+    <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="busca" type="search" placeholder="Buscar por marca ou vendedor" aria-label="Buscar no histórico"></label>
+    <div class="fchips" id="hChips" role="group" aria-label="Situação"></div>
+    <select id="hCirc" aria-label="Circuito"><option value="">Todos os circuitos</option><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Hotéis + Restaurantes</option></select>
+  </div>
+  <div class="tbw"><div class="tbx"><table class="tb" id="histT"><thead><tr><th>Data</th><th>Marca</th><th class="vt">Vendedor</th><th class="num">Alta temporada</th><th class="num">Anual</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table></div><p class="tfoot" id="histFoot"></p></div>
+</section>
+
+<section class="view eqp adm" data-tab="e" aria-label="Acessos da equipe">
+  <header class="vh"><div><h1>Equipe</h1><p class="note">Só quem está nesta lista consegue criar senha e entrar.</p></div></header>
+  <div class="card" id="acessos">
+    <div class="card-h"><div><h2>Liberar acesso</h2><p class="sub">Depois de liberar, copie o convite na lista e envie pelo WhatsApp. A pessoa cria a própria senha.</p></div></div>
+    <form id="acF" class="acf">
+      <label><span>Nome</span><input id="acN" required></label>
+      <label><span>E-mail</span><input id="acE" type="email" required></label>
+      <label><span>Papel</span><select id="acP"><option value="vendedor">Vendedor</option><option value="gerente">Gerente</option><option value="admin">Admin</option></select></label>
+      <button class="btn sky" type="submit">Liberar acesso</button>
+    </form>
+    <p class="note" id="acMsg" role="status"></p>
+  </div>
+  <div class="tbw"><div class="tbx"><table class="tb" id="acT"><thead><tr><th>Pessoa</th><th>Papel</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table></div></div>
+  <ul class="roles">
+    <li><b>Vendedor</b>Usa os geradores e vê só as próprias propostas.</li>
+    <li><b>Gerente</b>Vê o histórico e o painel da equipe inteira.</li>
+    <li><b>Admin</b>Também muda os pacotes dos circuitos e os acessos.</li>
+  </ul>
+</section>
+
+<style>
+/* ---------- painel: estilo ---------- */
+.dash{--s1:light-dark(#3552A8,#8EA8E8);--f1:light-dark(#9AB1EB,#3A57B0);--f2:light-dark(#5F7BD3,#6F8AD6);--f3:light-dark(#3552A8,#B4C5F3);--lost:light-dark(#BCC2D3,#3A4266);--grid:light-dark(#E6E9F1,#1B2347)}
+.fil{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);padding:2px}
+.seg button{min-height:34px;padding:4px 12px;border:0;border-radius:6px;background:transparent;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shell .fil select{width:auto}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.kpi{padding:16px 18px 15px;display:grid;gap:2px;align-content:start}
+.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi>span{font-size:13px;color:var(--mute);font-weight:600}
+.kpi strong{font-size:clamp(25px,2.5vw,33px);font-weight:800;letter-spacing:-.025em;line-height:1.2;white-space:nowrap}
+.kpi small{font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 7px;align-items:center;line-height:1.35}
+.dl{display:inline-flex;align-items:center;gap:1px;font-style:normal;font-weight:700}
+.dl .ic{width:13px;height:13px;stroke-width:2.6}
+.dl.up{color:var(--ok)}.dl.dn{color:var(--bad)}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.kpi{padding:13px 13px 12px}.kpi strong{font-size:22px}}
+
+.g2{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1500px){.g2.a{grid-template-columns:minmax(0,408px) minmax(0,1fr)}}
+@media(min-width:1040px){.g2.b{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.g2.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* ocupação: o totem é a peça central */
+.ocup{container-type:inline-size;background:#070B1F;color:#EDEFF5;border-radius:var(--r);border:1px solid light-dark(#070B1F,#28336A);padding:16px 20px 22px;display:grid;gap:18px;align-content:start;position:relative;overflow:hidden}
+.ocup::before{content:"";position:absolute;inset:auto -20% -70% 10%;height:130%;background:radial-gradient(closest-side,rgba(142,168,232,.17),transparent);pointer-events:none}
+.oc-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;position:relative}
+.oc-h h2{font-size:16px;font-weight:800;line-height:1.25}
+.oc-h p{margin:0;font-size:13px;color:#A9B3D6}
+.oc-b{display:grid;gap:20px;position:relative}
+.totens{display:flex;gap:18px;align-items:flex-end;justify-content:center}
+.totem{display:grid;justify-items:center;gap:7px;width:126px}
+.tela{width:100%;aspect-ratio:9/24;background:#0D1430;border:2px solid #1D2858;border-radius:12px;padding:6px;display:grid;grid-template-rows:repeat(var(--n,10),minmax(0,1fr));gap:3px;box-shadow:0 0 40px rgba(142,168,232,.16)}
+.cota{border-radius:3px;border:1px solid rgba(142,168,232,.2);display:flex;align-items:center;padding:0 6px;font-size:11px;font-weight:700;line-height:1;color:#070B1F;overflow:hidden;white-space:nowrap}
+.cota span{overflow:hidden;text-overflow:ellipsis}
+.cota.on{background:#8EA8E8;border-color:#8EA8E8}
+.cota.vence{background:#C5D3F7;border-color:#C5D3F7}
+@media (prefers-reduced-motion:no-preference){.ocup.anim .cota.on,.ocup.anim .cota.vence{animation:acende .45s both;animation-delay:calc(var(--i)*60ms)}}
+@keyframes acende{from{background:transparent;border-color:rgba(142,168,232,.2);color:transparent}}
+.pe{width:36%;height:12px;background:#1D2858;border-radius:0 0 7px 7px;margin-top:-8px}
+.totem b{font-size:14.5px;font-weight:800;line-height:1.2}
+.totem small{font-size:12.5px;color:#A9B3D6;text-align:center;line-height:1.3;margin-top:-4px}
+.livre{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}
+.livre .big{font-size:68px;font-weight:900;letter-spacing:-.04em;line-height:.85}
+.livre p{margin:0;font-size:14px;line-height:1.4;color:#C5D3F7}
+.livre p strong{color:#fff;font-size:16px;display:block}
+.leg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;color:#A9B3D6}
+.leg li{display:flex;align-items:center;gap:7px}
+.leg i{width:20px;height:11px;border-radius:3px;border:1px solid rgba(142,168,232,.35)}
+.leg .on{background:#8EA8E8;border-color:#8EA8E8}.leg .vence{background:#C5D3F7;border-color:#C5D3F7}
+.renov{grid-column:1/-1;display:grid;gap:4px;margin-top:6px;padding-top:12px;border-top:1px solid #1D2858}
+.renov h3{font-size:13.5px;font-weight:800;color:#fff;line-height:1.3}
+.renov ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:13.5px;color:#C5D3F7}
+.renov li b{color:#fff;font-weight:700}
+@container (min-width:600px){
+.oc-b{grid-template-columns:auto minmax(0,440px);gap:20px clamp(28px,7cqw,80px);align-items:center;justify-content:center}
+.totem{width:138px}
+.livre{grid-template-columns:minmax(0,1fr)}
+.livre .big{font-size:104px}
+.livre p{font-size:15.5px}.livre p strong{font-size:19px}
+}
+
+.passos{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;font-size:14px;color:var(--mute)}
+.passos li{counter-increment:p;display:grid;gap:3px;align-content:start;padding-top:12px;border-top:2px solid var(--line)}
+.passos li::before{content:counter(p);font-size:13px;font-weight:800;color:var(--acc)}
+.passos b{color:var(--ink);font-size:15px}
+@media(max-width:760px){.passos{grid-template-columns:minmax(0,1fr)}}
+.dash.zero :is(#abertas,.g2.b,.g2.eq){display:none}
+.dash.zero .g2.a{grid-template-columns:minmax(0,1fr)}
+/* gráficos */
+.cols{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;margin-top:16px}
+.yax{display:grid;height:190px;align-content:space-between;font-size:12px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+.plot{position:relative;height:190px;display:flex;align-items:flex-end;gap:5px;background:linear-gradient(var(--grid),var(--grid)) 0 0/100% 1px no-repeat,linear-gradient(var(--grid),var(--grid)) 0 50%/100% 1px no-repeat,linear-gradient(var(--line2),var(--line2)) 0 100%/100% 1px no-repeat}
+.plot .b{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative;border:0;padding:0;background:transparent;cursor:default;min-height:0}
+.plot .b i{display:block;width:min(100%,34px);background:var(--s1);border-radius:4px 4px 0 0}
+.plot .b:hover i,.plot .b:focus-visible i{filter:brightness(1.18)}
+.plot .b em{position:absolute;bottom:calc(var(--h) + 5px);font-style:normal;font-size:12.5px;font-weight:800}
+.xax{grid-column:2;display:flex;gap:5px;margin-top:7px;font-size:12px;color:var(--mute)}
+.xax span{flex:1;text-align:center;white-space:nowrap;overflow:visible}
+.hb{display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr) auto;gap:9px 12px;align-items:center}
+.hb .l{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.hb .t{height:18px;display:flex;align-items:center;border-radius:0 4px 4px 0}
+.hb .t i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}
+.hb .v{font-size:14px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb .v small{font-weight:600;color:var(--mute);margin-left:6px;font-size:12.5px}
+.funil .t{height:30px}
+.hb .sep{grid-column:1/-1;height:1px;background:var(--line);margin:3px 0}
+.vazio-g{font-size:14px;color:var(--mute);padding:14px 0;margin:0}
+.card details summary{font-size:13px;font-weight:700;cursor:pointer;color:var(--mute);min-height:26px;width:fit-content;border-radius:6px}
+.card details table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;font-variant-numeric:tabular-nums}
+.card details td,.card details th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.card details td+td,.card details th+th{text-align:right}
+.tip{position:fixed;z-index:999;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.35;max-width:240px;box-shadow:0 6px 24px rgba(7,11,31,.25)}
+.tip b{display:block}
+</style>
+<section class="view dash" data-tab="d" aria-label="Painel comercial">
+  <header class="vh">
+    <div><h1>Painel</h1><p class="note" id="dNote"></p></div>
+    <div class="vha fil" role="group" aria-label="Filtros do painel">
+      <div class="seg" id="dPer"><button type="button" data-p="mes" aria-pressed="false">Este mês</button><button type="button" data-p="90" aria-pressed="true">90 dias</button><button type="button" data-p="365" aria-pressed="false">12 meses</button><button type="button" data-p="tudo" aria-pressed="false">Tudo</button></div>
+      <select id="dCirc" aria-label="Circuito"><option value="">Todos os circuitos</option><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Hotéis + Restaurantes</option></select>
+      <a class="btn sky" href="#propostas"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nova proposta</a>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="g2 a">
+    <div class="ocup" id="ocup" aria-label="Ocupação dos circuitos agora">
+      <div class="oc-h"><h2>Ocupação agora</h2><p id="ocSub"></p></div>
+      <div class="oc-b"><div class="totens" id="totens"></div><div class="livre" id="livre"></div></div>
+    </div>
+    <div class="card" id="primeiros" hidden>
+      <div><h2>Como este painel se preenche</h2><p class="sub">Ainda não há propostas registradas. São três passos.</p></div>
+      <ol class="passos">
+        <li><b>Gere a proposta</b>Em Propostas, preencha a marca e baixe o PDF. Ela entra no Histórico na hora.</li>
+        <li><b>Marque a situação</b>No Histórico, mude para Em negociação, Fechada ou Perdida conforme a conversa anda.</li>
+        <li><b>Feche a cota</b>Ao marcar Fechada e escolher o plano, a marca ocupa uma cota no totem aqui em cima.</li>
+      </ol>
+      <div><a class="btn sky" href="#propostas"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Criar a primeira proposta</a></div>
+    </div>
+    <div class="card" id="abertas">
+      <div class="card-h"><div><h2>Em aberto</h2><p class="sub" id="abSub"></p></div><a class="lk" href="#historico">Ver o histórico</a></div>
+      <div class="tbw flat"><div class="tbx"><table class="tb" id="abT"><thead><tr><th>Marca</th><th class="vt">Vendedor</th><th class="num">Alta temporada</th><th>Situação</th><th class="num">Parada há</th><th></th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+  </div>
+
+  <div class="g2 b">
+    <figure class="card"><div><h2 id="cTimeT">Propostas por semana</h2><p class="sub">Cada PDF baixado conta como uma proposta.</p></div><div id="cTime"></div><details><summary>Ver em tabela</summary><table id="cTimeTb"></table></details></figure>
+    <figure class="card"><div><h2>Funil</h2><p class="sub">Até onde as propostas do período chegaram.</p></div><div id="cFunil"></div><details><summary>Ver em tabela</summary><table id="cFunilTb"></table></details></figure>
+  </div>
+  <div class="g2 eq">
+    <figure class="card vt"><div><h2>Por vendedor</h2><p class="sub">Propostas geradas e valor fechado no período.</p></div><div id="cVend"></div><details><summary>Ver em tabela</summary><table id="cVendTb"></table></details></figure>
+    <figure class="card"><div><h2>Por segmento</h2><p class="sub">Que tipo de marca está recebendo proposta.</p></div><div id="cSeg"></div><details><summary>Ver em tabela</summary><table id="cSegTb"></table></details></figure>
+  </div>
+</section>
+
+</div><!-- .main -->
+</div><!-- .col -->
+</div><!-- .shell -->
+
+<nav class="tabbar" aria-label="Ferramentas">
+  <a href="#painel" data-nav="d"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg>Painel</a>
+  <a href="#historico" data-nav="h"><svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>Histórico</a>
+  <a href="#propostas" data-nav="p"><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Propostas</a>
+  <a href="#videos" data-nav="v"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Vídeos</a>
+  <a href="#equipe" data-nav="e" class="adm"><svg class="ic" aria-hidden="true"><use href="#i-equipe"/></svg>Equipe</a>
+</nav>
+<style>body.deslogado .tabbar{display:none}body:not(.vt) .g2.eq{grid-template-columns:minmax(0,1fr)}</style>
+
+<section class="login" aria-label="Entrar">
+  <div class="lform">
+  <form id="lf" autocomplete="on">
+    <span class="wm" id="loginWm">SKYNEO</span>
+    <h1 id="lh">Entrar na <em>área da equipe</em></h1>
+    <p class="note" id="lnote">Acesso só para a equipe da SkyNEO. Esqueceu a senha? Peça à Eliane para liberar uma nova.</p>
+    <label><span>E-mail</span><input id="le" type="email" autocomplete="username" required></label>
+    <label><span>Senha</span><input id="ls" type="password" autocomplete="current-password" minlength="8" required></label>
+    <label class="pa"><span>Repita a senha</span><input id="ls2" type="password" autocomplete="new-password" minlength="8"></label>
+    <button class="btn sky" type="submit" id="lb">Entrar</button>
+    <button class="btn ghost" type="button" id="lmodo">Primeiro acesso? Crie sua senha</button>
+    <p id="lmsg" role="status"></p>
+  </form>
+  </div>
+  <div class="lstage" aria-hidden="true">
+    <div class="ltotem"><div class="lscreen">
+      <div class="ls ls1"><small>sua marca</small><b>aqui</b></div>
+      <div class="ls ls2"><b>15</b><small>segundos por exibição</small></div>
+      <div class="ls ls3"><small>conteúdo do</small><b>local</b></div>
+    </div><i class="lbase"></i></div>
+    <div class="lcopy">
+      <p class="lcap">O loop de cada tela</p>
+      <ol class="lloop"><li>Anunciante<span>15 s</span></li><li>Anunciante<span>15 s</span></li><li>Conteúdo do local<span>15 s</span></li></ol>
+      <p class="lbig">Cada marca aparece 15 vezes por hora, em cada tela.</p>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<div id="render" style="position:fixed;left:0;top:0;z-index:998;pointer-events:none;visibility:hidden"></div>
+<div id="qrTmp" hidden></div>
+<style>.busy{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:800}</style>
+<div class="busy" id="busy" hidden>Montando o arquivo…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="../config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const F = ['marca','segmento','sobre','vMarca','vSegmento','vSobre','cor','cor2','link','instaMarca','faixas','frase','impacto','chamada','estilo','dur','res','argumento','ideias','tempMes','tempN','tempNome','vista','anualMes','anualN','condicoes','hoteis','telas','telasDesc','exh','horas','dias','seg','maxAnun','extMes','extN','estadia','alcA','alcM','alcB','pass','vendedor','whats','email','instaSky'];
+const KEY = 'skyneo-equipe-v1';
+const downloads = {save: async ({filename, data}) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000); }};
+const W0 = 256, H0 = 768;
+const A = {photos: [], sample: [], logo: null, qr: null};
+const CF = ['tempMes','tempN','tempNome','vista','extMes','extN','anualMes','anualN','hoteis','telas','telasDesc','exh','horas','dias','seg','maxAnun','estadia','alcA','alcM','alcB','pass'];
+const DEF = {h: {}, r: {}, c: {}}; // vem da tabela circuitos depois do login
+const CV = {h: null, r: null, c: null};
+let circ = 'h';
+let capSrc = '', tab = 'p', logoSrc = '', sb = null, eu = null, uid = null, TEXTOS = [], HIST = [], CUR = null, working = false, last = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int = (v, d) => { const n = parseFloat(v); return isFinite(n) ? n : d; };
+const brl = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+const brl2 = (n, k) => 'R$ ' + n.toLocaleString('pt-BR', {minimumFractionDigits: k, maximumFractionDigits: k});
+const num = n => Math.round(n).toLocaleString('pt-BR');
+const hex = (v, d) => /^#[0-9a-f]{6}$/i.test(v) ? v : d;
+const rgb = h => [1,3,5].map(i => parseInt(h.substr(i,2),16));
+const lum = h => { const c = rgb(h).map(v => v/255).map(v => v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+const mix = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2,'0')).join('');
+const on = h => ratio(h, '#FFFFFF') >= ratio(h, '#070B1F') ? '#FFFFFF' : '#070B1F';
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = t => 1 - (1 - t) ** 3;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const hoje = () => { const d = new Date(); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); };
+const two = n => String(n).padStart(2, '0');
+
+const WMP = 'M0 0h16v100H0zM0 0h18l52 100H52zM54 0h16v100H54zM80 0h70v18H80zM80 41h70v18H80zM80 82h70v18H80z';
+const wm = (color, cls = '') => `<span class="wm ${cls}" style="color:${color}" role="img" aria-label="SkyNEO">SKY<svg viewBox="0 0 236 100" aria-hidden="true"><path d="${WMP}" fill="${color}"/><rect x="169" y="9" width="58" height="82" rx="14" fill="none" stroke="${color}" stroke-width="18"/></svg></span>`;
+$('topWm').outerHTML = wm('#EDEFF5'); $('mWm').outerHTML = wm('#EDEFF5'); $('loginWm').outerHTML = wm('currentColor');
+
+function nums(o) {
+  const x = {};
+  x.locL = String(o.hoteis || '').split('\n').map(s => s.trim()).filter(Boolean).slice(0, 16).map(l => { const [a, ...b] = l.split('|'); return {nome: a.trim(), det: b.join('|').trim()}; });
+  x.hoteisL = x.locL.map(y => y.nome); x.nl = x.locL.length || 1;
+  x.n = Math.max(1, int(o.telas, x.nl)); x.telasDesc = String(o.telasDesc || '').trim();
+  x.exhN = int(o.exh, 15); x.horasN = int(o.horas, 20); x.diasN = int(o.dias, 30); x.segN = int(o.seg, 15); x.maxN = int(o.maxAnun, 10);
+  x.hCirc = x.exhN * x.n; x.dia = x.hCirc * x.horasN; x.mes = x.dia * x.diasN;
+  x.alcAN = int(o.alcA, 28100); x.alcMN = int(o.alcM, 21070); x.alcBN = int(o.alcB, 13890); x.estN = int(o.estadia, 5); x.passN = int(o.pass, 5);
+  x.imp = x.alcAN * x.estN * x.passN; x.uniA = x.alcAN * 4; x.uniAno = (x.alcAN + x.alcMN + x.alcBN) * 4;
+  return x;
+}
+function data() {
+  const d = {}; F.forEach(k => d[k] = $(k).value.trim());
+  d.c1 = hex(d.cor, '#4A2C1F'); d.c2 = hex(d.cor2, '#E8743B');
+  d.f1 = on(d.c1); d.f2 = on(d.c2);
+  d.panel = mix(d.c1, '#FFFFFF', .88);
+  d.dk = ratio(d.c1, d.panel) >= 4.5 ? d.c1 : ratio(mix(d.c1, '#000000', .5), d.panel) >= 4.5 ? mix(d.c1, '#000000', .5) : '#070B1F';
+  d.font = d.estilo === 'moderna' ? '"Inter Tight", sans-serif' : '"Playfair Display", serif';
+  d.D = d.dur === '10' ? 10 : 15;
+  d.faixasL = d.faixas.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
+  d.ideiasL = d.ideias.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
+  d.circ = circ;
+  if (circ === 'c') {
+    const H = d.H = nums({...DEF.h, ...(CV.h || {})}), R = d.R = nums({...DEF.r, ...(CV.r || {})});
+    Object.assign(d, H, {n: H.n + R.n, hCirc: H.hCirc + R.hCirc, dia: H.dia + R.dia, mes: H.mes + R.mes, nl: H.nl + R.nl, locL: [...H.locL, ...R.locL]});
+    d.hoteisL = d.locL.map(x => x.nome);
+  } else { Object.assign(d, nums(readCF())); d[circ === 'r' ? 'R' : 'H'] = nums(readCF()); }
+  const tm = int(d.tempMes, 0), tn = Math.max(1, int(d.tempN, 4)), vi = int(d.vista, 0), em = int(d.extMes, 0), en = Math.max(1, int(d.extN, 6)), am = int(d.anualMes, 0), an = Math.max(1, int(d.anualN, 12));
+  const ms = n => n + (n > 1 ? ' meses' : ' mês');
+  d.P = [
+    {nome: 'Temporada ' + tn + 'x', box: 'Pacote Alta Temporada', per: ms(tn), mes: brl(tm), total: tm * tn, ex: d.mes * tn},
+    em > 0 ? {nome: 'Temporada ' + en + 'x', box: 'Pacote Temporada de ' + ms(en), per: ms(en), mes: brl(em), total: em * en, ex: d.mes * en}
+      : vi > 0 ? {nome: 'Temporada à vista', box: 'Pacote Alta Temporada à vista', per: ms(tn), mes: 'único', total: vi, ex: d.mes * tn} : null,
+    {nome: 'Anual ' + an + 'x', box: 'Pacote Anual', per: ms(an), mes: brl(am), total: am * an, ex: d.mes * an}].filter(Boolean);
+  d.Pt = d.P[0]; d.Pa = d.P[d.P.length - 1];
+  d.P.forEach(p => { p.cpm = p.ex ? Math.floor(p.total / p.ex * 100000) / 100 : 0; p.un = p.ex ? Math.floor(p.total / p.ex * 1000) / 1000 : 0; });
+  d.vista = vi; const vp = tm * tn ? (1 - vi / (tm * tn)) * 100 : 0;
+  d.vLab = Math.round(vp) > 0 && Math.abs(vp - Math.round(vp)) < .05 ? `À vista (${Math.round(vp)}% de desconto)` : 'À vista, pagamento único';
+  Object.assign(d, {tm, tn, em, en, am, an});
+  d.lo = d.P.reduce((a, b, i) => b.cpm && b.cpm < d.P[a].cpm ? i : a, 0);
+  d.nomeM = d.marca || 'Sua marca'; d.vNome = d.vMarca || 'Sua marca';
+  return d;
+}
+
+/* ---------- vídeo: desenho em canvas, unidades de 256 x 768 ---------- */
+function rr(c, x, y, w, h, r) { r = Math.min(r, w/2, h/2); c.beginPath(); c.moveTo(x+r, y); c.arcTo(x+w, y, x+w, y+h, r); c.arcTo(x+w, y+h, x, y+h, r); c.arcTo(x, y+h, x, y, r); c.arcTo(x, y, x+w, y, r); c.closePath(); }
+function cover(c, img, x, y, w, h, z = 1, fx = .5, fy = .5) {
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  if (img) { const iw = img.width, ih = img.height, s = Math.max(w/iw, h/ih) * z, dw = iw*s, dh = ih*s; c.drawImage(img, x + (w-dw)*fx, y + (h-dh)*fy, dw, dh); }
+  else { c.fillStyle = '#333'; c.fillRect(x, y, w, h); }
+  c.restore();
+}
+function contain(c, img, x, y, w, h) { const s = Math.min(w/img.width, h/img.height), dw = img.width*s, dh = img.height*s; c.drawImage(img, x + (w-dw)/2, y + (h-dh)/2, dw, dh); }
+function wrap(c, text, maxW) {
+  const out = [];
+  String(text).split('\n').forEach(par => {
+    let line = '';
+    par.split(/\s+/).filter(Boolean).forEach(w => { const t = line ? line + ' ' + w : w; if (c.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; } });
+    if (line) out.push(line);
+  });
+  return out;
+}
+function fitText(c, text, maxW, maxL, s0, sMin, fn) {
+  let r;
+  for (let s = s0; s >= sMin; s--) { c.font = fn(s); const L = wrap(c, text, maxW); r = {lines: L.slice(0, maxL), size: s}; if (L.length <= maxL && L.every(l => c.measureText(l).width <= maxW)) return r; }
+  return r;
+}
+const sans = (s, w = 800) => `${w} ${s}px "Inter Tight", sans-serif`;
+const photo = k => { const P = A.photos.length ? A.photos : A.sample; return P[k % P.length]; };
+
+function sc0(c, lt, sd, d) {
+  cover(c, photo(0), 0, 0, W0, H0, 1.04 + .1 * (lt / sd));
+  const g = c.createLinearGradient(0, 0, 0, 320); g.addColorStop(0, 'rgba(0,0,0,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W0, 320);
+  const fn = s => `900 ${s}px ${d.font}`;
+  let size = 30, lines = [];
+  for (; size >= 14; size--) { c.font = fn(size); lines = d.faixasL.flatMap(l => wrap(c, l.toUpperCase(), 206)); if (lines.length <= 4 && lines.every(l => c.measureText(l).width <= 206)) break; }
+  lines = lines.slice(0, 4);
+  const h = Math.round(size * 1.45); let y = 30;
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  lines.forEach((ln, k) => {
+    const a = clamp((lt - .2 - .16 * k) / .5);
+    if (a > 0) {
+      c.font = fn(size); const pw = c.measureText(ln).width + size * 1.1, x = (W0 - pw) / 2 - (1 - ease(a)) * W0 * .7;
+      c.globalAlpha = Math.min(1, a * 1.6); c.fillStyle = d.c1; rr(c, x, y, pw, h, h / 2); c.fill();
+      c.fillStyle = d.f1; c.fillText(ln, x + pw / 2, y + h / 2 + size * .05);
+    }
+    y += h + 7;
+  });
+  c.globalAlpha = 1;
+  if (d.chamada) {
+    const a = clamp((lt - .35 - .16 * lines.length) / .45);
+    if (a > 0) {
+      const T = fitText(c, d.chamada.toUpperCase(), 196, 2, 18, 11, s => sans(s, 900));
+      const bh = T.lines.length * T.size * 1.15 + 18, by = y + 4 + (1 - ease(a)) * 14;
+      c.globalAlpha = a; c.fillStyle = d.c2; rr(c, 22, by, W0 - 44, bh, 10); c.fill();
+      c.fillStyle = d.f2; c.font = sans(T.size, 900);
+      T.lines.forEach((l, i) => c.fillText(l, W0 / 2, by + 9 + T.size * .6 + i * T.size * 1.15));
+      c.globalAlpha = 1;
+    }
+  }
+}
+function sc1(c, lt, sd, d) {
+  const top = Math.round(H0 * .47);
+  cover(c, photo(1), 0, top, W0, H0 - top, 1.18, .5, .15 + .7 * (lt / sd));
+  c.fillStyle = d.panel; c.fillRect(0, 0, W0, top);
+  const T = fitText(c, (d.frase || d.vNome).toUpperCase(), 216, 6, 34, 14, s => `900 ${s}px ${d.font}`);
+  const lh = T.size * 1.06, th = T.lines.length * lh, y0 = (top - th) / 2 - 8;
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `900 ${T.size}px ${d.font}`; c.fillStyle = d.dk;
+  T.lines.forEach((l, i) => { const a = clamp((lt - .15 - .1 * i) / .45); if (a <= 0) return; c.globalAlpha = a; c.fillText(l, W0 / 2, y0 + lh * i + lh / 2 + (1 - ease(a)) * 10); });
+  const a = clamp((lt - .5 - .1 * T.lines.length) / .5);
+  c.globalAlpha = 1; c.fillStyle = d.c2; const bw = 44 * ease(a); c.fillRect((W0 - bw) / 2, y0 + th + 12, bw, 4);
+}
+function sc2(c, lt, sd, d) {
+  cover(c, photo(2), 0, 0, W0, H0, 1.18 - .12 * (lt / sd));
+  if (!d.impacto) return;
+  const a = clamp((lt - .25) / .5), e = ease(a);
+  const g = c.createLinearGradient(0, H0/2 - 95, 0, H0/2 + 95);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.88)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.globalAlpha = a; c.fillStyle = g; c.fillRect(0, H0/2 - 95, W0, 190);
+  const T = fitText(c, d.impacto, 224, 2, 54, 20, s => `900 ${s}px ${d.font}`);
+  const lh = T.size * 1.05, sc = .85 + .15 * e;
+  c.save(); c.translate(W0/2, H0/2); c.scale(sc, sc);
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `900 ${T.size}px ${d.font}`; c.fillStyle = ratio(d.dk, '#FFFFFF') >= 4.5 ? d.dk : '#070B1F';
+  T.lines.forEach((l, i) => c.fillText(l, 0, (i - (T.lines.length - 1) / 2) * lh));
+  c.restore(); c.globalAlpha = 1;
+}
+function sc3(c, lt, sd, d) {
+  c.fillStyle = d.c1; c.fillRect(0, 0, W0, H0);
+  c.fillStyle = d.c2; c.beginPath(); c.moveTo(0, H0 - 150); c.lineTo(W0, H0 - 205); c.lineTo(W0, H0); c.lineTo(0, H0); c.closePath(); c.fill();
+  const a0 = ease(clamp(lt / .5));
+  c.globalAlpha = a0; c.textAlign = 'center'; c.textBaseline = 'middle';
+  if (A.logo) { c.save(); c.fillStyle = '#FFFFFF'; contain(c, A.logo, 33, 26 + (1 - a0) * 10, 190, 66); c.restore(); }
+  else { const T = fitText(c, d.vNome, 210, 2, 30, 14, s => `900 ${s}px ${d.font}`); c.font = `900 ${T.size}px ${d.font}`; c.fillStyle = d.f1; T.lines.forEach((l, i) => c.fillText(l, W0/2, 59 + (i - (T.lines.length - 1) / 2) * T.size * 1.05)); }
+  const a1 = ease(clamp((lt - .2) / .6)), cw = 204, ch = H0 - 408, cx = (W0 - cw) / 2, cy = 112;
+  c.globalAlpha = a1; c.save(); c.translate(W0/2, cy + ch/2); const s1 = .9 + .1 * a1; c.scale(s1, s1); c.translate(-W0/2, -(cy + ch/2));
+  rr(c, cx, cy, cw, ch, 14); c.save(); c.clip(); cover(c, photo(3), cx, cy, cw, ch, 1.12 - .08 * (lt / sd)); c.restore(); c.restore();
+  if (d.chamada) {
+    const a = ease(clamp((lt - .55) / .45)); c.globalAlpha = a;
+    const T = fitText(c, d.chamada, 196, 1, 19, 11, s => sans(s, 900)); c.font = sans(T.size, 900);
+    const pw = c.measureText(T.lines[0]).width + 34, ph = T.size * 2.1, py = cy + ch + 24 + (1 - a) * 10;
+    c.fillStyle = d.f1; rr(c, (W0 - pw) / 2, py, pw, ph, ph / 2); c.fill(); c.fillStyle = d.c1; c.fillText(T.lines[0], W0/2, py + ph/2 + 1);
+  }
+  const a2 = ease(clamp((lt - .8) / .45)); c.globalAlpha = a2;
+  let y = H0 - 188;
+  if (A.qr) { c.fillStyle = '#FFFFFF'; rr(c, W0/2 - 46, y, 92, 92, 8); c.fill(); c.drawImage(A.qr, W0/2 - 40, y + 6, 80, 80); y += 104; c.fillStyle = d.f2; c.font = sans(11, 800); c.fillText('Aponte a câmera', W0/2, y + 4); y += 20; }
+  if (d.instaMarca) { c.fillStyle = d.f2; c.font = sans(14, 800); c.fillText(d.instaMarca, W0/2, y + 6); }
+  c.globalAlpha = 1;
+}
+const SC = [sc0, sc1, sc2, sc3];
+function drawFrame(ctx, W, H, t, d) {
+  const u = W / W0, D = d.D, B = [0, .27, .54, .74, 1].map(x => x * D), TR = .45;
+  let i = 0; while (i < 3 && t >= B[i + 1]) i++;
+  const lt = t - B[i];
+  ctx.setTransform(u, 0, 0, H / H0, 0, 0);
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W0, H0);
+  if (i > 0 && lt < TR) {
+    const p = ease(lt / TR), pd = B[i] - B[i - 1];
+    ctx.save(); ctx.translate(0, -p * H0 * .3); SC[i - 1](ctx, pd, pd, d); ctx.restore();
+    ctx.save(); ctx.translate(0, (1 - p) * H0); ctx.beginPath(); ctx.rect(0, 0, W0, H0); ctx.clip(); SC[i](ctx, lt, B[i + 1] - B[i], d); ctx.restore();
+  } else SC[i](ctx, lt, B[i + 1] - B[i], d);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+}
+
+function makeSample(k) {
+  const c = document.createElement('canvas'); c.width = 900; c.height = 1200; const x = c.getContext('2d');
+  x.fillStyle = '#6b4630'; x.fillRect(0, 0, 900, 1200);
+  for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(${i % 2 ? '40,22,12' : '150,100,70'},.18)`; x.fillRect(0, i * 48 + (i * 13) % 17, 900, 3 + (i * 7) % 9); }
+  const cx = k ? 520 : 430, cy = k ? 560 : 640, s = k ? 1.35 : 1;
+  x.save(); x.translate(cx, cy); x.scale(s, s);
+  x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 50; x.shadowOffsetY = 24;
+  x.fillStyle = '#f3efe8'; x.beginPath(); x.arc(0, 0, 300, 0, 7); x.fill(); x.shadowColor = 'transparent';
+  x.fillStyle = '#e6dfd4'; x.beginPath(); x.arc(0, 0, 250, 0, 7); x.fill();
+  x.fillStyle = '#fbf8f3'; rr(x, 200, -40, 130, 80, 40); x.fill();
+  x.beginPath(); x.arc(0, 0, 215, 0, 7); x.fill();
+  const g = x.createRadialGradient(-30, -30, 20, 0, 0, 185); g.addColorStop(0, '#9a6236'); g.addColorStop(1, '#3d2214');
+  x.fillStyle = g; x.beginPath(); x.arc(0, 0, 182, 0, 7); x.fill();
+  x.fillStyle = '#ecd6b8'; x.beginPath(); x.arc(-42, -30, 52, 0, 7); x.arc(42, -30, 52, 0, 7); x.fill();
+  x.beginPath(); x.moveTo(-92, -14); x.lineTo(0, 100); x.lineTo(92, -14); x.closePath(); x.fill();
+  x.restore();
+  return c;
+}
+
+function makeQR() {
+  const url = $('link').value.trim(); A.qr = null;
+  if (window.QRCode && /^https?:\/\/\S+$/.test(url)) {
+    const t = $('qrTmp'); t.innerHTML = '';
+    try { new QRCode(t, {text: url, width: 256, height: 256, colorDark: '#070B1F', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M}); A.qr = t.querySelector('canvas'); } catch (e) {}
+  }
+}
+
+/* ---------- prévia ao vivo ---------- */
+const adCv = $('adCv'), adCtx = adCv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing = !reduce, tCur = 2.6, tBase = performance.now() - 2600;
+const mmss = s => Math.floor(s / 60) + ':' + two(Math.floor(s % 60));
+function paint() {
+  if (!CUR) return;
+  drawFrame(adCtx, adCv.width, adCv.height, tCur, CUR);
+  const lc = $('cena').querySelector('canvas');
+  if (lc) lc.getContext('2d').drawImage(adCv, 0, 0, lc.width, lc.height);
+  $('scrub').value = Math.round(tCur / CUR.D * 1000);
+  $('tlab').textContent = mmss(tCur) + ' / ' + mmss(CUR.D);
+}
+function tick(now) {
+  if (playing && !document.hidden && CUR && tab === 'v') { tCur = ((now - tBase) / 1000) % CUR.D; paint(); }
+  requestAnimationFrame(tick);
+}
+function setPlay(p) { playing = p; tBase = performance.now() - tCur * 1000; $('play').textContent = p ? '❚❚' : '▶'; $('play').setAttribute('aria-label', p ? 'Pausar' : 'Tocar'); if (!p) paint(); }
+$('play').addEventListener('click', () => setPlay(!playing));
+$('scrub').addEventListener('input', e => { tCur = e.target.value / 1000 * (CUR ? CUR.D : 15); setPlay(false); });
+
+/* ---------- cena do lobby ---------- */
+const LEAF = [[95,120,16,70,-8,'#3f6b45'],[60,150,14,62,-34,'#3f6b45'],[130,150,14,62,32,'#3f6b45'],[40,195,12,46,-58,'#3f6b45'],[150,195,12,46,56,'#3f6b45'],[110,105,10,56,14,'#2e5235'],[78,125,10,52,-22,'#2e5235']];
+const plant = `<div class="s-plant" aria-hidden="true"><b></b>${LEAF.map(([x, y, rx, ry, r, c]) => `<i style="left:${x - rx}px;top:${y - ry}px;width:${rx * 2}px;height:${ry * 2}px;transform:rotate(${r}deg);background:${c}"></i>`).join('')}</div>`;
+function scene(d) {
+  return `<div class="scene">
+    <div class="s-light"></div><div class="s-slat">${'<i></i>'.repeat(19)}</div><div class="s-floor"></div>
+    <div class="s-sign">Recepção</div>
+    <div class="s-lamp" style="left:170px;height:120px"><i></i></div><div class="s-lamp" style="left:330px;height:120px"><i></i></div>
+    <div class="s-desk"></div>
+    <div class="s-shadow" style="left:600px;width:300px"></div>
+    <div class="tt" style="left:640px;bottom:118px"><div class="tt-frame" style="box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 90px ${d.c1}88"><canvas width="340" height="1020" style="width:170px;height:510px"></canvas></div><div class="tt-base"></div></div>
+    ${plant}
+  </div>`;
+}
+
+/* ---------- proposta A4 ---------- */
+function poster(d) {
+  const c = document.createElement('canvas'); c.width = 384; c.height = 1152;
+  drawFrame(c.getContext('2d'), 384, 1152, d.D * .22, d);
+  return c.toDataURL('image/jpeg', .9);
+}
+const ft = (n, tot, dark) => `<div class="ft">${wm(dark ? '#EDEFF5' : '#070B1F')}<small>PROPOSTA COMERCIAL · ${two(n)}/${two(tot)}</small></div>`;
+const SAZ = [
+  ['Alta temporada', 'Dezembro a março', '90–100%', 'Perfil: famílias e turistas de lazer (SP, PR, RS e Mercosul) com alto ticket médio de consumo e estadia média de 4 a 7 dias.', 'Impacto na mídia: pico máximo de rotatividade e exposição em massa.'],
+  ['Média e feriados', 'Abr, jul, out e nov', '70–85%', 'Perfil: feriados prolongados, férias escolares de inverno e grandes eventos/congressos na cidade.', 'Impacto na mídia: público qualificado com alta disposição para gastronomia, compras e entretenimento.'],
+  ['Baixa temporada', 'Mai, jun, ago e set', '55–65%', 'Perfil: turismo corporativo, feiras de negócios e grupos da melhor idade (público com alta disponibilidade financeira e tempo livre). Momento ideal de promover o encantamento e entrar no radar para as férias de família.', 'Impacto na mídia: menor ruído publicitário na cidade e maior tempo de atenção no lobby.']];
+function capa(d) {
+  if (capSrc) return `<img src="${capSrc}" alt="" style="width:170px;height:510px;object-fit:cover">`;
+  const L = Math.max(4, ...d.nomeM.split(/\s+/).map(w => w.length)), fs = Math.max(16, Math.min(34, Math.floor(142 / (L * .64))));
+  return `<div class="ph" style="width:170px;height:510px"><i>ANÚNCIO · ${d.segN} S</i><b style="font-size:${fs}px">${d.marca ? esc(d.nomeM) : 'Sua marca'}</b><em>aqui</em>${wm('#070B1F')}</div>`;
+}
+const cols = (L, row) => { const h = Math.ceil(L.length / 2); return `<div>${L.slice(0, h).map((x, i) => row(x, i)).join('')}</div><div>${L.slice(h).map((x, i) => row(x, i + h)).join('')}</div>`; };
+
+function capaPg(d, post, ey, h1, lead, st) {
+  const M = esc(d.nomeM);
+  return `<section class="a4 cv">${wm('#EDEFF5', 'big')}
+  <div class="ey">${ey}</div>
+  <h1${d.circ === 'c' ? ' style="font-size:62px"' : ''}>${d.marca ? M : 'Sua marca'} ${h1}</h1>
+  <p class="lead">${lead}</p>
+  <div class="bt"><div class="tp"><div class="tt"><div class="tt-frame">${post}</div></div></div>
+  <div class="st">${st.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
+  <div class="who">${d.marca ? 'Preparada para ' + M : ''}${d.vendedor ? (d.marca ? ' por ' : 'Preparada por ') + esc(d.vendedor) : ''}${d.marca || d.vendedor ? ' · ' : ''}${hoje()}</div>
+</section>`;
+}
+function fmPg(d, n, tot, quarta, local, telasTxt) {
+  const M = esc(d.nomeM);
+  return `<section class="a4 fm"><div class="ey">Formato e exibição</div>
+  <h1>Como sua marca <em>aparece.</em></h1>
+  <div class="sp">
+    <div><i>Telas</i><p>${telasTxt || `<b>${d.n} ${d.circ === 'r' ? 'telas' : 'totens'}</b> ${esc(d.telasDesc)}`}</p></div>
+    <div><i>Inserção</i><p><b>${d.segN} segundos:</b> vídeo, animação ou arte</p></div>
+    <div><i>Exclusividade</i><p>No máximo <b>${d.maxN} anunciantes</b> por tela</p></div>
+    <div><i>${quarta[0]}</i><p>${quarta[1]}</p></div>
+  </div>
+  <div class="lp"><div class="ey">Dinâmica do loop</div>
+    <div class="r a">${d.marca ? M : 'Anunciante 1'}<small>${d.segN} S</small></div>
+    <div class="r b">${d.marca ? 'Outro anunciante' : 'Anunciante 2'}<small>${d.segN} S</small></div>
+    <div class="r c">Conteúdo do ${local}<small>${d.segN} S</small></div>
+    <p>Só 2 marcas por bloco: mais atenção do público e nenhuma poluição visual.</p></div>
+  ${ft(n, tot, 1)}</section>`;
+}
+function nuPg(d, n, tot, extra, est) {
+  return `<section class="a4 pa nu"><div class="ey">Números e alcance · por anunciante</div>
+  <h1>O que uma cota <em>entrega.</em></h1>
+  <div class="g">
+    <div><b>${num(d.exhN)}</b><span>exibições por hora <strong>em cada tela</strong></span></div>
+    <div><b>${num(d.hCirc)}</b><span>exibições por hora <strong>no circuito</strong></span></div>
+    <div><b>${num(d.dia)}</b><span>exibições <strong>por dia</strong></span></div>
+    <div><b>${num(d.mes)}</b><span>exibições <strong>por mês</strong></span></div>
+  </div>
+  ${extra}
+  <p class="ob"><strong>Estimativa:</strong> ${est}</p>
+  <p class="ob"><strong>Flexibilidade de criativo:</strong> o vídeo pode ser trocado durante a campanha (ex.: mudar de oferta de verão para campanha institucional em minutos, sem custo de impressão/lona).</p>
+  ${ft(n, tot)}</section>`;
+}
+function ivPg(d, n, tot, txtT, txtA) {
+  const T = d.Pt, A = d.Pa, eco = d.tm - d.am, pct = d.tm ? Math.round((1 - d.am / d.tm) * 100) : 0;
+  return `<section class="a4 iv"><div class="ey">Investimento</div>
+  <h1>Dois jeitos de <em>entrar</em> no circuito.</h1>
+  <div class="pk"><div class="hd"><i>${esc(d.tempNome)} · ${T.per}</i></div>
+    <h3>Pacote Alta Temporada</h3><b class="v">${d.tn}x ${brl(d.tm)}</b>
+    ${d.vista ? `<div class="ln"><span>${d.vLab}</span><b>${brl(d.vista)}</b></div>` : `<div class="ln"><span>Total</span><b>${brl(T.total)}</b></div>`}<p>${txtT}</p></div>
+  <div class="pk best"><div class="hd"><i>${A.per}</i>${d.lo === d.P.length - 1 ? '<em>MELHOR CUSTO-BENEFÍCIO</em>' : ''}</div>
+    <h3>Pacote Anual</h3><b class="v">${d.an}x ${brl(d.am)}</b>${eco > 0 ? `<p>${pct}% a menos por mês: ${brl(eco)} de economia</p>` : ''}
+    <div class="ln"><span>Total em ${A.per}</span><b>${brl(A.total)}</b></div><p>${txtA}</p></div>
+  ${d.condicoes ? `<p class="cd">${esc(d.condicoes)}</p>` : ''}
+  ${ft(n, tot, 1)}</section>`;
+}
+function cpPg(d, n, tot) {
+  const P = d.P, lo = P[d.lo];
+  return `<section class="a4 pa cp"><div class="ey">Comparativo</div>
+  <h1>Quanto custa cada <em>exibição.</em></h1>
+  <table><thead><tr><th></th>${P.map(p => `<th>${esc(p.nome)}</th>`).join('')}</tr></thead><tbody>
+    <tr><td>Período</td>${P.map(p => `<td>${p.per}</td>`).join('')}</tr>
+    <tr><td>Por mês</td>${P.map(p => `<td>${p.mes}</td>`).join('')}</tr>
+    <tr><td>Total</td>${P.map(p => `<td>${brl(p.total)}</td>`).join('')}</tr>
+    <tr><td>Exibições</td>${P.map(p => `<td>${num(p.ex)}</td>`).join('')}</tr>
+    <tr class="k"><td>Custo por mil exibições</td>${P.map((p, i) => `<td class="${i === d.lo ? 'lo' : ''}">${brl2(p.cpm, 2)}</td>`).join('')}</tr>
+  </tbody></table>
+  <div class="bx"><b>${brl2(lo.un, 3)}</b><p>é o custo de cada exibição no ${lo.box}, o menor entre as opções.</p></div>
+  <p class="ob">Base: ${num(d.mes)} exibições por mês por anunciante.</p>
+  ${ft(n, tot)}</section>`;
+}
+function pxPg(d, onde) {
+  const M = esc(d.nomeM);
+  return `<section class="a4 sk px"><div class="ey">Próximo passo</div>
+  <h1>O público que ${d.marca ? M : 'sua marca'} precisa <em>já está ${onde}.</em></h1>
+  <p class="lead">Escolha o pacote, envie a sua peça de ${d.segN} segundos e ${d.marca ? M : 'a sua marca'} entra no próximo loop do circuito. Vagas limitadas a ${d.maxN} anunciantes por tela.</p>
+  ${d.marca && (d.argumento || d.ideiasL.length) ? `<div class="id"><h3>Por que ${M}</h3>${d.argumento ? `<p>${esc(d.argumento)}</p>` : ''}${d.ideiasL.length ? `<ul>${d.ideiasL.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+  <div class="ct">${d.vendedor ? `<div>Fale com ${esc(d.vendedor)}</div>` : ''}${d.whats ? `<div>WhatsApp ${esc(d.whats)}</div>` : ''}${d.email ? `<div>${esc(d.email)}</div>` : ''}${d.instaSky ? `<div>${esc(d.instaSky)}</div>` : ''}</div>
+  ${wm('#070B1F', 'big')}</section>`;
+}
+
+const estH = H => `média de ${num(H.exhN)} exibições por hora em cada uma das ${H.n} telas, com ${num(H.horasN)} horas de operação por dia e ${num(H.diasN)} dias por mês.`;
+const impH = H => ` Impactos: ${num(H.alcAN)} hóspedes/mês na alta temporada × ${num(H.estN)} dias de estadia × ${num(H.passN)} passagens pelo lobby por dia.`;
+const g3 = H => `<div class="g3"><div><b>${num(H.imp)}</b><span>impactos por mês na alta temporada</span></div><div><b>${num(H.uniA)}</b><span>hóspedes únicos na alta temporada (dez a mar)</span></div><div><b>${num(H.uniAno)}</b><span>hóspedes únicos no ano (3 temporadas)</span></div></div>`;
+const hP2 = (n, t) => `<section class="a4 pa pq"><div class="ey">Por que o lobby</div>
+  <h1>A decisão de compra do turista acontece no <em>momento zero.</em></h1>
+  <p class="lead">Aqui é onde o espetáculo da sua marca começa, no momento certo, no exato momento de decisão do roteiro, garantindo a compra por impulso antes que ele saia da cidade ou gaste seu orçamento em outras atrações.</p>
+  <div class="pt"><h3><i>01</i>Público altamente qualificado e com alto poder de compra</h3><p>Quem se hospeda nos hotéis de Balneário Camboriú já investiu em viagem, estadia e está na cidade com orçamento disponível para consumir.</p><p>O anunciante fala diretamente com turistas de alto poder aquisitivo vindos de todo o Brasil (e do Mercosul) que buscam experiências, gastronomia, entretenimento e investimentos.</p></div>
+  <div class="pt"><h3><i>02</i>Atenção plena em momentos de espera e planejamento</h3><p>É no lobby do hotel que o espetáculo da sua marca começa, com o hóspede relaxado, receptivo e literalmente procurando o que fazer na cidade. A taxa de absorção da mensagem é muito superior.</p></div>
+  <div class="pt"><h3><i>03</i>Ocupação recorde</h3><p>Balneário Camboriú tem a maior taxa de ocupação hoteleira de Santa Catarina.</p></div>
+  ${ft(n, t)}</section>`;
+function hP3(H, n, t) {
+  const EST = [
+    ['Verão & alta temporada', 'Dez a mar · 4 meses', '95%', H.alcAN, 'lazer, famílias e turismo internacional.'],
+    ['Feriados & meia estação', 'Abr/jul/out/nov · 4 meses', '78%', H.alcMN, 'feriadões, férias de julho e eventos.'],
+    ['Corporativo & eventos', 'Mai/jun/ago/set · 4 meses', '60%', H.alcBN, 'congressos, feiras, negócios e melhor idade.']];
+  return `<section class="a4 ci"><div class="ey">O circuito${t > 9 ? ' de hotéis' : ''}</div>
+  <h1>${H.nl} hotéis. Um só <em>circuito.</em></h1>
+  <p class="lead" style="color:#C5D3F7">A vitrine da sua marca na recepção dos hotéis mais conceituados de Balneário Camboriú e região.</p>
+  <div class="lst">${cols(H.locL, (x, i) => `<p><i>${two(i + 1)}</i>${esc(x.nome)}</p>`)}</div>
+  <div class="ss">${EST.map(e => `<div><i>${e[0]}<br>${e[1]}</i><b>${e[2]}</b><span>de ocupação<br>Alcance: ${num(e[3])} pessoas/mês<br>Foco: ${e[4]}</span></div>`).join('')}</div>
+  ${ft(n, t, 1)}</section>`;
+}
+const hP4 = (n, t) => `<section class="a4 sz"><div class="ey">Sazonalidade</div>
+  <h1>Sazonalidade e fluxo <em>hoteleiro.</em></h1>
+  <p class="lead" style="color:#C5D3F7">Audiência contínua: alta ocupação o ano inteiro em Balneário Camboriú. Diferente de outros destinos de praia, Balneário Camboriú mantém fluxo hoteleiro ativo nos 12 meses do ano, garantindo visibilidade constante para a marca anunciante.</p>
+  <div class="rw">${SAZ.map(r => `<div><div><i>${r[0]}<br>${r[1]}</i><b>${r[2]}</b><span>de ocupação</span></div><div><p>${r[3]}</p><p>${r[4]}</p></div></div>`).join('')}</div>
+  <p class="fim">Média anual consolidada: ~75% de ocupação, gerando um fluxo contínuo de milhares de hóspedes únicos todos os meses nos pontos do circuito.</p>
+  ${ft(n, t, 1)}</section>`;
+const rP2 = (n, t) => `<section class="a4 pa pq"><div class="ey">Por que o restaurante</div>
+  <h1>Atenção total durante o <em>consumo.</em></h1>
+  <p class="lead">À mesa, o cliente está sem pressa, relaxado e olhando ao redor. Sua marca aparece para moradores e turistas em pontos de grande movimento gastronômico de Balneário Camboriú.</p>
+  <div class="pt"><h3><i>01</i>Polo gastronômico e turístico</h3><p>O Passeio San Miguel é um dos principais polos gastronômicos e turísticos da cidade. Um totem LED de alto impacto recebe quem chega no Passeio.</p></div>
+  <div class="pt"><h3><i>02</i>Alta retenção visual durante o consumo</h3><p>Na Pizzaria Bis, seis telas indoor acompanham o cliente durante toda a refeição.</p></div>
+  <div class="pt"><h3><i>03</i>Público qualificado</h3><p>O Restaurante Le Bistrot (antigo Paris) é um restaurante tradicional, com público qualificado. As telas ficam no salão e nos banheiros.</p></div>
+  ${ft(n, t)}</section>`;
+const rP3 = (R, n, t) => `<section class="a4 ci ri"><div class="ey">O circuito${t > 9 ? ' de restaurantes' : ''}</div>
+  <h1>${R.n} telas. Um só <em>circuito.</em></h1>
+  <p class="lead" style="color:#C5D3F7">Pontos de grande movimento gastronômico em Balneário Camboriú, para falar com quem mora e com quem visita a cidade.</p>
+  <div class="loc">${R.locL.map((x, i) => `<div><i>${two(i + 1)}</i><div><b>${esc(x.nome)}</b>${x.det ? `<span>${esc(x.det)}</span>` : ''}</div></div>`).join('')}</div>
+  <div class="big"><div><b>${R.n}</b><span>telas digitais</span></div><div><b>${R.nl}</b><span>pontos no circuito</span></div></div>
+  ${ft(n, t, 1)}</section>`;
+
+/* hotéis: 9 páginas */
+const pagesH = (d, post) => [
+  capaPg(d, post, 'Proposta comercial · mídia DOOH', 'no <em>lobby</em> dos melhores hotéis.', 'Circuito SkyNEO Hospitality: telas LED verticais na recepção dos maiores hotéis de Balneário Camboriú e região.', [[d.n, 'telas, uma em cada hotel'], ['1,90 m', 'de altura, na linha do olhar'], [d.segN + ' s', 'por inserção']]),
+  hP2(2, 9), hP3(d, 3, 9), hP4(4, 9),
+  fmPg(d, 5, 9, ['Resolução e proporção exata', 'Full HD Vertical 256 × 768 px'], 'hotel'),
+  nuPg(d, 6, 9, g3(d), estH(d) + impH(d)),
+  ivPg(d, 7, 9, 'Ideal para o pico de turistas na cidade.', 'Presença em feriados e datas comemorativas.'),
+  cpPg(d, 8, 9), pxPg(d, 'no lobby')];
+
+/* restaurantes: 8 páginas */
+const pagesR = (d, post) => [
+  capaPg(d, post, 'Proposta comercial · mídia DOOH · restaurantes', 'à <em>mesa</em> com moradores e turistas.', 'Circuito de Restaurantes SkyNEO: telas digitais em pontos gastronômicos de Balneário Camboriú, do Passeio San Miguel ao Le Bistrot.', [[d.n, 'telas digitais no circuito'], [d.segN + ' s', 'por inserção'], [d.maxN, 'anunciantes no máximo por tela']]),
+  rP2(2, 8), rP3(d, 3, 8),
+  fmPg(d, 4, 8, ['Frequência', `Média de <b>${num(d.exhN)} exibições por hora</b> em cada tela`], 'local'),
+  nuPg(d, 5, 8, '', estH(d)),
+  ivPg(d, 6, 8, 'Ideal para capturar o pico máximo de turistas e movimento na cidade.', 'Melhor custo-benefício para fortalecer a marca o ano inteiro, tanto com moradores quanto com turistas.'),
+  cpPg(d, 7, 8), pxPg(d, 'à mesa')];
+
+/* hotéis + restaurantes: 11 páginas */
+const pagesC = (d, post) => { const H = d.H, R = d.R, t = 11; return [
+  capaPg(d, post, 'Proposta comercial · mídia DOOH · hotéis e restaurantes', 'nos <em>hotéis</em> e restaurantes da cidade.', 'Do lobby dos hotéis à mesa dos restaurantes de Balneário Camboriú: sua marca fala com turistas e moradores o dia todo.', [[d.n, `telas: ${H.n} nos hotéis e ${R.n} nos restaurantes`], ['2', 'circuitos no mesmo plano'], [d.segN + ' s', 'por inserção']]),
+  hP2(2, t), hP3(H, 3, t), hP4(4, t), rP2(5, t), rP3(R, 6, t),
+  fmPg(d, 7, t, ['Resolução dos totens dos hotéis', 'Full HD Vertical 256 × 768 px'], 'local', `<b>${d.n} telas:</b> ${H.n} totens LED de 1,90 m nos hotéis e ${R.n} telas nos restaurantes (${esc(R.telasDesc.replace(/^digitais:\s*/, ''))})`),
+  nuPg(d, 8, t, g3(H), `nos hotéis, ${estH(H)} Nos restaurantes, ${estH(R)}${impH(H)}`),
+  ivPg(d, 9, t, 'Ideal para o pico de turistas na cidade, no lobby e à mesa.', 'Presença o ano inteiro, com turistas e moradores, nos dois circuitos.'),
+  cpPg(d, 10, t), pxPg(d, 'no lobby e à mesa')]; };
+const pages = (d, post) => d.circ === 'r' ? pagesR(d, post) : d.circ === 'c' ? pagesC(d, post) : pagesH(d, post);
+
+/* ---------- render ---------- */
+function fit(box) { const sc = box.firstElementChild; if (!sc || !sc.firstElementChild) return; sc.style.transform = `scale(${box.clientWidth / sc.firstElementChild.offsetWidth})`; }
+const ro = new ResizeObserver(es => es.forEach(e => fit(e.target)));
+ro.observe($('cenaFit'));
+function render() {
+  CUR = data();
+  if (tCur > CUR.D) tCur = 0;
+  $('cena').innerHTML = scene(CUR); fit($('cenaFit'));
+  paint();
+  const P = $('pages'), ps = pages(CUR, capa(CUR));
+  if (P.children.length !== ps.length) { P.innerHTML = ps.map(() => '<div class="fit page-fit"><div class="sc"></div></div>').join(''); [...P.children].forEach(b => ro.observe(b)); }
+  ps.forEach((h, i) => { const b = P.children[i]; b.firstElementChild.innerHTML = h; fit(b); });
+  save();
+}
+
+function save() { if (DEMO) return; try { const d = {}; F.forEach(k => { if (!CF.includes(k)) d[k] = $(k).value; }); d.circ = circ; d.logo = logoSrc.length < 1500000 ? logoSrc : ''; d.capa = capSrc.length < 1500000 ? capSrc : ''; localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+const readCF = () => Object.fromEntries(CF.map(k => [k, $(k).value]));
+const writeCF = o => CF.forEach(k => { $(k).value = o[k] ?? ''; });
+function applyCirc() {
+  document.body.dataset.c = circ; $('circ').value = circ;
+  $('locLab').textContent = circ === 'r' ? 'Locais (nome | detalhe, um por linha)' : 'Hotéis (um por linha)';
+  $('locNote').textContent = circ === 'r' ? 'Antes da barra vai o nome do local; depois dela, as telas que ele tem.' : 'Um hotel por linha, na ordem em que aparecem na proposta.';
+  $('circNote').textContent = circ === 'r' ? 'Passeio San Miguel, Pizzaria Bis e Le Bistrot. Proposta de 8 páginas.' : circ === 'c' ? 'Os dois circuitos numa proposta de 11 páginas. Locais e números vêm de cada circuito: para mudar, ajuste em Hotéis ou em Restaurantes. Aqui ficam só os pacotes do combo.' : 'Hotéis de Balneário Camboriú e região. Proposta de 9 páginas, no modelo do Canva.';
+}
+$('circ').addEventListener('change', e => { CV[circ] = readCF(); circ = ['r', 'c'].includes(e.target.value) ? e.target.value : 'h'; writeCF(Object.assign({}, DEF[circ], CV[circ] || {})); applyCirc(); render(); });
+function load() {
+  try {
+    const d = DEMO ? null : JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (d) {
+      F.forEach(k => { if (!CF.includes(k) && d[k] != null) $(k).value = d[k]; });
+      if (typeof d.logo === 'string' && d.logo.startsWith('data:image/')) setLogo(d.logo);
+      if (typeof d.capa === 'string' && d.capa.startsWith('data:image/')) setCapa(d.capa);
+      circ = ['r', 'c'].includes(d.circ) ? d.circ : 'h';
+    }
+  } catch (e) {}
+  writeCF(Object.assign({}, DEF[circ], CV[circ] || {}));
+  applyCirc();
+}
+
+function setCapa(src) { capSrc = src; $('capRow').hidden = !src; if (src) $('capPrev').src = src; else $('capPrev').removeAttribute('src'); }
+function setLogo(src) {
+  logoSrc = src; $('logoRow').hidden = !src; A.logo = null;
+  if (!src) { $('logoPrev').removeAttribute('src'); return; }
+  $('logoPrev').src = src; const im = new Image(); im.onload = () => { A.logo = im; render(); }; im.src = src;
+}
+
+function thumbs() {
+  $('thumbs').innerHTML = A.photos.map((p, i) => `<figure><img src="${p.th}" alt="Foto ${i + 1}"><b>${i + 1}</b><span class="ctl">${i ? `<button type="button" data-a="l" data-i="${i}" aria-label="Mover foto ${i + 1} para antes">←</button>` : ''}<button type="button" data-a="x" data-i="${i}" aria-label="Tirar foto ${i + 1}">×</button></span></figure>`).join('');
+  $('fotosNote').textContent = A.photos.length ? `${A.photos.length} foto${A.photos.length > 1 ? 's' : ''}. A 1ª abre o vídeo, a 2ª fica sob a frase, a 3ª com a palavra de impacto e a 4ª no fechamento.` : 'Sem fotos, o vídeo usa uma imagem de exemplo. A 1ª foto abre o vídeo, a 2ª fica sob a frase, a 3ª com a palavra de impacto e a 4ª no fechamento.';
+}
+async function loadPhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const s = Math.min(1, 1500 / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const t = document.createElement('canvas'), ts = 180 / Math.max(c.width, c.height); t.width = Math.round(c.width * ts); t.height = Math.round(c.height * ts);
+    t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+    c.th = t.toDataURL('image/jpeg', .8); return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+$('fotos').addEventListener('change', async e => {
+  const files = [...e.target.files].slice(0, 6 - A.photos.length); let bad = 0;
+  for (const f of files) { try { A.photos.push(await loadPhoto(f)); } catch (er) { bad++; } }
+  e.target.value = ''; thumbs(); render();
+  msg(bad ? `${bad} arquivo${bad > 1 ? 's' : ''} não abriu. Use JPG, PNG ou WebP.` : '');
+});
+$('thumbs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i;
+  if (b.dataset.a === 'x') A.photos.splice(i, 1); else [A.photos[i - 1], A.photos[i]] = [A.photos[i], A.photos[i - 1]];
+  thumbs(); render();
+});
+
+let tm;
+$('f').addEventListener('input', e => { if (e.target.type === 'file') return; clearTimeout(tm); tm = setTimeout(() => { if (e.target.id === 'link') makeQR(); render(); }, 150); });
+$('f').addEventListener('submit', e => e.preventDefault());
+$('logo').addEventListener('change', e => {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader(); r.onload = () => { if (String(r.result).startsWith('data:image/')) setLogo(r.result); }; r.readAsDataURL(file);
+});
+$('logoX').addEventListener('click', () => { setLogo(''); $('logo').value = ''; render(); });
+$('capa').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    const c = document.createElement('canvas'); c.width = 384; c.height = 1152;
+    const s = Math.max(384 / im.naturalWidth, 1152 / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    c.getContext('2d').drawImage(im, (384 - w) / 2, (1152 - h) / 2, w, h);
+    setCapa(c.toDataURL('image/jpeg', .88)); render(); msg('');
+  } catch (er) { msg('Esse arquivo não abriu. Use JPG, PNG ou WebP.'); }
+  finally { URL.revokeObjectURL(url); e.target.value = ''; }
+});
+$('capX').addEventListener('click', () => { setCapa(''); render(); });
+
+const NOMES = {d: 'Painel', h: 'Histórico', p: 'Propostas', v: 'Vídeos', e: 'Equipe'};
+const GEN = {p: 'Monte a proposta em PDF no modelo do circuito e copie o texto para o WhatsApp.', v: 'Monte o vídeo do anúncio no formato da tela do totem e a cena do lobby.'};
+function showTab() {
+  const antes = tab;
+  tab = {'#videos': 'v', '#historico': 'h', '#painel': 'd', '#equipe': 'e', '#propostas': 'p'}[location.hash] || 'd';
+  if (tab === 'e' && eu && eu.papel !== 'admin') tab = 'd';
+  document.body.dataset.t = tab;
+  document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (GEN[tab]) { $('genT').textContent = NOMES[tab]; $('genS').textContent = GEN[tab]; }
+  document.title = (document.body.classList.contains('deslogado') ? 'Entrar' : NOMES[tab]) + ' · SkyNEO Equipe';
+  if (tab === 'h') carregarHist();
+  if (tab === 'e') carregarAcessos();
+  if (tab === 'd') carregarPainel();
+  msg('');
+  if (antes !== tab) scrollTo(0, 0);
+  requestAnimationFrame(() => { fit($('cenaFit')); [...$('pages').children].forEach(fit); paint(); });
+}
+addEventListener('hashchange', showTab);
+
+/* ---------- arquivos ---------- */
+const msg = t => $('msg').textContent = t;
+const prog = p => { $('bar').hidden = p == null; $('barI').style.width = Math.round((p || 0) * 100) + '%'; };
+const nome = (d, s, v) => ('SkyNEO - ' + (v ? d.vNome : d.nomeM) + (s ? ' - ' + s : '')).replace(/[^\p{L}\p{N} _.-]/gu, '').replace(/\s+/g, ' ').trim();
+async function shoot(html, w, h, scale) {
+  const R = $('render'); R.innerHTML = html; R.style.visibility = 'visible';
+  const root = R.firstElementChild, cvs = R.querySelector('canvas');
+  let rect = null;
+  if (cvs) { const a = root.getBoundingClientRect(), b = cvs.getBoundingClientRect(); rect = [(b.left - a.left) * scale, (b.top - a.top) * scale, b.width * scale, b.height * scale]; }
+  const c = await html2canvas(root, {scale, width: w, height: h, scrollX: 0, scrollY: 0, backgroundColor: '#000000', useCORS: true, logging: false});
+  R.style.visibility = 'hidden'; R.innerHTML = ''; c.rect = rect; return c;
+}
+async function busy(on) { $('busy').hidden = !on; if (on) { window.__y = window.scrollY; window.scrollTo(0, 0); await document.fonts.ready; } else window.scrollTo(0, window.__y || 0); }
+function lock(on) { working = on; ['vidBtn','lobBtn','capBtn','pdfBtn'].forEach(id => $(id).disabled = on); }
+
+async function encode(W, H, dur, fps, draw) {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  const N = Math.round(dur * fps);
+  if (window.VideoEncoder && window.VideoFrame && window.Mp4Muxer) {
+    const base = {width: W, height: H, bitrate: Math.max(2e6, Math.min(12e6, Math.round(W * H * fps * .3))), framerate: fps};
+    let cfg = null;
+    for (const codec of ['avc1.640033','avc1.4d0033','avc1.640028','avc1.4d0028','avc1.42e028','avc1.42e01f']) { try { const r = await VideoEncoder.isConfigSupported({...base, codec}); if (r.supported) { cfg = {...base, codec}; break; } } catch (e) {} }
+    if (cfg) {
+      const muxer = new Mp4Muxer.Muxer({target: new Mp4Muxer.ArrayBufferTarget(), video: {codec: 'avc', width: W, height: H, frameRate: fps}, fastStart: 'in-memory'});
+      let err = null;
+      const enc = new VideoEncoder({output: (ch, m) => muxer.addVideoChunk(ch, m), error: e => err = e});
+      enc.configure({...cfg, avc: {format: 'avc'}});
+      for (let i = 0; i < N; i++) {
+        if (err) throw err;
+        draw(ctx, W, H, i / fps);
+        const fr = new VideoFrame(cv, {timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps)});
+        enc.encode(fr, {keyFrame: i % fps === 0}); fr.close();
+        while (enc.encodeQueueSize > 6) await sleep(4);
+        if (i % 6 === 0) { prog(i / N); await sleep(0); }
+      }
+      await enc.flush(); if (err) throw err; muxer.finalize(); enc.close();
+      return {blob: new Blob([muxer.target.buffer], {type: 'video/mp4'}), ext: 'mp4'};
+    }
+  }
+  if (!window.MediaRecorder || !cv.captureStream) throw new Error('sem-video');
+  const mime = ['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(m => MediaRecorder.isTypeSupported(m));
+  if (!mime) throw new Error('sem-video');
+  draw(ctx, W, H, 0);
+  const st = cv.captureStream(fps), rec = new MediaRecorder(st, {mimeType: mime, videoBitsPerSecond: Math.max(2e6, Math.min(10e6, W * H * fps * .3))}), parts = [];
+  rec.ondataavailable = e => e.data.size && parts.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  rec.start(250); const t0 = performance.now();
+  await new Promise(res => { const f = () => { const t = (performance.now() - t0) / 1000; if (t >= dur) return res(); draw(ctx, W, H, t); prog(t / dur); requestAnimationFrame(f); }; f(); });
+  rec.stop(); await done; st.getTracks().forEach(t => t.stop());
+  return {blob: new Blob(parts, {type: mime.split(';')[0]}), ext: mime.includes('mp4') ? 'mp4' : 'webm'};
+}
+async function deliver(blob, filename, wide) {
+  last = {blob, filename};
+  const v = $('outV'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(blob); v.play().catch(() => {});
+  $('out').hidden = false; $('out').classList.toggle('wide', !!wide);
+  $('outT').textContent = filename + ' · ' + (blob.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
+  await saveLast();
+}
+async function saveLast() {
+  if (!last) return;
+  try { await downloads.save({filename: last.filename, data: last.blob}); msg('Arquivo salvo.'); }
+  catch (e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não deu para salvar agora. Tente de novo.'); }
+}
+$('outSave').addEventListener('click', saveLast);
+const videoErr = e => msg(e && e.message === 'sem-video' ? 'Este navegador não grava vídeo. Use o Chrome, o Edge ou o Safari atualizados.' : 'Não deu para gerar o vídeo agora. Tente de novo.');
+
+$('vidBtn').addEventListener('click', async () => {
+  if (working) return; lock(true); await document.fonts.ready;
+  const d = data(), k = d.res === '3' ? 3 : 1;
+  try {
+    msg('Gerando o vídeo…'); prog(0);
+    const r = await encode(256 * k, 768 * k, d.D, 30, (c, W, H, t) => drawFrame(c, W, H, t, d));
+    prog(null); await deliver(r.blob, nome(d, 'totem ' + (256 * k) + 'x' + (768 * k), 1) + '.' + r.ext);
+  } catch (e) { prog(null); videoErr(e); }
+  lock(false);
+});
+
+$('lobBtn').addEventListener('click', async () => {
+  if (working) return;
+  if (!window.html2canvas) { msg('A biblioteca de imagem não carregou. Recarregue a página.'); return; }
+  lock(true); const d = data(), k = 1.5;
+  try {
+    await busy(true); const bg = await shoot(scene(d), 1200, 760, k); await busy(false);
+    const [rx, ry, rw, rh] = bg.rect, ad = document.createElement('canvas'); ad.width = 400; ad.height = 1200; const ac = ad.getContext('2d');
+    msg('Gerando o vídeo no lobby…'); prog(0);
+    const r = await encode(1800, 1140, d.D, 30, (c, W, H, t) => {
+      c.drawImage(bg, 0, 0, W, H); drawFrame(ac, 400, 1200, t, d);
+      c.save(); rr(c, rx, ry, rw, rh, 6 * k); c.clip(); c.drawImage(ad, rx, ry, rw, rh); c.restore();
+    });
+    prog(null); await deliver(r.blob, nome(d, 'lobby', 1) + '.' + r.ext, true);
+  } catch (e) { await busy(false); prog(null); videoErr(e); }
+  lock(false);
+});
+
+$('pdfBtn').addEventListener('click', async () => {
+  if (working) return;
+  if (!window.html2canvas || !window.jspdf) { msg('As bibliotecas do PDF não carregaram. Recarregue a página.'); return; }
+  lock(true); const d = data(); await busy(true);
+  try {
+    const doc = new window.jspdf.jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4', compress: true});
+    const ps = pages(d, capa(d));
+    for (let i = 0; i < ps.length; i++) { const c = await shoot(ps[i], 794, 1123, 2); if (i) doc.addPage('a4', 'portrait'); doc.addImage(c.toDataURL('image/jpeg', .88), 'JPEG', 0, 0, 210, 297); }
+    const blob = doc.output('blob'); await busy(false);
+    await downloads.save({filename: nome(d, 'proposta A4') + '.pdf', data: blob});
+    msg(await registrar(d) ? 'PDF baixado e guardado no histórico.' : 'PDF baixado. Não deu para guardar no histórico agora.');
+  } catch (e) { await busy(false); msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não deu para salvar o PDF agora. Tente de novo.'); }
+  lock(false);
+});
+
+$('txtBtn').addEventListener('click', async () => {
+  const d = data(), P = d.P, R = d.circ === 'r';
+  const C = d.circ === 'c';
+  const onde = C ? `nas ${d.n} telas da SkyNEO em Balneário Camboriú: ${d.H.n} totens LED de 1,90 m nas recepções de ${d.H.nl} hotéis (${d.H.hoteisL.join(', ')}) e ${d.R.n} telas no Circuito de Restaurantes (${d.R.hoteisL.join(', ')}).` : R ? `nas ${d.n} telas digitais do Circuito de Restaurantes SkyNEO, em Balneário Camboriú: ${d.locL.map(x => x.nome + (x.det ? ' (' + x.det + ')' : '')).join('; ')}.` : `nas telas LED de 1,90 m das recepções de ${d.nl} hotéis de Balneário Camboriú e região: ${d.hoteisL.join(', ')}.`;
+  const t = [`*Proposta SkyNEO para ${d.nomeM}*`, '', `${d.nomeM} ${onde}`, '', d.argumento, '',
+    `${num(d.exhN)} exibições por hora em cada tela, ${num(d.dia)} por dia e ${num(d.mes)} por mês no circuito. Inserção de ${d.segN} segundos, no máximo ${d.maxN} anunciantes por tela.`, '',
+    R ? '' : `Nos hotéis, na alta temporada são ${num(d.imp)} impactos por mês e ${num(d.uniA)} hóspedes únicos de dezembro a março.`,
+    `*Pacote Alta Temporada* (${d.tempNome}): ${d.tn}x ${brl(d.tm)}, total ${brl(d.Pt.total)}.${d.vista ? ` ${d.vLab}: ${brl(d.vista)}.` : ''}`,
+    d.em > 0 ? `*Temporada de ${P[1].per}*: ${d.en}x ${brl(d.em)}, total ${brl(P[1].total)}.` : '',
+    `*Pacote Anual*: ${d.an}x ${brl(d.am)}, total ${brl(d.Pa.total)}. Custo por exibição: ${brl2(d.Pa.un, 3)}.`, d.condicoes, '',
+    [d.vendedor, d.whats, d.email, d.instaSky].filter(Boolean).join(' · ')].filter((x, k, a) => x !== '' || a[k - 1] !== '').join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  try { await navigator.clipboard.writeText(t); msg('Texto copiado.'); } catch (e) { msg('Não deu para copiar. Tente de novo.'); }
+});
+
+/* ---------- textos prontos e pedido para a IA (sem custo) ---------- */
+const lines = (r, k, id) => { const v = r[k]; if (Array.isArray(v)) $(id).value = v.filter(x => typeof x === 'string').slice(0, 3).join('\n'); else if (typeof v === 'string' && v.trim()) $(id).value = v.trim(); };
+const str = (r, ks) => ks.forEach(k => { if (typeof r[k] === 'string' && r[k].trim()) $(k).value = r[k].trim(); });
+const PUB = 'O público são hóspedes: turistas de todo o Brasil e do Mercosul, em clima de férias, longe de casa, procurando onde comer, comprar e passear. A alta temporada vai de dezembro a março.';
+const RESP = 'Responda só com o JSON, sem nenhum texto antes ou depois, neste formato:';
+function pedidoP(d) {
+  return `Você escreve propostas comerciais para a SkyNEO, empresa de mídia em telas digitais em Balneário Camboriú (SC). ${d.circ === 'c' ? `A proposta junta dois circuitos: totens LED de 1,90 m nas recepções de ${d.H.nl} hotéis, falando com turistas hospedados, e ${d.R.n} telas em restaurantes (${d.R.hoteisL.join(', ')}), falando com moradores e turistas à mesa. Fale do público dos dois circuitos.` : d.circ === 'r' ? `Este é o Circuito de Restaurantes: ${d.n} telas digitais em ${d.locL.map(x => x.nome).join(', ')}. O público são moradores e turistas à mesa, sem pressa, em pontos de grande movimento gastronômico.` : `Este é o circuito de hotéis: telas LED verticais de 1,90 m nas recepções de ${d.nl} hotéis da cidade e região. ${PUB}`}
+
+Marca: ${d.marca}
+Segmento: ${d.segmento}
+Sobre a marca: ${d.sobre || '(não informado)'}
+
+Escreva em português do Brasil, direto, sem emoji. Não invente preços, descontos, endereços, prêmios ou números da marca: use só o que foi informado acima.
+
+${RESP}
+{"argumento": "2 a 3 frases dizendo por que o público deste circuito é o público desta marca", "ideias": ["3 ideias curtas de como a marca pode usar as telas do circuito, cada uma com até 12 palavras"]}`;
+}
+function pedidoV(d) {
+  return `Você escreve anúncios para a SkyNEO, rede de telas digitais em hotéis e restaurantes de Balneário Camboriú (SC). ${PUB} O anúncio é um vídeo vertical de ${d.D} segundos em quatro cenas: 1) título em faixas sobre uma foto, 2) uma frase grande, 3) uma palavra de impacto sobre uma foto, 4) logo, chamada e QR code.
+
+Marca: ${d.vMarca}
+Segmento: ${d.vSegmento}
+Sobre a marca: ${d.vSobre || '(não informado)'}
+
+Escreva em português do Brasil, direto, sem emoji, sem exclamação em excesso. Não invente preços, descontos, endereços, prêmios ou números da marca: use só o que foi informado acima. Se não houver oferta informada, a chamada convida a conhecer, sem prometer desconto.
+
+${RESP}
+{"faixas": ["2 ou 3 pedaços curtos do título, cada um com até 3 palavras, que lidos em sequência formam uma frase"], "frase": "frase da cena 2, até 10 palavras", "impacto": "palavra ou expressão de impacto da cena 3, até 2 palavras, pode terminar com reticências", "chamada": "chamada curta, até 4 palavras"}`;
+}
+async function copiar(texto, out) {
+  try { await navigator.clipboard.writeText(texto); out.textContent = 'Pedido copiado. Cole no Claude ou no ChatGPT e traga a resposta para o campo abaixo.'; }
+  catch (e) { out.textContent = 'Não deu para copiar. Tente de novo.'; }
+}
+function lerJSON(t) {
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { const r = JSON.parse(t.slice(a, b + 1)); return r && typeof r === 'object' ? r : null; } catch (e) { return null; }
+}
+$('pedP').addEventListener('click', () => copiar(pedidoP(data()), $('aiMsg')));
+$('pedV').addEventListener('click', () => copiar(pedidoV(data()), $('aiMsgV')));
+$('usarP').addEventListener('click', () => {
+  const r = lerJSON($('respP').value);
+  if (!r) { $('aiMsg').textContent = 'Não reconheci a resposta. Cole a resposta inteira da IA, com as chaves { }.'; return; }
+  str(r, ['argumento']); lines(r, 'ideias', 'ideias'); $('respP').value = ''; render();
+  $('aiMsg').textContent = 'Pronto. Revise e ajuste o que quiser.';
+});
+$('usarV').addEventListener('click', () => {
+  const r = lerJSON($('respV').value);
+  if (!r) { $('aiMsgV').textContent = 'Não reconheci a resposta. Cole a resposta inteira da IA, com as chaves { }.'; return; }
+  str(r, ['frase', 'impacto', 'chamada']); lines(r, 'faixas', 'faixas'); $('respV').value = ''; render();
+  $('aiMsgV').textContent = 'Pronto. Revise e ajuste o que quiser.';
+});
+const comMarca = (t, m) => String(t || '').split('{marca}').join(m || 'a marca');
+function preencherSeg() {
+  const op = '<option value="">Escolha um segmento…</option>' + TEXTOS.map((t, i) => `<option value="${i}">${esc(t.segmento)}</option>`).join('');
+  $('segP').innerHTML = op; $('segV').innerHTML = op;
+}
+$('segP').addEventListener('change', e => {
+  const t = TEXTOS[e.target.value]; if (!t) return; const m = $('marca').value.trim();
+  if (t.argumento) $('argumento').value = comMarca(t.argumento, m);
+  if (t.ideias) $('ideias').value = comMarca(t.ideias, m);
+  e.target.value = ''; render(); $('aiMsg').textContent = `Texto de "${t.segmento}" aplicado. Revise e ajuste o que quiser.`;
+});
+$('segV').addEventListener('change', e => {
+  const t = TEXTOS[e.target.value]; if (!t) return; const m = $('vMarca').value.trim();
+  ['faixas', 'frase', 'impacto', 'chamada'].forEach(k => { if (t[k]) $(k).value = comMarca(t[k], m); });
+  e.target.value = ''; render(); $('aiMsgV').textContent = `Texto de "${t.segmento}" aplicado. Revise e ajuste o que quiser.`;
+});
+
+/* ---------- valores padrão dos circuitos ---------- */
+$('restBtn').addEventListener('click', () => { CV[circ] = null; writeCF(DEF[circ]); render(); msg('Valores padrão do circuito de volta.'); });
+$('padraoBtn').addEventListener('click', async () => {
+  if (!sb || !eu || eu.papel !== 'admin') return;
+  const dados = readCF(), b = $('padraoBtn'); b.disabled = true;
+  const {error} = await sb.from('circuitos').update({dados, atualizado_em: new Date().toISOString(), atualizado_por: uid}).eq('id', circ);
+  b.disabled = false;
+  if (error) { msg('Não deu para salvar o padrão. Tente de novo.'); return; }
+  DEF[circ] = dados; msg('Padrão do circuito salvo para toda a equipe.');
+});
+
+/* ---------- peças da interface ---------- */
+const DEMO = new URLSearchParams(location.search).has('demo');
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const iniciais = n => { const p = String(n || '').trim().split(/\s+/).map(x => x.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
+const primeiroNome = n => String(n || '').trim().split(/\s+/)[0] || '';
+const av = n => `<span class="av" aria-hidden="true">${esc(iniciais(n))}</span>`;
+let toastT;
+function avisar(t) { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, 5000); }
+async function copiarTexto(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} a.remove(); return ok; }
+}
+const TEMA = 'skyneo-equipe-tema';
+function tema(v) {
+  const r = document.documentElement;
+  if (v === 'light' || v === 'dark') r.dataset.theme = v; else { v = 'auto'; delete r.dataset.theme; }
+  try { if (v === 'auto') localStorage.removeItem(TEMA); else localStorage.setItem(TEMA, v); } catch (e) {}
+  document.querySelectorAll('[data-th]').forEach(b => b.setAttribute('aria-pressed', b.dataset.th === v));
+}
+document.querySelectorAll('[data-th]').forEach(b => b.addEventListener('click', () => tema(b.dataset.th)));
+document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); $('conteudo').focus(); });
+tema((() => { try { return localStorage.getItem(TEMA) || 'auto'; } catch (e) { return 'auto'; } })());
+
+/* ---------- demonstração: dados fictícios, só na memória ---------- */
+function demoClient() {
+  let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
+  const agora = Date.now(), dia = 864e5, iso = t => new Date(t).toISOString();
+  const CFD = {
+    h: {tempMes: 9000, tempN: 4, tempNome: 'Dezembro a março', vista: 32000, extMes: 7000, extN: 6, anualMes: 6000, anualN: 12, hoteis: Array.from({length: 11}, (_, i) => `Hotel Exemplo ${i + 1}`).join('\n'), telas: 11, telasDesc: 'LED verticais de 1,90 m de altura', exh: 15, horas: 20, dias: 30, seg: 15, maxAnun: 10, estadia: 5, alcA: 20000, alcM: 15000, alcB: 10000, pass: 5},
+    r: {tempMes: 2500, tempN: 4, tempNome: 'Dezembro a março', vista: 9000, extMes: '', extN: 6, anualMes: 2000, anualN: 12, hoteis: 'Restaurante Exemplo 1 | 4 telas indoor\nRestaurante Exemplo 2 | 6 telas indoor', telas: 10, telasDesc: 'digitais indoor', exh: 15, horas: 12, dias: 30, seg: 15, maxAnun: 10, estadia: '', alcA: '', alcM: '', alcB: '', pass: ''},
+    c: {tempMes: 11000, tempN: 4, tempNome: 'Dezembro a março', vista: 40000, extMes: '', extN: 6, anualMes: 7500, anualN: 12}};
+  const marcas = [['Café Atlântico', 'Cafeteria e confeitaria'], ['Imobiliária Vista Mar', 'Imobiliária e construtora'], ['Clínica Lumière', 'Clínica, estética e bem-estar'], ['Sorveteria Aloha', 'Restaurante e bar'], ['Bar do Porto', 'Vida noturna e eventos'], ['Spa Oceano', 'Clínica, estética e bem-estar'], ['Ótica Visão', 'Loja e moda'], ['Restaurante Maré', 'Restaurante e bar'], ['Hamburgueria 47', 'Restaurante e bar'], ['Joalheria Brilho', 'Loja e moda'], ['Loja Surf Co.', 'Loja e moda'], ['Passeios Costa Verde', 'Passeios e turismo'], ['Motors Beira-Mar', 'Concessionária de veículos'], ['Construtora Horizonte', 'Imobiliária e construtora'], ['Padaria Dona Lúcia', 'Cafeteria e confeitaria'], ['Escuna Sol Nascente', 'Passeios e turismo'], ['Estúdio Pilates Sul', 'Clínica, estética e bem-estar'], ['Rooftop 360', 'Vida noturna e eventos']];
+  const vend = ['Marina Costa', 'Pedro Alves', 'Ana Souza', 'Você'];
+  const P = [], fechou = new Set();
+  for (let i = 0; i < 76; i++) {
+    const [marca, seg] = marcas[i % marcas.length], c = pick(['h', 'h', 'h', 'h', 'r', 'r', 'c']), v = pick([0, 0, 0, 1, 1, 1, 2, 2, 3, 3]), k = CFD[c];
+    const idade = i < 46 ? Math.floor(rnd() * 88) : 90 + Math.floor(rnd() * 88), t = agora - idade * dia - Math.floor(rnd() * 9) * 36e5, r = rnd();
+    let st = idade < 10 ? (r < .8 ? 'enviada' : 'negociacao') : idade < 30 ? (r < .35 ? 'enviada' : r < .7 ? 'negociacao' : r < .82 ? 'fechada' : 'perdida') : idade < 90 ? (r < .04 ? 'enviada' : r < .16 ? 'negociacao' : r < .5 ? 'fechada' : 'perdida') : (r < .4 ? 'fechada' : 'perdida');
+    if (st === 'fechada') { if (fechou.has(marca)) st = 'perdida'; else fechou.add(marca); }
+    const plano = st === 'fechada' ? pick(['alta', 'anual', 'alta']) : null, valor = plano ? (plano === 'anual' ? k.anualMes * k.anualN : k.tempMes * k.tempN) : null;
+    P.push({id: i + 1, criado_em: iso(t), vendedor_id: v === 3 ? 'demo' : 'v' + v, vendedor_nome: vend[v], marca, circuito: c, resumo: {alta: `${k.tempN}x ${brl(k.tempMes)}`, anual: `${k.anualN}x ${brl(k.anualMes)}`}, dados: {circ: c, cf: k, campos: {marca, segmento: seg, vendedor: vend[v]}}, status: st, plano, valor,
+      status_em: st === 'enviada' ? null : st === 'negociacao' ? iso(agora - Math.floor(rnd() * Math.min(idade, 19)) * dia - 36e5) : iso(Math.min(agora - 36e5, t + (2 + Math.floor(rnd() * 11)) * dia))});
+  }
+  P.sort((a, b) => b.criado_em.localeCompare(a.criado_em));
+  const T = {
+    equipe: [{user_id: 'demo', nome: 'Você', email: 'voce@exemplo.com', papel: 'admin', whatsapp: null}, {email: 'marina@exemplo.com'}, {email: 'pedro@exemplo.com'}, {email: 'ana@exemplo.com'}],
+    acessos: [{email: 'voce@exemplo.com', nome: 'Você', papel: 'admin'}, {email: 'marina@exemplo.com', nome: 'Marina Costa', papel: 'gerente'}, {email: 'pedro@exemplo.com', nome: 'Pedro Alves', papel: 'vendedor'}, {email: 'ana@exemplo.com', nome: 'Ana Souza', papel: 'vendedor'}, {email: 'lucas@exemplo.com', nome: 'Lucas Prado', papel: 'vendedor'}],
+    circuitos: Object.entries(CFD).map(([id, dados]) => ({id, dados})),
+    textos: [{segmento: 'Restaurante e bar', ordem: 1, argumento: 'Turistas e moradores escolhem onde comer olhando ao redor. {marca} aparece no momento em que o público decide a próxima refeição.', ideias: 'Prato do dia em destaque\nCardápio pelo QR code', faixas: 'Sua próxima\nmesa está\naqui perto', frase: 'Cozinha da casa e ambiente acolhedor', impacto: 'que fome…', chamada: 'Veja o cardápio'}],
+    propostas: P};
+  const q = t => { const st = {f: [], op: 'sel'}; const o = {
+    select() { return o; }, order() { return o; }, limit() { return o; }, eq(k, v) { st.f.push([k, v]); return o; },
+    maybeSingle() { return Promise.resolve({data: T.equipe[0], error: null}); },
+    update(u) { st.op = 'upd'; st.u = u; return o; }, delete() { st.op = 'del'; return o; },
+    upsert(r) { T[t] = T[t].filter(x => x.email !== r.email).concat([{...r}]); return Promise.resolve({error: null}); },
+    insert(r) { T[t].unshift({id: T[t].length + 1, criado_em: iso(Date.now()), status: 'enviada', plano: null, valor: null, status_em: null, ...r}); return Promise.resolve({error: null}); },
+    then(res, rej) { const m = x => st.f.every(([k, v]) => x[k] === v);
+      if (st.op === 'upd') T[t].filter(m).forEach(x => Object.assign(x, st.u));
+      if (st.op === 'del') T[t] = T[t].filter(x => !m(x));
+      return Promise.resolve({data: st.op === 'sel' ? T[t].map(x => ({...x})) : null, error: null}).then(res, rej); } };
+    return o; };
+  return {from: q,
+    rpc: n => Promise.resolve({data: n === 'ocupacao' ? T.propostas.filter(p => p.status === 'fechada').map(p => ({circuito: p.circuito, marca: p.marca, plano: p.plano, fechada_em: p.status_em || p.criado_em})) : null, error: null}),
+    auth: {signOut: () => Promise.resolve({}), getSession: () => Promise.resolve({data: {session: null}}), onAuthStateChange() {}}};
+}
+
+/* ---------- histórico ---------- */
+const NOMEC = {h: 'Hotéis', r: 'Restaurantes', c: 'Hotéis + Restaurantes'};
+const PCAMPOS = ['marca', 'segmento', 'sobre', 'argumento', 'ideias', 'condicoes', 'vendedor', 'whats', 'email', 'instaSky'];
+let DADOS_EM = 0, OCUP = [], HF = {st: '', c: ''};
+async function registrar(d) {
+  if (!sb || !uid) return false;
+  const dados = {circ, cf: readCF(), campos: Object.fromEntries(PCAMPOS.map(k => [k, $(k).value]))};
+  if (circ === 'c') { dados.h = {...DEF.h, ...(CV.h || {})}; dados.r = {...DEF.r, ...(CV.r || {})}; }
+  const resumo = {alta: `${d.tn}x ${brl(d.tm)}`, anual: `${d.an}x ${brl(d.am)}`, vista: d.vista ? brl(d.vista) : '', telas: d.n};
+  const {error} = await sb.from('propostas').insert({vendedor_id: uid, vendedor_nome: d.vendedor || (eu && eu.nome) || '', marca: d.nomeM, circuito: circ, resumo, dados});
+  if (!error) { DADOS_EM = 0; carregarDados(); }
+  return !error;
+}
+const aberta = p => ['enviada', 'negociacao'].includes(p.status || 'enviada');
+function contarAbertas() { const n = HIST.filter(aberta).length; document.querySelectorAll('[data-cnt=ab]').forEach(e => { e.textContent = n; e.hidden = !n; }); }
+// Uma leitura só serve o Painel e o Histórico; vale por 20 segundos.
+async function carregarDados(forcar) {
+  if (!sb || !uid) return false;
+  if (!forcar && DADOS_EM && Date.now() - DADOS_EM < 20000) return true;
+  const [a, b] = await Promise.all([
+    sb.from('propostas').select('id, criado_em, vendedor_id, vendedor_nome, marca, circuito, resumo, dados, status, plano, valor, status_em').order('criado_em', {ascending: false}).limit(2000),
+    sb.rpc('ocupacao')]);
+  if (a.error) return false;
+  HIST = a.data || []; OCUP = b.error ? [] : (b.data || []); DADOS_EM = Date.now(); contarAbertas();
+  return true;
+}
+async function carregarHist() {
+  if (!sb || !uid) return;
+  if (!DADOS_EM) $('histNote').textContent = 'Carregando…';
+  if (!await carregarDados()) { $('histNote').textContent = 'Não deu para carregar o histórico agora.'; return; }
+  mostrarHist();
+}
+const dataHora = d => { const x = new Date(d); return [x.toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit', year: '2-digit'}), x.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})]; };
+function filtroHist() {
+  const q = $('busca').value.trim().toLowerCase();
+  const base = HIST.filter(p => (!q || (p.marca || '').toLowerCase().includes(q) || (p.vendedor_nome || '').toLowerCase().includes(q)) && (!HF.c || p.circuito === HF.c));
+  return {base, L: base.filter(p => !HF.st || (p.status || 'enviada') === HF.st)};
+}
+function mostrarHist() {
+  const {base, L} = filtroHist(), tudo = eu && ['admin', 'gerente'].includes(eu.papel);
+  $('histNote').textContent = tudo ? 'Todas as propostas da equipe.' : 'As propostas que você gerou.';
+  const n = s => base.filter(p => (p.status || 'enviada') === s).length;
+  $('hChips').innerHTML = [['', 'Todas', base.length], ['enviada', 'Enviadas', n('enviada')], ['negociacao', 'Em negociação', n('negociacao')], ['fechada', 'Fechadas', n('fechada')], ['perdida', 'Perdidas', n('perdida')]]
+    .map(([k, t, c]) => `<button type="button" data-s="${k}" aria-pressed="${HF.st === k}">${t}<b>${c}</b></button>`).join('');
+  const tb = $('histT').tBodies[0];
+  if (!L.length) { tb.innerHTML = `<tr><td colspan="7" class="vazio">${HIST.length ? 'Nada encontrado com esses filtros.' : 'Nenhuma proposta ainda. Cada PDF baixado em Propostas entra aqui.'}</td></tr>`; $('histFoot').textContent = ''; return; }
+  tb.innerHTML = L.map(p => { const r = p.resumo || {}, [dia, hora] = dataHora(p.criado_em); return `<tr>
+    <td data-l="Data" class="dt">${esc(dia)}<small>${esc(hora)}</small></td>
+    <td data-l="Marca" class="mk"><b>${esc(p.marca)}</b><small>${esc(NOMEC[p.circuito] || p.circuito)}</small></td>
+    <td data-l="Vendedor" class="vt"><span class="pes">${av(p.vendedor_nome)}${esc(p.vendedor_nome || '')}</span></td>
+    <td data-l="Alta temporada" class="num">${esc(r.alta || '')}</td>
+    <td data-l="Anual" class="num">${esc(r.anual || '')}</td>
+    <td data-l="Situação">${celSituacao(p)}</td>
+    <td data-l="" class="act"><button class="btn ghost sm" type="button" data-id="${Number(p.id)}">Abrir</button></td></tr>`; }).join('');
+  const vAb = L.filter(aberta).reduce((a, p) => a + valorRef(p), 0), vF = L.filter(p => p.status === 'fechada').reduce((a, p) => a + (Number(p.valor) || 0), 0);
+  $('histFoot').textContent = `${plural(L.length, 'proposta', 'propostas')} na lista. Em aberto: ${brl(vAb)} pelo pacote Alta Temporada. Fechado: ${brl(vF)}.`;
+}
+$('busca').addEventListener('input', mostrarHist);
+$('hChips').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; HF.st = b.dataset.s; mostrarHist(); const f = $('hChips').querySelector('[aria-pressed=true]'); if (f) f.focus(); });
+$('hCirc').addEventListener('change', e => { HF.c = e.target.value; mostrarHist(); });
+function abrirProposta(id) {
+  const p = HIST.find(x => String(x.id) === String(id)); if (!p || !p.dados) return;
+  const D = p.dados;
+  if (D.campos) PCAMPOS.forEach(k => { if (D.campos[k] != null) $(k).value = D.campos[k]; });
+  circ = ['r', 'c'].includes(D.circ) ? D.circ : 'h';
+  CV[circ] = D.cf || null; if (circ === 'c') { CV.h = D.h || null; CV.r = D.r || null; }
+  writeCF(Object.assign({}, DEF[circ], CV[circ] || {})); applyCirc(); render();
+  location.hash = '#propostas'; msg(`Proposta de ${p.marca} aberta. Ajuste o que quiser e baixe de novo.`);
+}
+$('conteudo').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) abrirProposta(b.dataset.id); });
+$('csvBtn').addEventListener('click', async () => {
+  const {L} = filtroHist(); if (!L.length) { avisar('Não há propostas na lista para exportar.'); return; }
+  const cel = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const linhas = [['Data', 'Marca', 'Circuito', 'Vendedor', 'Situação', 'Plano fechado', 'Valor fechado (R$)', 'Alta temporada', 'Anual']].concat(L.map(p => { const r = p.resumo || {};
+    return [new Date(p.criado_em).toLocaleString('pt-BR'), p.marca, NOMEC[p.circuito] || p.circuito, p.vendedor_nome || '', SIT[p.status || 'enviada'], p.plano ? PLANO[p.plano] : '', p.valor != null ? String(p.valor).replace('.', ',') : '', r.alta || '', r.anual || '']; }));
+  const blob = new Blob(['﻿' + linhas.map(l => l.map(cel).join(';')).join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  try { await downloads.save({filename: `skyneo-propostas-${new Date().toISOString().slice(0, 10)}.csv`, data: blob}); avisar('Planilha salva. Abre no Excel e no Google Planilhas.'); }
+  catch (e) { avisar('Não deu para salvar a planilha agora. Tente de novo.'); }
+});
+
+/* ---------- situação das propostas ---------- */
+const SIT = {enviada: 'Enviada', negociacao: 'Em negociação', fechada: 'Fechada', perdida: 'Perdida'};
+const PLANO = {alta: 'Alta Temporada', temporada: 'Temporada', anual: 'Anual'};
+const MESES_PLANO = {alta: 4, temporada: 6, anual: 12};
+function pacoteDe(p) { const cf = Object.assign({}, DEF[p.circuito] || {}, (p.dados && p.dados.cf) || {}); return cf; }
+function valorPlano(p, plano) {
+  const cf = pacoteDe(p);
+  const v = plano === 'alta' ? int(cf.tempMes, 0) * Math.max(1, int(cf.tempN, 4)) : plano === 'temporada' ? int(cf.extMes, 0) * Math.max(1, int(cf.extN, 6)) : int(cf.anualMes, 0) * Math.max(1, int(cf.anualN, 12));
+  return v > 0 ? v : null;
+}
+const valorRef = p => valorPlano(p, 'alta') || 0;
+function podeMudar(p) { return eu && (eu.papel === 'admin' || p.vendedor_id === uid); }
+const chipSit = (st, plano) => `<span class="chip s-${st}"><i></i>${SIT[st]}${st === 'fechada' && plano ? `, ${PLANO[plano]}` : ''}</span>`;
+function celSituacao(p) {
+  const st = SIT[p.status] ? p.status : 'enviada';
+  if (!podeMudar(p)) return chipSit(st, p.plano);
+  const o = (m, v) => Object.entries(m).map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${t}</option>`).join('');
+  return `<div class="st"><select class="sel s-${st}" data-st="${Number(p.id)}" aria-label="Situação da proposta de ${esc(p.marca)}">${o(SIT, st)}</select>${st === 'fechada' ? `<select class="sel" data-pl="${Number(p.id)}" aria-label="Plano fechado por ${esc(p.marca)}">${o(PLANO, p.plano || 'alta')}</select>` : ''}</div>`;
+}
+$('conteudo').addEventListener('change', async e => {
+  const s1 = e.target.closest('select[data-st]'), s2 = e.target.closest('select[data-pl]'); if (!s1 && !s2) return;
+  const el = s1 || s2, campo = s1 ? 'st' : 'pl', p = HIST.find(x => String(x.id) === el.dataset[campo]); if (!p) return;
+  const status = s1 ? s1.value : 'fechada', plano = status === 'fechada' ? (s2 ? s2.value : p.plano || 'alta') : null;
+  const upd = {status, plano, valor: plano ? valorPlano(p, plano) : null, status_em: new Date().toISOString()};
+  el.disabled = true;
+  const {error} = await sb.from('propostas').update(upd).eq('id', p.id);
+  if (error) { avisar('Não deu para mudar a situação agora. Tente de novo.'); el.disabled = false; return; }
+  Object.assign(p, upd); contarAbertas();
+  await carregarDados(true);
+  if (tab === 'd') desenharPainel(false); else mostrarHist();
+  const de = $('conteudo').querySelector(`select[data-${campo}="${Number(p.id)}"]`) || $('conteudo').querySelector(`select[data-st="${Number(p.id)}"]`); if (de) de.focus();
+  avisar(`${p.marca}: ${SIT[status].toLowerCase()}${plano ? `, plano ${PLANO[plano]}` + (upd.valor ? ` (${brl(upd.valor)})` : '') : ''}.`);
+});
+
+/* ---------- painel ---------- */
+let DASH = {per: '90'};
+const NOMEC2 = {h: 'Hotéis', r: 'Restaurantes'};
+async function carregarPainel() {
+  if (!sb || !uid) return;
+  if (!DADOS_EM) $('dNote').textContent = 'Carregando…';
+  if (!await carregarDados()) { $('dNote').textContent = 'Não deu para carregar o painel agora. Tente de novo.'; return; }
+  desenharPainel(true);
+}
+function inicioPeriodo(per) {
+  const d = new Date();
+  if (per === 'mes') return new Date(d.getFullYear(), d.getMonth(), 1);
+  if (per === 'tudo') return new Date(0);
+  return new Date(d.getTime() - int(per, 90) * 864e5);
+}
+const plural = (n, a, b) => `${n.toLocaleString('pt-BR')} ${n === 1 ? a : b}`;
+const dataCurta = d => new Date(d).toLocaleDateString('pt-BR', {day: '2-digit', month: 'short'}).replace('.', '');
+const diasDesde = d => Math.max(0, Math.floor((Date.now() - new Date(d).getTime()) / 864e5));
+function vencimento(o) { const m = MESES_PLANO[o.plano] || 12, d = new Date(o.fechada_em); d.setMonth(d.getMonth() + m); return d; }
+
+function desenharOcupacao(anim) {
+  const agora = new Date(), em30 = new Date(agora.getTime() + 30 * 864e5);
+  const ativos = OCUP.map(o => ({...o, vence: vencimento(o)})).filter(o => o.vence > agora);
+  const cf = $('dCirc').value, mostra = cf === 'h' ? ['h'] : cf === 'r' ? ['r'] : ['h', 'r'];
+  let livres = 0, total = 0;
+  $('totens').innerHTML = mostra.map(c => {
+    const n = Math.max(1, Math.min(20, int((DEF[c] || {}).maxAnun, 10)));
+    const tel = int((DEF[c] || {}).telas, c === 'h' ? 11 : 10);
+    const L = ativos.filter(o => o.circuito === c || o.circuito === 'c').sort((x, y) => x.vence - y.vence).slice(0, n);
+    livres += n - L.length; total += n;
+    const cotas = Array.from({length: n}, (_, i) => { const o = L[i]; return o ? `<div class="cota ${o.vence < em30 ? 'vence' : 'on'}" style="--i:${i}" title="${esc(o.marca)}: até ${dataCurta(o.vence)}"><span>${esc(o.marca)}</span></div>` : '<div class="cota" aria-hidden="true"></div>'; }).join('');
+    return `<div class="totem" role="img" aria-label="${NOMEC2[c]}: ${L.length} de ${n} cotas vendidas"><div class="tela" style="--n:${n}">${cotas}</div><div class="pe"></div><b>${NOMEC2[c]}</b><small>${L.length} de ${n} vendidas<br>${plural(tel, 'tela', 'telas')}</small></div>`;
+  }).join('');
+  $('ocSub').textContent = `${total - livres} de ${plural(total, 'cota vendida', 'cotas vendidas')}`;
+  const renov = ativos.filter(o => o.vence < em30 && (!cf || cf === 'c' || o.circuito === cf || o.circuito === 'c')).sort((x, y) => x.vence - y.vence).slice(0, 3);
+  $('livre').innerHTML = `<div class="big">${livres}</div>
+    <p><strong>${livres === 1 ? 'cota livre' : 'cotas livres'} ${mostra.length > 1 ? 'nos dois circuitos' : 'neste circuito'}</strong>Cada cota é uma marca no loop da tela, com ${int((DEF[mostra[0]] || {}).seg, 15)} segundos por exibição.</p>
+    <ul class="leg" aria-label="Legenda"><li><i class="on"></i>Vendida</li><li><i class="vence"></i>Vence em até 30 dias</li><li><i></i>Livre</li></ul>
+    ${renov.length ? `<div class="renov"><h3>Para renovar nos próximos 30 dias</h3><ul>${renov.map(o => `<li><b>${esc(o.marca)}</b>, ${o.circuito === 'c' ? 'hotéis e restaurantes' : NOMEC2[o.circuito].toLowerCase()}, até ${dataCurta(o.vence)}</li>`).join('')}</ul></div>` : ''}`;
+  const oc = $('ocup'); oc.classList.remove('anim'); if (anim) { void oc.offsetWidth; oc.classList.add('anim'); }
+}
+
+function tabela(id, cab, linhas) { $(id).innerHTML = `<thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${linhas.map(l => `<tr>${l.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cab.length}">Sem dados no período.</td></tr>`}</tbody>`; }
+function barrasH(id, itens, opts = {}) {
+  const max = Math.max(1, ...itens.filter(x => !x.sep).map(x => x.n));
+  $(id).innerHTML = itens.length ? `<div class="hb ${opts.cls || ''}">${itens.map(x => x.sep ? '<div class="sep"></div>' : `
+    <div class="l" title="${esc(x.l)}">${esc(x.l)}</div>
+    <div class="t" tabindex="0" data-tip="${esc('<b>' + esc(x.l) + '</b>' + esc(x.tip || String(x.n)))}" aria-label="${esc(x.l)}: ${esc(x.tip || String(x.n))}"><i style="width:${(x.n / max * 100).toFixed(1)}%;${x.cor ? `background:${x.cor}` : ''}"></i></div>
+    <div class="v">${x.n.toLocaleString('pt-BR')}${x.extra ? `<small>${esc(x.extra)}</small>` : ''}</div>`).join('')}</div>` : `<p class="vazio-g">${opts.vazio || 'Nenhuma proposta no período.'}</p>`;
+}
+function variacao(a, b, pp) {
+  if (b == null) return '';
+  const seta = d => `<em class="dl ${d > 0 ? 'up' : 'dn'}">${ic(d > 0 ? 'up' : 'dn')}`;
+  if (pp) { const d = Math.round(a - b); return d ? `${seta(d)}${Math.abs(d)} p.p.</em>` : ''; }
+  if (!b) return '';
+  const d = Math.round((a - b) / b * 100); return d ? `${seta(d)}${Math.abs(d)}%</em>` : '';
+}
+function desenharPainel(anim) {
+  const per = DASH.per, ini = inicioPeriodo(per), cf = $('dCirc').value, agora = Date.now();
+  const noCirc = p => !cf || p.circuito === cf, quando = p => new Date(p.criado_em), mov = p => new Date(p.status_em || p.criado_em);
+  const R = HIST.filter(p => noCirc(p) && quando(p) >= ini);
+  const fech = HIST.filter(p => noCirc(p) && p.status === 'fechada' && mov(p) >= ini);
+  const neg = HIST.filter(p => noCirc(p) && p.status === 'negociacao');
+  const perd = R.filter(p => p.status === 'perdida').length;
+  const soma = L => L.reduce((a, p) => a + (Number(p.valor) || 0), 0);
+  const valFech = soma(fech), valNeg = neg.reduce((a, p) => a + valorRef(p), 0);
+  const fechR = R.filter(p => p.status === 'fechada').length, decid = fechR + perd, taxa = decid ? fechR / decid * 100 : null;
+  const tudo = eu && ['admin', 'gerente'].includes(eu.papel);
+  $('dNote').textContent = tudo ? 'Números de toda a equipe.' : 'Os seus números. A ocupação dos circuitos é a da equipe inteira.';
+
+  // período anterior, do mesmo tamanho, para comparar
+  let ant = null;
+  if (per !== 'tudo') {
+    const ini0 = new Date(ini.getTime() - (agora - ini.getTime()));
+    const R0 = HIST.filter(p => noCirc(p) && quando(p) >= ini0 && quando(p) < ini);
+    const f0 = R0.filter(p => p.status === 'fechada').length, d0 = f0 + R0.filter(p => p.status === 'perdida').length;
+    ant = {n: R0.length, fech: soma(HIST.filter(p => noCirc(p) && p.status === 'fechada' && mov(p) >= ini0 && mov(p) < ini)), taxa: d0 ? f0 / d0 * 100 : null};
+  }
+  const nomePer = per === 'tudo' ? 'desde o início' : per === 'mes' ? 'neste mês' : per === '365' ? 'nos últimos 12 meses' : 'nos últimos 90 dias';
+  const linha = (texto, v) => (texto ? `<span>${texto}</span>` : '') + (v ? `${v}<span>vs. período anterior</span>` : '');
+
+  const zero = !HIST.length; document.querySelector('.dash').classList.toggle('zero', zero); $('primeiros').hidden = !zero;
+  desenharOcupacao(anim);
+
+  $('kpis').innerHTML = [
+    ['Propostas geradas', R.length.toLocaleString('pt-BR'), (v => linha(v ? '' : nomePer, v))(ant && variacao(R.length, ant.n))],
+    ['Em negociação agora', brl(valNeg), `<span>${neg.length ? plural(neg.length, 'proposta', 'propostas') + ', pelo pacote Alta Temporada' : 'nenhuma proposta em negociação'}</span>`],
+    ['Fechado no período', brl(valFech), linha(fech.length ? plural(fech.length, 'contrato', 'contratos') : 'nenhum contrato ' + nomePer, ant && variacao(valFech, ant.fech))],
+    ['Taxa de fechamento', taxa == null ? '—' : Math.round(taxa) + '%', taxa == null ? '<span>aparece quando houver propostas fechadas ou perdidas</span>' : linha(`${fechR} de ${plural(decid, 'decidida', 'decididas')}`, ant && ant.taxa != null && variacao(taxa, ant.taxa, true))]
+  ].map(([a, b, c]) => `<div class="kpi"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`).join('');
+
+  // em aberto: as paradas há mais tempo primeiro
+  const AB = HIST.filter(p => noCirc(p) && aberta(p)).map(p => ({p, d: diasDesde(p.status_em || p.criado_em)})).sort((a, b) => b.d - a.d);
+  $('abSub').textContent = AB.length ? `${plural(AB.length, 'proposta espera', 'propostas esperam')} resposta. As paradas há mais tempo vêm primeiro.` : 'Nenhuma proposta esperando resposta.';
+  $('abT').tBodies[0].innerHTML = AB.length ? AB.slice(0, 7).map(({p, d}) => `<tr>
+    <td data-l="Marca"><b>${esc(p.marca)}</b><small>${esc(NOMEC[p.circuito] || '')}</small></td>
+    <td data-l="Vendedor" class="vt"><span class="pes">${av(p.vendedor_nome)}${esc(primeiroNome(p.vendedor_nome))}</span></td>
+    <td data-l="Alta temporada" class="num">${valorRef(p) ? brl(valorRef(p)) : '—'}</td>
+    <td data-l="Situação">${celSituacao(p)}</td>
+    <td data-l="Parada há" class="num">${d >= 15 ? `<span class="parada">${ic('alert')}${d} dias</span>` : d === 0 ? 'hoje' : plural(d, 'dia', 'dias')}</td>
+    <td data-l="" class="act"><button class="btn ghost sm" type="button" data-id="${Number(p.id)}">Abrir</button></td></tr>`).join('')
+    : '<tr><td colspan="6" class="vazio">As propostas novas aparecem aqui assim que o PDF é baixado.</td></tr>';
+
+  // ao longo do tempo
+  const mensal = per === '365' || per === 'tudo';
+  const chave = d => { const x = new Date(d); if (mensal) return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`; const s = new Date(x.getFullYear(), x.getMonth(), x.getDate() - ((x.getDay() + 6) % 7)); return `${s.getFullYear()}-${String(s.getMonth() + 1).padStart(2, '0')}-${String(s.getDate()).padStart(2, '0')}`; };
+  const B = [];
+  if (mensal) { const fim = new Date(); let d = per === 'tudo' && R.length ? new Date(R[R.length - 1].criado_em) : new Date(fim.getFullYear(), fim.getMonth() - 11, 1); d = new Date(d.getFullYear(), d.getMonth(), 1); while (d <= fim && B.length < 36) { B.push({k: chave(d), rot: d.toLocaleDateString('pt-BR', {month: 'short'}).replace('.', ''), tit: d.toLocaleDateString('pt-BR', {month: 'long', year: 'numeric'})}); d.setMonth(d.getMonth() + 1); } }
+  else { const fim = new Date(); let d = new Date(chave(ini) + 'T12:00:00'); while (d <= fim) { B.push({k: chave(d), rot: d.toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit'}), tit: 'semana de ' + d.toLocaleDateString('pt-BR', {day: 'numeric', month: 'long'})}); d = new Date(d.getTime() + 7 * 864e5); } }
+  const cont = {}; R.forEach(p => { const k = chave(p.criado_em); cont[k] = (cont[k] || 0) + 1; });
+  B.forEach(b => b.n = cont[b.k] || 0);
+  $('cTimeT').textContent = mensal ? 'Propostas por mês' : 'Propostas por semana';
+  const mx = Math.max(1, ...B.map(b => b.n)), topo = mx <= 4 ? 4 : Math.ceil(mx / 4) * 4, imax = B.reduce((a, b, i) => b.n > B[a].n ? i : a, 0);
+  const passo = Math.ceil(B.length / 7);
+  $('cTime').innerHTML = R.length ? `<div class="cols"><div class="yax" aria-hidden="true"><span>${topo}</span><span>${topo / 2}</span><span>0</span></div>
+    <div class="plot">${B.map((b, i) => { const h = (b.n / topo * 100).toFixed(1) + '%'; return `<button type="button" class="b" style="--h:${h}" data-tip="${esc('<b>' + esc(b.tit) + '</b>' + plural(b.n, 'proposta', 'propostas'))}" aria-label="${esc(b.tit)}: ${plural(b.n, 'proposta', 'propostas')}"><i style="height:${h}"></i>${i === imax && b.n ? `<em>${b.n}</em>` : ''}</button>`; }).join('')}</div>
+    <div class="xax" aria-hidden="true">${B.map((b, i) => `<span>${i % passo === 0 ? esc(b.rot) : ''}</span>`).join('')}</div></div>` : '<p class="vazio-g">Nenhuma proposta no período. Cada PDF baixado em Propostas aparece aqui.</p>';
+  tabela('cTimeTb', [mensal ? 'Mês' : 'Semana', 'Propostas'], B.map(b => [b.tit, b.n]));
+
+  // funil
+  const nNeg = R.filter(p => ['negociacao', 'fechada'].includes(p.status)).length;
+  const F = [{l: 'Enviadas', n: R.length, cor: 'var(--f1)'}, {l: 'Em negociação', n: nNeg, cor: 'var(--f2)'}, {l: 'Fechadas', n: fechR, cor: 'var(--f3)'}];
+  F.forEach((x, i) => { x.extra = i && F[0].n ? Math.round(x.n / F[0].n * 100) + '%' : ''; x.tip = `${plural(x.n, 'proposta', 'propostas')}${x.extra ? `, ${x.extra} das enviadas` : ''}`; });
+  barrasH('cFunil', R.length ? [...F, {sep: true}, {l: 'Perdidas', n: perd, cor: 'var(--lost)', tip: plural(perd, 'proposta perdida', 'propostas perdidas')}] : [], {cls: 'funil'});
+  tabela('cFunilTb', ['Etapa', 'Propostas'], [...F.map(x => [x.l, x.n]), ['Perdidas', perd]]);
+
+  // vendedor
+  const V = {}; R.forEach(p => { const k = p.vendedor_nome || 'Sem nome'; V[k] = V[k] || {l: k, n: 0, v: 0}; V[k].n++; });
+  fech.forEach(p => { const k = p.vendedor_nome || 'Sem nome'; V[k] = V[k] || {l: k, n: 0, v: 0}; V[k].v += Number(p.valor) || 0; });
+  const VL = Object.values(V).sort((a, b) => b.n - a.n || b.v - a.v).slice(0, 10);
+  VL.forEach(x => { x.extra = x.v ? brl(x.v) : ''; x.tip = `${plural(x.n, 'proposta', 'propostas')}${x.v ? `, ${brl(x.v)} fechados` : ''}`; });
+  barrasH('cVend', VL);
+  tabela('cVendTb', ['Vendedor', 'Propostas', 'Fechado'], VL.map(x => [x.l, x.n, brl(x.v)]));
+
+  // segmento
+  const S = {}; R.forEach(p => { const k = ((p.dados && p.dados.campos && p.dados.campos.segmento) || '').trim() || 'Sem segmento'; S[k] = (S[k] || 0) + 1; });
+  let SL = Object.entries(S).map(([l, n]) => ({l, n})).sort((a, b) => b.n - a.n);
+  if (SL.length > 7) { const o = SL.slice(6).reduce((a, x) => a + x.n, 0); SL = [...SL.slice(0, 6), {l: 'Outros', n: o}]; }
+  SL.forEach(x => x.tip = plural(x.n, 'proposta', 'propostas'));
+  barrasH('cSeg', SL);
+  tabela('cSegTb', ['Segmento', 'Propostas'], SL.map(x => [x.l, x.n]));
+}
+$('dPer').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; DASH.per = b.dataset.p; [...$('dPer').children].forEach(x => x.setAttribute('aria-pressed', x === b)); desenharPainel(false); });
+$('dCirc').addEventListener('change', () => desenharPainel(false));
+// dica ao passar o mouse ou focar
+(() => {
+  const tip = $('tip');
+  const mostrar = (el, x, y) => { tip.innerHTML = el.dataset.tip; tip.hidden = false; const r = tip.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - r.width - 8, Math.max(8, x - r.width / 2)) + 'px'; tip.style.top = Math.max(8, y - r.height - 12) + 'px'; };
+  const dash = document.querySelector('.dash');
+  dash.addEventListener('pointermove', e => { const el = e.target.closest('[data-tip]'); if (el && el.dataset.tip) mostrar(el, e.clientX, e.clientY); else tip.hidden = true; });
+  dash.addEventListener('pointerleave', () => { tip.hidden = true; });
+  dash.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (!el || !el.dataset.tip) return; const r = el.getBoundingClientRect(); mostrar(el, r.left + r.width / 2, r.top); });
+  dash.addEventListener('focusout', () => { tip.hidden = true; });
+})();
+
+/* ---------- login ---------- */
+function sairTela(t) { document.body.classList.add('deslogado'); document.body.classList.remove('adm', 'vt', 'carregando'); eu = null; uid = null; HIST = []; OCUP = []; DADOS_EM = 0; document.title = 'Entrar · SkyNEO Equipe'; if (t != null) $('lmsg').textContent = t; }
+async function entrar(session) {
+  uid = session.user.id;
+  const {data: row, error} = await sb.from('equipe').select('nome, papel, whatsapp, email').eq('user_id', uid).maybeSingle();
+  if (error || !row) { await sb.auth.signOut(); sairTela(error ? 'Não deu para conferir o seu acesso. Tente de novo.' : 'Seu e-mail não está liberado na equipe. Fale com a Eliane.'); return; }
+  eu = row;
+  const [c, t] = await Promise.all([sb.from('circuitos').select('id, dados'), sb.from('textos').select('*').order('ordem')]);
+  if (c.error) { sairTela('Não deu para carregar os pacotes. Tente de novo.'); return; }
+  (c.data || []).forEach(x => { if (DEF[x.id]) DEF[x.id] = x.dados || {}; });
+  TEXTOS = t.data || []; preencherSeg();
+  document.body.classList.remove('deslogado', 'carregando'); document.body.classList.toggle('adm', eu.papel === 'admin'); document.body.classList.toggle('vt', ['admin', 'gerente'].includes(eu.papel)); $('lmsg').textContent = '';
+  $('quem').textContent = eu.nome || eu.email || ''; $('euPapel').textContent = PAPEL[eu.papel] || '';
+  document.querySelectorAll('[data-eu=av]').forEach(e => { e.textContent = iniciais(eu.nome || eu.email); });
+  DADOS_EM = 0;
+  load();
+  if (!DEMO && !$('vendedor').value) $('vendedor').value = eu.nome || '';
+  if (eu.whatsapp && !$('whats').value) $('whats').value = eu.whatsapp;
+  makeQR(); thumbs(); render(); showTab();
+}
+function iniciarAuth() {
+  if (DEMO) { sb = demoClient(); document.body.classList.add('demo'); $('demoBar').hidden = false; entrar({user: {id: 'demo'}}); return; }
+  const C = window.SKYNEO_SUPABASE || {};
+  if (!C.url || !C.anonKey || !window.supabase) { sairTela('Área em configuração: o banco de dados da equipe ainda não foi ligado.'); $('lb').disabled = true; return; }
+  sb = window.supabase.createClient(C.url, C.anonKey);
+  sb.auth.getSession().then(({data: s}) => { if (s.session) entrar(s.session); else sairTela(''); });
+  sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') setTimeout(() => sairTela(null), 0); });
+}
+let primeiro = false;
+function modoLogin(p) {
+  primeiro = p; document.querySelector('.login').classList.toggle('primeiro', p);
+  $('lh').innerHTML = p ? 'Crie sua <em>senha</em>' : 'Entrar na <em>área da equipe</em>';
+  $('lnote').textContent = p ? 'Use o e-mail que a Eliane liberou e escolha uma senha com pelo menos 8 caracteres.' : 'Acesso só para a equipe da SkyNEO. Esqueceu a senha? Peça à Eliane para liberar uma nova.';
+  $('lb').textContent = p ? 'Criar senha e entrar' : 'Entrar';
+  $('lmodo').textContent = p ? 'Já tenho senha' : 'Primeiro acesso? Crie sua senha';
+  $('ls').autocomplete = p ? 'new-password' : 'current-password'; $('ls2').required = p; $('lmsg').textContent = '';
+}
+$('lmodo').addEventListener('click', () => modoLogin(!primeiro));
+$('lf').addEventListener('submit', async e => {
+  e.preventDefault(); if (!sb) return;
+  const email = $('le').value.trim().toLowerCase(), senha = $('ls').value, b = $('lb');
+  if (primeiro && senha !== $('ls2').value) { $('lmsg').textContent = 'As duas senhas não são iguais.'; return; }
+  b.disabled = true; $('lmsg').textContent = primeiro ? 'Criando sua senha…' : 'Entrando…';
+  if (primeiro) {
+    const {data: r, error} = await sb.auth.signUp({email, password: senha, options: {emailRedirectTo: location.origin + location.pathname}});
+    b.disabled = false;
+    if (error) {
+      const m = error.message || '';
+      $('lmsg').textContent = /database error|nao_liberado|saving new user/i.test(m) ? 'Este e-mail não está liberado. Fale com a Eliane.'
+        : /already|registered|exists/i.test(m) ? 'Este e-mail já tem senha. Toque em "Já tenho senha" e entre.'
+        : /password/i.test(m) ? 'Escolha uma senha mais forte, com pelo menos 8 caracteres.'
+        : 'Não deu para criar a senha agora. Tente de novo.';
+      return;
+    }
+    if (r.user && Array.isArray(r.user.identities) && !r.user.identities.length) { $('lmsg').textContent = 'Este e-mail já tem senha. Toque em "Já tenho senha" e entre.'; return; }
+    $('ls').value = ''; $('ls2').value = '';
+    if (r.session) { modoLogin(false); entrar(r.session); }
+    else { modoLogin(false); $('lmsg').textContent = 'Senha criada. Abra o e-mail de confirmação que enviamos e depois entre aqui.'; }
+    return;
+  }
+  const {data: r, error} = await sb.auth.signInWithPassword({email, password: senha});
+  b.disabled = false;
+  if (error) { $('lmsg').textContent = /not confirmed/i.test(error.message) ? 'Confirme o seu e-mail pelo link que enviamos e tente de novo.' : /invalid/i.test(error.message) ? 'E-mail ou senha incorretos.' : 'Não deu para entrar agora. Tente de novo.'; return; }
+  $('ls').value = ''; entrar(r.session);
+});
+
+/* ---------- acessos (só admin) ---------- */
+const PAPEL = {admin: 'Admin', gerente: 'Gerente', vendedor: 'Vendedor'};
+const linkEquipe = () => location.origin + '/equipe/';
+const convite = (nome, email) => `Oi, ${primeiroNome(nome)}! Seu acesso à área da equipe SkyNEO está liberado.\n\n1. Abra ${linkEquipe()}\n2. Toque em "Primeiro acesso? Crie sua senha"\n3. Use o e-mail ${email} e escolha a sua senha`;
+async function carregarAcessos() {
+  if (!sb || !eu || eu.papel !== 'admin') return;
+  const [a, q] = await Promise.all([sb.from('acessos').select('email, nome, papel').order('criado_em'), sb.from('equipe').select('email')]);
+  if (a.error) { $('acMsg').textContent = 'Não deu para carregar os acessos agora.'; return; }
+  const com = new Set((q.data || []).map(x => (x.email || '').toLowerCase())), meu = (eu.email || '').toLowerCase();
+  $('acT').tBodies[0].innerHTML = (a.data || []).map(x => { const ok = com.has(x.email); return `<tr>
+    <td data-l="Pessoa"><span class="pes">${av(x.nome)}<span><b>${esc(x.nome)}</b><small>${esc(x.email)}</small></span></span></td>
+    <td data-l="Papel"><span class="chip">${esc(PAPEL[x.papel] || x.papel)}</span></td>
+    <td data-l="Situação">${ok ? '<span class="chip s-fechada"><i></i>Ativo</span>' : '<span class="chip"><i></i>Falta criar a senha</span>'}</td>
+    <td data-l="" class="act">${x.email === meu ? '<span class="note">Você</span>' : (ok ? `<button class="btn ghost sm" type="button" data-senha="${esc(x.email)}">Liberar nova senha</button>` : `<button class="btn ghost sm" type="button" data-conv="${esc(x.email)}" data-nome="${esc(x.nome)}">${ic('copy')}Copiar convite</button>`) + `<button class="btn ghost sm" type="button" data-tirar="${esc(x.email)}">Tirar acesso</button>`}</td></tr>`; }).join('');
+}
+$('acF').addEventListener('submit', async e => {
+  e.preventDefault(); if (!sb) return;
+  const email = $('acE').value.trim().toLowerCase(), nome = $('acN').value.trim(), papel = $('acP').value;
+  const {error} = await sb.from('acessos').upsert({email, nome, papel});
+  if (error) { $('acMsg').textContent = 'Não deu para liberar agora. Confira o e-mail e tente de novo.'; return; }
+  $('acF').reset(); $('acMsg').textContent = `${nome} liberado como ${PAPEL[papel].toLowerCase()}. Copie o convite na lista e envie para a pessoa.`;
+  carregarAcessos();
+});
+$('acT').addEventListener('click', async e => {
+  const t = e.target.closest('button[data-tirar]'), n = e.target.closest('button[data-senha]'), c = e.target.closest('button[data-conv]');
+  if (c) { avisar(await copiarTexto(convite(c.dataset.nome, c.dataset.conv)) ? 'Convite copiado. Cole no WhatsApp ou no e-mail da pessoa.' : 'Não deu para copiar o convite. Tente de novo.'); return; }
+  if (t) {
+    const {error} = await sb.from('acessos').delete().eq('email', t.dataset.tirar);
+    $('acMsg').textContent = error ? 'Não deu para tirar o acesso agora.' : `Acesso de ${t.dataset.tirar} retirado.`;
+  } else if (n) {
+    const {error} = await sb.rpc('reiniciar_senha', {alvo: n.dataset.senha});
+    $('acMsg').textContent = error ? 'Não deu para liberar uma nova senha agora.' : `Pronto. ${n.dataset.senha} pode criar uma senha nova em "Primeiro acesso".`;
+  } else return;
+  carregarAcessos();
+});
+const sairAgora = async () => { if (DEMO) { location.href = location.pathname; return; } if (sb) await sb.auth.signOut(); sairTela(''); };
+$('sair').addEventListener('click', sairAgora);
+$('sairM').addEventListener('click', sairAgora);
+
+$('capBtn').addEventListener('click', async () => {
+  if (working) return;
+  lock(true); await document.fonts.ready; const d = data();
+  try {
+    const c = document.createElement('canvas'); c.width = 768; c.height = 2304; drawFrame(c.getContext('2d'), 768, 2304, d.D * .22, d);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    await downloads.save({filename: nome(d, 'quadro', 1) + '.png', data: blob}); msg('Quadro salvo. Se a mesma marca tiver proposta, envie em "Anúncio na capa".');
+  } catch (e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não deu para salvar agora. Tente de novo.'); }
+  lock(false);
+});
+
+A.sample = [makeSample(0), makeSample(1)];
+showTab(); load(); makeQR(); thumbs(); render(); setPlay(playing); requestAnimationFrame(tick);
+if (document.fonts) Promise.all(['900 40px "Playfair Display"', '900 40px "Inter Tight"', '800 40px "Inter Tight"'].map(f => document.fonts.load(f).catch(() => {}))).then(() => document.fonts.ready).then(() => render());
+
+iniciarAuth();
+}
+</script>
+</body>
+</html>

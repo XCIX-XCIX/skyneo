@@ -41,6 +41,19 @@ Pelo próprio site, logado como admin: aba **Equipe**, preencher nome, e-mail e 
 - **Gerente**: tudo isso e vê o histórico e o painel da equipe inteira.
 - **Admin**: tudo isso, muda os pacotes de cada circuito ("Salvar como padrão do circuito") e libera ou tira acessos. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
 
+### v2 do design (em revisão)
+
+`equipe/v2/` é a nova versão do design da área da equipe, publicada ao lado da atual para aprovação. Usa o mesmo banco e o mesmo login.
+
+- Ver com dados fictícios, sem login: `https://skyneomidia.com.br/equipe/v2/?demo` (nada é salvo e nada vem do banco).
+- O que muda: menu lateral (barra de abas no celular), tela de entrada com o totem rodando o loop, Painel como página inicial com comparação com o período anterior e a lista "Em aberto", Histórico com filtros por situação e exportação em planilha (CSV), Equipe com "Copiar convite", tema claro/escuro e fontes servidas pelo próprio site (`equipe/fonts/`).
+- É uma cópia independente: até a troca, mudança de lógica feita em `equipe/index.html` precisa ser repetida em `equipe/v2/index.html`.
+- Para trocar: copiar `equipe/v2/index.html` para `equipe/index.html` e mudar `../config.js` para `config.js`.
+
+### Ícone do site
+
+`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` na raiz: o "O" do logo (a tela do totem) em tinta sobre o azul céu. Os manifestos (`site.webmanifest` e `equipe/manifest.webmanifest`) permitem adicionar o site e a área da equipe à tela inicial do celular.
+
 ### Plano gratuito
 
 O Supabase pausa projetos gratuitos depois de um tempo sem nenhum acesso. Se acontecer, reativar no painel (Restore project): nada se perde.
