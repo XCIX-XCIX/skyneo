@@ -219,7 +219,7 @@ details.fs .in{display:grid;gap:12px;padding-top:10px}
 <form id="f" autocomplete="off">
   <fieldset data-tab="p">
     <legend>Circuito</legend>
-    <label><span>Circuito da proposta</span><select id="circ"><option value="h">Hotéis · Circuito SkyNEO Hospitality</option><option value="r">Restaurantes · Circuito de Restaurantes</option><option value="c">Hotéis + Restaurantes · os dois circuitos</option></select></label>
+    <label><span>Circuito da proposta</span><select id="circ"><option value="h">Hotéis · Circuito SkyNEO Hospitality</option><option value="r">Restaurantes · Circuito de Restaurantes</option><option value="c">Hotéis + Restaurantes · A jornada completa do turista</option></select></label>
     <p class="note" id="circNote"></p>
   </fieldset>
 
@@ -316,6 +316,8 @@ Brunch de domingo nos fins de semana</textarea></label>
       <label><span>Anual, por mês (R$)</span><input id="anualMes" type="number" min="0" step="1"></label>
       <label><span>Meses</span><input id="anualN" type="number" min="1" max="36"></label>
     </div>
+    <label><span>Bônus ou condições extras (opcional, um por linha)</span><textarea id="bonus" rows="3" placeholder="Ex.: 1 mês de bônus no Pacote Anual&#10;Produção do vídeo de 15 s inclusa"></textarea></label>
+    <p class="note">Aparece em destaque na página de investimento e no texto do WhatsApp. Até 3 itens, de preferência curtos. Vale só para esta proposta.</p>
     <label><span>Condições</span><input id="condicoes" value="Proposta válida por 15 dias."></label>
     <div class="ai"><button class="btn ghost" type="button" id="restBtn">Voltar aos valores padrão</button><button class="btn ghost adm" type="button" id="padraoBtn">Salvar como padrão do circuito</button></div>
     <p class="note adm">Como admin, "Salvar como padrão" muda os pacotes e números deste circuito para toda a equipe.</p>
@@ -537,6 +539,33 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
 .iv.t3 .pk .ln{margin-top:12px;padding-top:12px;font-size:18px}
 .iv.t3 .pk p{margin-top:6px;font-size:16px}
 .iv.t3 .cd{margin-top:14px}
+.iv .bo{margin-top:18px;border:1.5px dashed #8EA8E8;border-radius:16px;padding:14px 24px 16px}
+.iv .bo i{display:block;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;font-style:normal;text-transform:uppercase;color:#8EA8E8}
+.iv .bo ul{list-style:none;margin:8px 0 0;padding:0}
+.iv .bo li{position:relative;padding-left:24px;font-size:18px;font-weight:600;line-height:1.35;margin-top:4px}
+.iv .bo li::before{content:"+";position:absolute;left:0;color:#8EA8E8;font-weight:800}
+.iv.bn .pk{margin-top:16px}
+.iv.t3.bn .pk{padding:16px 24px;margin-top:14px}
+.iv.t3.bn .pk h3{font-size:22px;margin-top:6px}
+.iv.t3.bn .pk b.v{font-size:44px}
+.iv.t3.bn .pk .ln{margin-top:10px;padding-top:10px;font-size:17px}
+.iv.t3.bn .pk p{font-size:15px}
+.iv.t3.bn .bo{margin-top:14px;padding:12px 22px 14px}
+.iv.t3.bn .bo li{font-size:17px}
+.iv.bl .bo li{font-size:15px;line-height:1.3;font-weight:500}
+.iv.bn:not(.t3) .pk{padding:20px 28px}
+.iv.bl:not(.t3) .pk{padding:16px 26px}
+.iv.bl:not(.t3) .pk h3{font-size:24px;margin-top:8px}
+.iv.bl:not(.t3) .pk b.v{font-size:50px}
+.iv.bl:not(.t3) .pk .ln{margin-top:12px;padding-top:12px}
+.iv.bl:not(.t3) .pk p{font-size:16px}
+.iv.t3.bl .pk{padding:12px 22px;margin-top:12px}
+.iv.t3.bl .pk h3{font-size:20px;margin-top:4px}
+.iv.t3.bl .pk b.v{font-size:40px}
+.iv.t3.bl .pk .ln{margin-top:8px;padding-top:8px;font-size:16px}
+.iv.t3.bl .pk p{font-size:14px;margin-top:4px}
+.iv.t3.bl .bo{margin-top:12px;padding:10px 20px 12px}
+.iv.t3.bl .cd{margin-top:10px}
 .cp table{width:100%;border-collapse:collapse;margin-top:36px;font-size:18px}
 .cp th{text-align:right;font-weight:800;font-size:18px;padding:0 0 14px;line-height:1.2;vertical-align:bottom}
 .cp th:first-child,.cp td:first-child{text-align:left}
@@ -678,7 +707,7 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
   <div class="toolbar">
     <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="busca" type="search" placeholder="Buscar por marca ou vendedor" aria-label="Buscar no histórico"></label>
     <div class="fchips" id="hChips" role="group" aria-label="Situação"></div>
-    <select id="hCirc" aria-label="Circuito"><option value="">Todos os circuitos</option><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Hotéis + Restaurantes</option></select>
+    <select id="hCirc" aria-label="Circuito"><option value="">Todos os circuitos</option><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Jornada completa</option></select>
   </div>
   <div class="tbw"><div class="tbx"><table class="tb" id="histT"><thead><tr><th>Data</th><th>Marca</th><th class="vt">Vendedor</th><th class="num">Alta temporada</th><th class="num">Anual</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table></div><p class="tfoot" id="histFoot"></p></div>
 </section>
@@ -805,7 +834,7 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
     <div><h1>Painel</h1><p class="note" id="dNote"></p></div>
     <div class="vha fil" role="group" aria-label="Filtros do painel">
       <div class="seg" id="dPer"><button type="button" data-p="mes" aria-pressed="false">Este mês</button><button type="button" data-p="90" aria-pressed="true">90 dias</button><button type="button" data-p="365" aria-pressed="false">12 meses</button><button type="button" data-p="tudo" aria-pressed="false">Tudo</button></div>
-      <select id="dCirc" aria-label="Circuito"><option value="">Todos os circuitos</option><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Hotéis + Restaurantes</option></select>
+      <select id="dCirc" aria-label="Circuito"><option value="">Todos os circuitos</option><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Jornada completa</option></select>
       <a class="btn sky" href="#propostas"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nova proposta</a>
     </div>
   </header>
@@ -899,7 +928,7 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
 <script>
 {
 const $ = id => document.getElementById(id);
-const F = ['marca','segmento','sobre','vMarca','vSegmento','vSobre','cor','cor2','link','instaMarca','faixas','frase','impacto','chamada','estilo','dur','res','argumento','ideias','tempMes','tempN','tempNome','vista','anualMes','anualN','condicoes','hoteis','telas','telasDesc','exh','horas','dias','seg','maxAnun','extMes','extN','estadia','alcA','alcM','alcB','pass','vendedor','whats','email','instaSky'];
+const F = ['marca','segmento','sobre','vMarca','vSegmento','vSobre','cor','cor2','link','instaMarca','faixas','frase','impacto','chamada','estilo','dur','res','argumento','ideias','tempMes','tempN','tempNome','vista','anualMes','anualN','bonus','condicoes','hoteis','telas','telasDesc','exh','horas','dias','seg','maxAnun','extMes','extN','estadia','alcA','alcM','alcB','pass','vendedor','whats','email','instaSky'];
 const KEY = 'skyneo-equipe-v1';
 const downloads = {save: async ({filename, data}) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000); }};
 const W0 = 256, H0 = 768;
@@ -952,6 +981,7 @@ function data() {
   d.D = d.dur === '10' ? 10 : 15;
   d.faixasL = d.faixas.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
   d.ideiasL = d.ideias.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
+  d.bonusL = d.bonus.split('\n').map(s => s.trim().replace(/^[-•+*]\s*/, '')).filter(Boolean).slice(0, 3);
   d.circ = circ;
   if (circ === 'c') {
     const H = d.H = nums({...DEF.h, ...(CV.h || {})}), R = d.R = nums({...DEF.r, ...(CV.r || {})});
@@ -1223,8 +1253,9 @@ function ivPg(d, n, tot, txtT, txtA) {
   const ecoP = m => eco(m) > 0 ? `<p>${pct(m)}% a menos por mês: ${brl(eco(m))} de economia</p>` : '';
   const selo = p => d.P[d.lo] === p ? '<em>MELHOR CUSTO-BENEFÍCIO</em>' : '';
   const cls = p => 'pk' + (d.P[d.lo] === p ? ' best' : '');
-  return `<section class="a4 iv${tres ? ' t3' : ''}"><div class="ey">Investimento</div>
-  <h1>${tres ? 'Três' : 'Dois'} jeitos de <em>entrar</em> no circuito.</h1>
+  const bn = d.bonusL.length, bl = bn && (d.bonusL.join('').length > 120 || d.bonusL.some(x => x.length > 55));
+  return `<section class="a4 iv${tres ? ' t3' : ''}${bn ? ' bn' : ''}${bl ? ' bl' : ''}"><div class="ey">Investimento</div>
+  <h1>${tres ? 'Três' : 'Dois'} jeitos de <em>entrar</em> ${d.circ === 'c' ? 'na jornada' : 'no circuito'}.</h1>
   <div class="${cls(T)}"><div class="hd"><i>${esc(d.tempNome)} · ${T.per}</i>${selo(T)}</div>
     <h3>Pacote Alta Temporada</h3><b class="v">${d.tn}x ${brl(d.tm)}</b>
     ${d.vista ? `<div class="ln"><span>${d.vLab}</span><b>${brl(d.vista)}</b></div>` : `<div class="ln"><span>Total</span><b>${brl(T.total)}</b></div>`}<p>${txtT}</p></div>
@@ -1234,6 +1265,7 @@ function ivPg(d, n, tot, txtT, txtA) {
   <div class="${cls(A)}"><div class="hd"><i>${A.per}</i>${selo(A)}</div>
     <h3>Pacote Anual</h3><b class="v">${d.an}x ${brl(d.am)}</b>
     <div class="ln"><span>Total em ${A.per}</span><b>${brl(A.total)}</b></div>${ecoP(d.am)}${tres ? '' : `<p>${txtA}</p>`}</div>
+  ${bn ? `<div class="bo"><i>Bônus e condições extras</i><ul>${d.bonusL.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
   ${d.condicoes ? `<p class="cd">${esc(d.condicoes)}</p>` : ''}
   ${ft(n, tot, 1)}</section>`;
 }
@@ -1324,7 +1356,7 @@ const pagesR = (d, post) => [
 
 /* hotéis + restaurantes: 11 páginas */
 const pagesC = (d, post) => { const H = d.H, R = d.R, t = 11; return [
-  capaPg(d, post, 'Proposta comercial · mídia DOOH · hotéis e restaurantes', 'nos <em>hotéis</em> e restaurantes da cidade.', 'Do lobby dos hotéis à mesa dos restaurantes de Balneário Camboriú: sua marca fala com turistas e moradores o dia todo.', [[d.n, `telas: ${H.n} nos hotéis e ${R.n} nos restaurantes`], ['2', 'circuitos no mesmo plano'], [d.segN + ' s', 'por inserção']]),
+  capaPg(d, post, 'Proposta comercial · A jornada completa do turista', 'na <em>jornada completa</em> do turista.', 'Do lobby do hotel, onde o turista decide o roteiro, à mesa do restaurante, onde ele consome: sua marca acompanha quem visita Balneário Camboriú do começo ao fim do dia, e fala também com quem mora na cidade.', [[d.n, `telas: ${H.n} nos hotéis e ${R.n} nos restaurantes`], ['2', 'circuitos no mesmo plano'], [d.segN + ' s', 'por inserção']]),
   hP2(2, t), hP3(H, 3, t), hP4(4, t), rP2(5, t), rP3(R, 6, t),
   fmPg(d, 7, t, ['Resolução dos totens dos hotéis', 'Full HD Vertical 256 × 768 px'], 'local', `<b>${d.n} telas:</b> ${H.n} totens LED de 1,90 m nos hotéis e ${R.n} telas nos restaurantes (${esc(R.telasDesc.replace(/^digitais:\s*/, ''))})`),
   nuPg(d, 8, t, g3(H), `nos hotéis, ${estH(H)} Nos restaurantes, ${estH(R)}${impH(H)}`),
@@ -1354,7 +1386,7 @@ function applyCirc() {
   document.body.dataset.c = circ; $('circ').value = circ;
   $('locLab').textContent = circ === 'r' ? 'Locais (nome | detalhe, um por linha)' : 'Hotéis (um por linha)';
   $('locNote').textContent = circ === 'r' ? 'Antes da barra vai o nome do local; depois dela, as telas que ele tem.' : 'Um hotel por linha, na ordem em que aparecem na proposta.';
-  $('circNote').textContent = circ === 'r' ? 'Passeio San Miguel, Pizzaria Bis e Le Bistrot. Proposta de 8 páginas.' : circ === 'c' ? 'Os dois circuitos numa proposta de 11 páginas. Locais e números vêm de cada circuito: para mudar, ajuste em Hotéis ou em Restaurantes. Aqui ficam só os pacotes do combo.' : 'Hotéis de Balneário Camboriú e região. Proposta de 9 páginas, no modelo do Canva.';
+  $('circNote').textContent = circ === 'r' ? 'Passeio San Miguel, Pizzaria Bis e Le Bistrot. Proposta de 8 páginas.' : circ === 'c' ? 'A jornada completa do turista: os dois circuitos numa proposta de 11 páginas. Locais e números vêm de cada circuito: para mudar, ajuste em Hotéis ou em Restaurantes. Aqui ficam só os pacotes do combo.' : 'Hotéis de Balneário Camboriú e região. Proposta de 9 páginas, no modelo do Canva.';
 }
 $('circ').addEventListener('change', e => { CV[circ] = readCF(); circ = ['r', 'c'].includes(e.target.value) ? e.target.value : 'h'; writeCF(Object.assign({}, DEF[circ], CV[circ] || {})); applyCirc(); render(); });
 function load() {
@@ -1560,12 +1592,13 @@ $('txtBtn').addEventListener('click', async () => {
   const d = data(), P = d.P, R = d.circ === 'r';
   const C = d.circ === 'c';
   const onde = C ? `nas ${d.n} telas da SkyNEO em Balneário Camboriú: ${d.H.n} totens LED de 1,90 m nas recepções de ${d.H.nl} hotéis (${d.H.hoteisL.join(', ')}) e ${d.R.n} telas no Circuito de Restaurantes (${d.R.hoteisL.join(', ')}).` : R ? `nas ${d.n} telas digitais do Circuito de Restaurantes SkyNEO, em Balneário Camboriú: ${d.locL.map(x => x.nome + (x.det ? ' (' + x.det + ')' : '')).join('; ')}.` : `nas telas LED de 1,90 m das recepções de ${d.nl} hotéis de Balneário Camboriú e região: ${d.hoteisL.join(', ')}.`;
-  const t = [`*Proposta SkyNEO para ${d.nomeM}*`, '', `${d.nomeM} ${onde}`, '', d.argumento, '',
+  const t = [`*Proposta SkyNEO para ${d.nomeM}${C ? ' · A jornada completa do turista' : ''}*`, '', `${d.nomeM} ${onde}`, '', d.argumento, '',
     `${num(d.exhN)} exibições por hora em cada tela, ${num(d.dia)} por dia e ${num(d.mes)} por mês no circuito. Inserção de ${d.segN} segundos, no máximo ${d.maxN} anunciantes por tela.`, '',
     R ? '' : `Nos hotéis, na alta temporada são ${num(d.imp)} impactos por mês e ${num(d.uniA)} hóspedes únicos de dezembro a março.`,
     `*Pacote Alta Temporada* (${d.tempNome}): ${d.tn}x ${brl(d.tm)}, total ${brl(d.Pt.total)}.${d.vista ? ` ${d.vLab}: ${brl(d.vista)}.` : ''}`,
     d.em > 0 ? `*${P[1].box}*: ${d.en}x ${brl(d.em)}, total ${brl(P[1].total)}.` : '',
-    `*Pacote Anual*: ${d.an}x ${brl(d.am)}, total ${brl(d.Pa.total)}. Custo por exibição: ${brl2(d.Pa.un, 3)}.`, d.condicoes, '',
+    `*Pacote Anual*: ${d.an}x ${brl(d.am)}, total ${brl(d.Pa.total)}. Custo por exibição: ${brl2(d.Pa.un, 3)}.`,
+    d.bonusL.length ? `\n*Bônus e condições extras*:\n${d.bonusL.map(x => '+ ' + x).join('\n')}` : '', d.condicoes, '',
     [d.vendedor, d.whats, d.email, d.instaSky].filter(Boolean).join(' · ')].filter((x, k, a) => x !== '' || a[k - 1] !== '').join('\n').replace(/\n{3,}/g, '\n\n').trim();
   try { await navigator.clipboard.writeText(t); msg('Texto copiado.'); } catch (e) { msg('Não deu para copiar. Tente de novo.'); }
 });
@@ -1576,7 +1609,7 @@ const str = (r, ks) => ks.forEach(k => { if (typeof r[k] === 'string' && r[k].tr
 const PUB = 'O público são hóspedes: turistas de todo o Brasil e do Mercosul, em clima de férias, longe de casa, procurando onde comer, comprar e passear. A alta temporada vai de dezembro a março.';
 const RESP = 'Responda só com o JSON, sem nenhum texto antes ou depois, neste formato:';
 function pedidoP(d) {
-  return `Você escreve propostas comerciais para a SkyNEO, empresa de mídia em telas digitais em Balneário Camboriú (SC). ${d.circ === 'c' ? `A proposta junta dois circuitos: totens LED de 1,90 m nas recepções de ${d.H.nl} hotéis, falando com turistas hospedados, e ${d.R.n} telas em restaurantes (${d.R.hoteisL.join(', ')}), falando com moradores e turistas à mesa. Fale do público dos dois circuitos.` : d.circ === 'r' ? `Este é o Circuito de Restaurantes: ${d.n} telas digitais em ${d.locL.map(x => x.nome).join(', ')}. O público são moradores e turistas à mesa, sem pressa, em pontos de grande movimento gastronômico.` : `Este é o circuito de hotéis: telas LED verticais de 1,90 m nas recepções de ${d.nl} hotéis da cidade e região. ${PUB}`}
+  return `Você escreve propostas comerciais para a SkyNEO, empresa de mídia em telas digitais em Balneário Camboriú (SC). ${d.circ === 'c' ? `A proposta se chama "A jornada completa do turista" e junta dois circuitos: totens LED de 1,90 m nas recepções de ${d.H.nl} hotéis, falando com turistas hospedados, e ${d.R.n} telas em restaurantes (${d.R.hoteisL.join(', ')}), falando com moradores e turistas à mesa. Fale do público dos dois circuitos.` : d.circ === 'r' ? `Este é o Circuito de Restaurantes: ${d.n} telas digitais em ${d.locL.map(x => x.nome).join(', ')}. O público são moradores e turistas à mesa, sem pressa, em pontos de grande movimento gastronômico.` : `Este é o circuito de hotéis: telas LED verticais de 1,90 m nas recepções de ${d.nl} hotéis da cidade e região. ${PUB}`}
 
 Marca: ${d.marca}
 Segmento: ${d.segmento}
@@ -1717,8 +1750,8 @@ function demoClient() {
 }
 
 /* ---------- histórico ---------- */
-const NOMEC = {h: 'Hotéis', r: 'Restaurantes', c: 'Hotéis + Restaurantes'};
-const PCAMPOS = ['marca', 'segmento', 'sobre', 'argumento', 'ideias', 'condicoes', 'vendedor', 'whats', 'email', 'instaSky'];
+const NOMEC = {h: 'Hotéis', r: 'Restaurantes', c: 'Jornada completa (hotéis + restaurantes)'};
+const PCAMPOS = ['marca', 'segmento', 'sobre', 'argumento', 'ideias', 'bonus', 'condicoes', 'vendedor', 'whats', 'email', 'instaSky'];
 let DADOS_EM = 0, OCUP = [], HF = {st: '', c: ''};
 async function registrar(d) {
   if (!sb || !uid) return false;
@@ -1779,7 +1812,7 @@ $('hCirc').addEventListener('change', e => { HF.c = e.target.value; mostrarHist(
 function abrirProposta(id) {
   const p = HIST.find(x => String(x.id) === String(id)); if (!p || !p.dados) return;
   const D = p.dados;
-  if (D.campos) PCAMPOS.forEach(k => { if (D.campos[k] != null) $(k).value = D.campos[k]; });
+  if (D.campos) { $('bonus').value = ''; PCAMPOS.forEach(k => { if (D.campos[k] != null) $(k).value = D.campos[k]; }); }
   circ = ['r', 'c'].includes(D.circ) ? D.circ : 'h';
   CV[circ] = D.cf || null; if (circ === 'c') { CV.h = D.h || null; CV.r = D.r || null; }
   writeCF(Object.assign({}, DEF[circ], CV[circ] || {})); applyCirc(); render();
