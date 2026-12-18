@@ -16,7 +16,7 @@ Login da equipe de vendas com o CRM de negócios em quadro, o financeiro (com as
 
 Projeto Supabase "Skyneo" (organização SkyNeo, dona Eliane Cellarius), já configurado em 15/12/2026.
 
-1. **SQL Editor**: rodar, nesta ordem, `supabase/schema.sql`, `supabase/02-acessos.sql` (e-mails liberados, papel de gerente) `supabase/03-painel.sql` (situação das propostas e ocupação dos circuitos) `supabase/04-crm.sql` (CRM: negócios, linha do tempo, etapas e plataforma de assinatura) `supabase/05-financeiro.sql` (financeiro, comissões e comprovantes) e `supabase/06-metas-descontos.sql` (metas de venda e aprovação de desconto). O 04, o 05 e o 06 podem rodar de novo sem perder nada; o botão "Copiar o código" da área da equipe copia os três juntos.
+1. **SQL Editor**: rodar, nesta ordem, `supabase/schema.sql`, `supabase/02-acessos.sql` (e-mails liberados, papel de gerente) `supabase/03-painel.sql` (situação das propostas e ocupação dos circuitos) `supabase/04-crm.sql` (CRM: negócios, linha do tempo, etapas e plataforma de assinatura) `supabase/05-financeiro.sql` (financeiro, comissões e comprovantes) `supabase/06-metas-descontos.sql` (metas de venda e aprovação de desconto) e `supabase/07-locais.sql` (ficha de cada local e fotos). Do 04 ao 07, todos podem rodar de novo sem perder nada; o botão "Copiar o código" da área da equipe copia os quatro juntos.
 2. **Authentication > Sign In / Providers > Email**: cadastro ligado ("Allow new users to sign up") e **"Confirm email" desligado**. É seguro: o banco recusa qualquer conta cujo e-mail não esteja na lista de acessos.
 3. **Authentication > URL Configuration**: Site URL = `https://skyneomidia.com.br/equipe/`.
 4. `equipe/config.js`: Project URL e chave "anon public" (já preenchidos).
@@ -66,6 +66,14 @@ Feito para quem não é da área: o sistema calcula, o contador confere.
 - **Vendedor**: a mesma aba vira "Comissões" e mostra só as comissões dele, com a situação de cada uma. Gerente não vê o financeiro.
 - **Melhoria guardada (opção B)**: emissão automática da nota por uma API, com custo mensal e certificado digital A1. Fica escrita no fim da página do Financeiro e na janela da nota, para não ser esquecida.
 
+### Locais (ficha de cada hotel e restaurante)
+
+A aba **Locais** mostra a ficha de cada local dos circuitos: foto, endereço, bairro, telas, quartos (hotéis), público e o contato no local (o contato só aparece para gerente e admin). Botão "Ver no mapa" em cada ficha. Só o admin cria, edita, desativa ou exclui, com até 4 fotos por local; as fotos sobem reduzidas (até 1600 px, JPEG) para o bucket público `locais` do Supabase.
+
+- Na ativação, as listas de cada circuito (Hotéis e Restaurantes) viram uma ficha por local.
+- Em **Propostas**, "Usar a lista da aba Locais" preenche a lista de locais e o número de telas do circuito com as fichas ativas.
+- O PDF ganha a página "Onde a sua marca aparece" com a foto de capa, o bairro, as telas, os quartos e o público de cada local da proposta (6 por página, logo depois da página do circuito). Vale para os locais da lista da proposta que têm foto; a caixa "Página com as fotos dos locais" tira a página. As páginas são numeradas sozinhas.
+
 ### Metas do mês
 
 O admin escreve em **Equipe > Metas do mês** quanto cada pessoa deve fechar por mês. O Painel mostra, para o mês corrente, o valor ganho (negócios ganhos no mês, pelo valor do negócio), a meta, a porcentagem e quanto falta. O vendedor vê só a dele; gerente e admin veem todas.
@@ -78,7 +86,7 @@ Em **Equipe > Desconto máximo sem aprovação** o admin define o limite (de par
 
 - **Vendedor**: usa os geradores, vê os pacotes e os textos prontos e vê só as próprias propostas, os próprios negócios e as próprias comissões.
 - **Gerente**: tudo isso e vê o histórico, o painel, as metas e os negócios da equipe inteira (e escreve notas neles).
-- **Admin**: tudo isso, vê e muda o financeiro, define as metas e o limite de desconto, aprova os descontos, muda as etapas do funil, muda os pacotes de cada circuito ("Salvar como padrão do circuito"), libera ou tira acessos, escolhe a plataforma de assinatura e muda ou passa adiante os negócios de qualquer pessoa. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
+- **Admin**: tudo isso, vê e muda o financeiro, define as metas e o limite de desconto, aprova os descontos, edita as fichas dos locais, muda as etapas do funil, muda os pacotes de cada circuito ("Salvar como padrão do circuito"), libera ou tira acessos, escolhe a plataforma de assinatura e muda ou passa adiante os negócios de qualquer pessoa. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
 
 ### Design v2 (no ar desde 16/12/2026)
 

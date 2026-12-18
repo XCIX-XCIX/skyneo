@@ -106,7 +106,7 @@ body.carregando .login{visibility:hidden}
 .vh h1{font-size:26px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
 .vh .note{margin-top:3px;font-size:14px}
 .vha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-body:not([data-t=n]) [data-tab=n],body:not([data-t=f]) [data-tab=f],body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([data-t=h]) [data-tab=h],body:not([data-t=d]) [data-tab=d],body:not([data-t=e]) [data-tab=e],body:not([data-t=p]):not([data-t=v]) .gen,body:not(.adm) .adm,body:not(.vt) .vt,body[data-c=r] .oh,body[data-c=c] .nc{display:none!important}
+body:not([data-t=n]) [data-tab=n],body:not([data-t=f]) [data-tab=f],body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([data-t=h]) [data-tab=h],body:not([data-t=d]) [data-tab=d],body:not([data-t=e]) [data-tab=e],body:not([data-t=l]) [data-tab=l],body:not([data-t=p]):not([data-t=v]) .gen,body:not(.adm) .adm,body:not(.vt) .vt,body[data-c=r] .oh,body[data-c=c] .nc{display:none!important}
 @media(max-width:860px){
 .shell{grid-template-columns:minmax(0,1fr);background:none}
 .side{display:none}
@@ -149,6 +149,7 @@ body:not([data-t=n]) [data-tab=n],body:not([data-t=f]) [data-tab=f],body:not([da
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 20l1.4-4.1A7.6 7.6 0 1 1 8.3 18.6z"/></symbol>
+<symbol id="i-loc" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
 <symbol id="i-renov" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.6M4 5v3.5h3.5M4 13a8 8 0 0 0 14.5 4.6M20 19v-3.5h-3.5"/></symbol>
 <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></symbol>
 <symbol id="i-fin" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M15.5 15h2.5M7 3.5h10"/></symbol>
@@ -166,6 +167,7 @@ body:not([data-t=n]) [data-tab=n],body:not([data-t=f]) [data-tab=f],body:not([da
     <span class="grp">Criar</span>
     <a href="#propostas" data-nav="p"><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Propostas<span class="cnt atr" data-cnt="apr" title="Pedidos de desconto esperando você" hidden></span></a>
     <a href="#videos" data-nav="v"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Vídeos</a>
+    <a href="#locais" data-nav="l"><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg>Locais</a>
     <span class="grp adm">Administrar</span>
     <a href="#equipe" data-nav="e" class="adm"><svg class="ic" aria-hidden="true"><use href="#i-equipe"/></svg>Equipe</a>
   </nav>
@@ -347,6 +349,7 @@ Brunch de domingo nos fins de semana</textarea></label>
     <label><span>Como são as telas</span><input id="telasDesc"></label>
     <label><span id="locLab">Hotéis (um por linha)</span><textarea id="hoteis" style="min-height:130px"></textarea></label>
     <p class="note" id="locNote"></p>
+    <div class="acts" id="locUsarBox" hidden><button class="btn ghost sm" type="button" id="locUsar"><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg><span>Usar a lista da aba Locais</span></button></div>
     <div class="row3">
       <label><span>Horas/dia</span><input id="horas" type="number" min="1" max="24"></label>
       <label><span>Dias/mês</span><input id="dias" type="number" min="1" max="31"></label>
@@ -425,6 +428,7 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
   <div class="acts" data-tab="p">
     <button class="btn sky" type="button" id="pdfBtn">Baixar proposta A4</button>
     <button class="btn ghost" type="button" id="txtBtn">Copiar texto para WhatsApp</button>
+    <label class="chk" id="fotosPgL" hidden><input type="checkbox" id="fotosPg" checked><span id="fotosPgT">Página com as fotos dos locais</span></label>
   </div>
   <p id="msg" role="status"></p>
   <div class="out" id="out" data-tab="v" hidden><video id="outV" controls playsinline muted loop></video><div><p id="outT"></p><button class="btn ghost" type="button" id="outSave">Salvar de novo</button></div></div>
@@ -516,6 +520,12 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
 .ri .loc i{font:500 12px "JetBrains Mono",monospace;color:#8EA8E8;font-style:normal;width:22px;flex:none;padding-top:8px}
 .ri .loc b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .ri .loc span{display:block;font-size:18px;color:#A9B3D6;margin-top:6px;line-height:1.4}
+.fl .flg{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;margin-top:34px}
+.fl .fli{display:flex;flex-direction:column;gap:6px}
+.fl .flf{height:156px;border-radius:10px;background-color:#141B3A;background-size:cover;background-position:center;background-repeat:no-repeat}
+.fl .fli b{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-top:6px}
+.fl .fli span{font:500 12px/1.4 "JetBrains Mono",monospace;color:#8EA8E8;letter-spacing:.06em;text-transform:uppercase}
+.fl .fli small{font-size:14px;color:#A9B3D6;line-height:1.4}
 .ci .big{position:absolute;left:58px;right:58px;bottom:120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
 .ci .big div{border-top:2px solid #8EA8E8;padding-top:18px}
 .ci .big b{display:block;font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1}
@@ -910,6 +920,47 @@ body.deslogado #aprBanA{display:none}
   </div>
   <div class="tbw"><div class="tbx"><table class="tb" id="histT"><thead><tr><th>Data</th><th>Marca</th><th class="vt">Vendedor</th><th class="num">Alta temporada</th><th class="num">Anual</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table></div><p class="tfoot" id="histFoot"></p></div>
 </section>
+
+<section class="view locs" data-tab="l" aria-label="Locais do circuito">
+  <header class="vh">
+    <div><h1>Locais</h1><p class="note" id="locsNote"></p></div>
+    <div class="vha"><button class="btn sky" type="button" id="locNovo" hidden><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Novo local</button></div>
+  </header>
+  <div class="toolbar"><div class="fchips" id="locChips" role="group" aria-label="Circuito"></div><label class="chk adm"><input type="checkbox" id="locIna">Mostrar os inativos</label></div>
+  <div class="card" id="locOff" hidden><h2>Falta ativar a ficha dos locais</h2><p class="sub">A ficha de cada hotel e restaurante usa uma tabela nova do banco. Um admin ativa pela aba Negócios: o mesmo código do CRM liga os locais, e as listas dos circuitos viram fichas sozinhas.</p></div>
+  <div class="lo-g" id="locG"></div>
+</section>
+<style>
+.chk{display:inline-flex!important;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;min-height:36px}
+.shell .chk input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--acc)}
+.lo-g{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.lo-c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.lo-c.ina{opacity:.6}
+.lo-f{position:relative;aspect-ratio:4/3;background:var(--card2)}
+.lo-f img{width:100%;height:100%;object-fit:cover;display:block}
+.lo-ph{height:100%;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--faint);font-size:13px;text-align:center;padding:16px}
+.lo-ph .ic{width:30px;height:30px}
+.lo-tag{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:999px;background:rgba(7,11,31,.72);color:#EDEFF5;font:600 12px/1.4 "Inter Tight",sans-serif}
+.lo-th{display:flex;gap:6px;padding:8px 12px 0}
+.lo-th button{width:52px;height:40px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--card2)}
+.lo-th button[aria-pressed=true]{border-color:var(--acc)}
+.lo-th img{width:100%;height:100%;object-fit:cover;display:block}
+.lo-b{padding:12px 16px 16px;display:grid;gap:6px;align-content:start;flex:1}
+.lo-b p,.lo-b h2{margin:0}
+.lo-b h2{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.lo-a,.lo-o,.lo-ct{font-size:13.5px;color:var(--mute);line-height:1.4}
+.lo-o{font-style:italic}
+.lo-d{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;font-weight:600;line-height:1.4}.lo-d .ic{width:15px;height:15px;flex:none;margin-top:2px;color:var(--acc)}
+.lo-p{font-size:14px;line-height:1.45}
+.lo-b .acts{margin-top:4px}
+.lo-fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lo-fe{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--card2)}
+.lo-fe img{width:100%;height:100%;object-fit:cover;display:block}
+.lo-fe .xb{position:absolute;right:4px;top:4px;background:rgba(7,11,31,.7);color:#fff;border:0}
+.lo-cap{position:absolute;left:4px;bottom:4px;border:0;border-radius:999px;padding:2px 7px;font:600 11px/1.4 "Inter Tight",sans-serif;background:rgba(7,11,31,.7);color:#fff;cursor:pointer}
+.lo-cap.on{background:var(--acc);color:light-dark(#fff,#070B1F);cursor:default}
+@media(max-width:560px){.lo-fs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 
 <section class="view eqp adm" data-tab="e" aria-label="Acessos da equipe">
   <header class="vh"><div><h1>Equipe</h1><p class="note">Só quem está nesta lista consegue criar senha e entrar.</p></div></header>
@@ -1349,6 +1400,27 @@ body.deslogado #aprBanA{display:none}
 </form>
 </dialog>
 
+<dialog class="dlg dlg-l" id="dLocal" aria-labelledby="dLoT">
+<form id="dLoF" novalidate>
+  <h2 id="dLoT">Novo local</h2>
+  <div class="row2"><label><span>Nome</span><input id="lNome" maxlength="80" required></label><label><span>Circuito</span><select id="lCirc"><option value="h">Hotéis</option><option value="r">Restaurantes</option></select></label></div>
+  <div class="row2"><label><span>Endereço</span><input id="lEnd" maxlength="200" placeholder="Rua e número"></label><label><span>Bairro</span><input id="lBairro" maxlength="80"></label></div>
+  <div class="row2"><label><span>Telas no local</span><input id="lTelas" type="number" min="0" max="200" inputmode="numeric"></label><label><span>Como são as telas</span><input id="lTelasD" maxlength="120" placeholder="Ex.: totem LED de 1,90 m na recepção"></label></div>
+  <div class="row2"><label id="lQuartosL"><span>Quartos</span><input id="lQuartos" type="number" min="0" max="5000" inputmode="numeric"></label><label><span>Ordem na lista</span><input id="lOrdem" type="number" min="0" max="999" inputmode="numeric"></label></div>
+  <label><span>Público (vai para a proposta)</span><textarea id="lPub" maxlength="300" style="min-height:60px" placeholder="Ex.: famílias do Sul e argentinos; casais no inverno"></textarea></label>
+  <div class="row2"><label><span>Contato no local</span><input id="lCNome" maxlength="80" placeholder="Nome do gerente"></label><label><span>WhatsApp do contato</span><input id="lCTel" maxlength="30" inputmode="tel"></label></div>
+  <fieldset class="lo-fset" style="border:0;margin:0;padding:0;display:grid;gap:8px"><legend style="font-size:13px;color:var(--mute);margin-bottom:6px">Fotos (até 4)</legend>
+    <div class="lo-fs" id="lFotos"></div>
+    <div class="acts"><button class="btn ghost sm" type="button" id="lFotoAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Adicionar fotos</button><span class="note" id="lFotoN"></span></div>
+    <input type="file" id="lArq" accept="image/*" multiple hidden>
+  </fieldset>
+  <label><span>Observações (só o admin vê)</span><textarea id="loObs" maxlength="1000" style="min-height:52px"></textarea></label>
+  <label class="chk"><input type="checkbox" id="lAtivo" checked>Local ativo (aparece nas propostas)</label>
+  <div class="acts"><button class="btn sky" type="submit" id="lSalvar">Salvar</button><button class="btn ghost" type="button" data-fechar>Cancelar</button><button class="btn ghost sm perdeu" type="button" id="loDel" style="margin-left:auto">Excluir local</button></div>
+  <p class="note" id="loMsg" role="status"></p>
+</form>
+</dialog>
+
 <dialog class="dlg" id="dDesc" aria-labelledby="dDT">
 <form id="dDF" novalidate>
   <h2 id="dDT">Este desconto precisa do ok do admin</h2>
@@ -1402,6 +1474,7 @@ body.deslogado #aprBanA{display:none}
   <a href="#financeiro" data-nav="f"><svg class="ic" aria-hidden="true"><use href="#i-fin"/></svg><span class="lbl">Financeiro</span></a>
   <a href="#propostas" data-nav="p"><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Propostas</a>
   <a href="#videos" data-nav="v"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Vídeos</a>
+  <a href="#locais" data-nav="l"><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg>Locais</a>
   <a href="#equipe" data-nav="e" class="adm"><svg class="ic" aria-hidden="true"><use href="#i-equipe"/></svg>Equipe</a>
 </nav>
 <style>body.deslogado .tabbar{display:none}body:not(.vt) .g2.eq{grid-template-columns:minmax(0,1fr)}</style>
@@ -1831,7 +1904,7 @@ function hP3(H, n, t) {
     ['Verão & alta temporada', 'Dez a mar · 4 meses', '95%', H.alcAN, 'lazer, famílias e turismo internacional.'],
     ['Feriados & meia estação', 'Abr/jul/out/nov · 4 meses', '78%', H.alcMN, 'feriadões, férias de julho e eventos.'],
     ['Corporativo & eventos', 'Mai/jun/ago/set · 4 meses', '60%', H.alcBN, 'congressos, feiras, negócios e melhor idade.']];
-  return `<section class="a4 ci"><div class="ey">O circuito${t > 9 ? ' de hotéis' : ''}</div>
+  return `<section class="a4 ci"><div class="ey">O circuito${CUR && CUR.circ === 'c' ? ' de hotéis' : ''}</div>
   <h1>${H.nl} hotéis. Um só <em>circuito.</em></h1>
   <p class="lead" style="color:#C5D3F7">A vitrine da sua marca na recepção dos hotéis mais conceituados de Balneário Camboriú e região.</p>
   <div class="lst">${cols(H.locL, (x, i) => `<p><i>${two(i + 1)}</i>${esc(x.nome)}</p>`)}</div>
@@ -1851,39 +1924,65 @@ const rP2 = (n, t) => `<section class="a4 pa pq"><div class="ey">Por que o resta
   <div class="pt"><h3><i>02</i>Alta retenção visual durante o consumo</h3><p>Na Pizzaria Bis, seis telas indoor acompanham o cliente durante toda a refeição.</p></div>
   <div class="pt"><h3><i>03</i>Público qualificado</h3><p>O Restaurante Le Bistrot (antigo Paris) é um restaurante tradicional, com público qualificado. As telas ficam no salão e nos banheiros.</p></div>
   ${ft(n, t)}</section>`;
-const rP3 = (R, n, t) => `<section class="a4 ci ri"><div class="ey">O circuito${t > 9 ? ' de restaurantes' : ''}</div>
+const rP3 = (R, n, t) => `<section class="a4 ci ri"><div class="ey">O circuito${CUR && CUR.circ === 'c' ? ' de restaurantes' : ''}</div>
   <h1>${R.n} telas. Um só <em>circuito.</em></h1>
   <p class="lead" style="color:#C5D3F7">Pontos de grande movimento gastronômico em Balneário Camboriú, para falar com quem mora e com quem visita a cidade.</p>
   <div class="loc">${R.locL.map((x, i) => `<div><i>${two(i + 1)}</i><div><b>${esc(x.nome)}</b>${x.det ? `<span>${esc(x.det)}</span>` : ''}</div></div>`).join('')}</div>
   <div class="big"><div><b>${R.n}</b><span>telas digitais</span></div><div><b>${R.nl}</b><span>pontos no circuito</span></div></div>
   ${ft(n, t, 1)}</section>`;
 
+/* ---------- locais: dados e páginas com fotos (usados pelo gerador) ---------- */
+let LOCAIS = null, LOC_EM = 0, LOCF = {c: '', ina: false}, LOC_ED = null, LOC_FOTOS = [], FOTO_DATA = {}, FOTO_PROM = null, locDelT = 0;
+const NOMEL = {h: 'Hotéis', r: 'Restaurantes'};
+const fotoUrl = p => { if (!p) return ''; if (/^(https?:|data:|blob:)/.test(p)) return p; try { return sb.storage.from('locais').getPublicUrl(p).data.publicUrl || ''; } catch (e) { return ''; } };
+const mapaUrl = l => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([l.endereco, l.bairro, 'Balneário Camboriú, SC'].filter(Boolean).join(', '))}`;
+const telasTxt = l => l.telas ? `${l.telas} ${Number(l.telas) === 1 ? 'tela' : 'telas'}` : '';
+const corta = (t, n) => { t = String(t || '').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
+const ordLoc = (a, b) => (Number(a.ordem) || 0) - (Number(b.ordem) || 0) || String(a.nome).localeCompare(String(b.nome), 'pt-BR');
+const locaisDo = c => (LOCAIS || []).filter(l => l.circuito === c && l.ativo !== false).sort(ordLoc);
+let FOTOS_NOVAS = false;
+// os locais da proposta que têm foto, na ordem da lista da proposta (pelo nome)
+function fotosDaProposta(d, todos, so) {
+  if (!LOCAIS || (!todos && !$('fotosPg').checked)) return [];
+  const grupos = d.circ === 'c' ? [['h', d.H.locL], ['r', d.R.locL]] : [[d.circ === 'r' ? 'r' : 'h', d.locL]];
+  const out = [];
+  grupos.filter(([c]) => !so || c === so).forEach(([c, locL]) => { const L = locaisDo(c).filter(l => (l.fotos || []).length);
+    locL.forEach(x => { const l = L.find(y => norm(y.nome) === norm(x.nome)); if (l && !out.includes(l)) out.push(l); }); });
+  return out;
+}
+const fotoPg = (L, c, n, t, k, kt) => `<section class="a4 ci fl"><div class="ey">Onde a sua marca aparece${kt > 1 ? ` · ${k} de ${kt}` : ''}</div>
+  <h1>Os ${c === 'r' ? 'restaurantes' : 'hotéis'} do <em>circuito.</em></h1>
+  <div class="flg">${L.map(l => `<div class="fli"><div class="flf" style="background-image:url('${FOTO_DATA[l.fotos[0]] || ''}')"></div><b>${esc(l.nome)}</b><span>${esc([l.bairro, telasTxt(l), l.quartos ? l.quartos + ' quartos' : ''].filter(Boolean).join(' · '))}</span>${l.publico ? `<small>${esc(corta(l.publico, 110))}</small>` : ''}</div>`).join('')}</div>
+  ${ft(n, t, 1)}</section>`;
+const fotosPgs = (d, c) => { const L = fotosDaProposta(d, false, c), kt = Math.ceil(L.length / 6), out = []; for (let i = 0; i < kt; i++) out.push((n, t) => fotoPg(L.slice(i * 6, i * 6 + 6), c, n, t, i + 1, kt)); return out; };
+const numerar = fs => fs.map((f, i) => f(i + 1, fs.length));
+
 /* hotéis: 9 páginas */
-const pagesH = (d, post) => [
-  capaPg(d, post, 'Proposta comercial · mídia DOOH', 'no <em>lobby</em> dos melhores hotéis.', 'Circuito SkyNEO Hospitality: telas LED verticais na recepção dos maiores hotéis de Balneário Camboriú e região.', [[d.n, 'telas, uma em cada hotel'], ['1,90 m', 'de altura, na linha do olhar'], [d.segN + ' s', 'por inserção']]),
-  hP2(2, 9), hP3(d, 3, 9), hP4(4, 9),
-  fmPg(d, 5, 9, ['Resolução e proporção exata', 'Full HD Vertical 256 × 768 px'], 'hotel'),
-  nuPg(d, 6, 9, g3(d), estH(d) + impH(d)),
-  ivPg(d, 7, 9, 'Ideal para o pico de turistas na cidade.', 'Presença em feriados e datas comemorativas.'),
-  cpPg(d, 8, 9), pxPg(d, 'no lobby')];
+const pagesH = (d, post) => numerar([
+  () => capaPg(d, post, 'Proposta comercial · mídia DOOH', 'no <em>lobby</em> dos melhores hotéis.', 'Circuito SkyNEO Hospitality: telas LED verticais na recepção dos maiores hotéis de Balneário Camboriú e região.', [[d.n, 'telas, uma em cada hotel'], ['1,90 m', 'de altura, na linha do olhar'], [d.segN + ' s', 'por inserção']]),
+  (n, t) => hP2(n, t), (n, t) => hP3(d, n, t), ...fotosPgs(d, 'h'), (n, t) => hP4(n, t),
+  (n, t) => fmPg(d, n, t, ['Resolução e proporção exata', 'Full HD Vertical 256 × 768 px'], 'hotel'),
+  (n, t) => nuPg(d, n, t, g3(d), estH(d) + impH(d)),
+  (n, t) => ivPg(d, n, t, 'Ideal para o pico de turistas na cidade.', 'Presença em feriados e datas comemorativas.'),
+  (n, t) => cpPg(d, n, t), () => pxPg(d, 'no lobby')]);
 
 /* restaurantes: 8 páginas */
-const pagesR = (d, post) => [
-  capaPg(d, post, 'Proposta comercial · mídia DOOH · restaurantes', 'à <em>mesa</em> com moradores e turistas.', 'Circuito de Restaurantes SkyNEO: telas digitais em pontos gastronômicos de Balneário Camboriú, do Passeio San Miguel ao Le Bistrot.', [[d.n, 'telas digitais no circuito'], [d.segN + ' s', 'por inserção'], [d.maxN, 'anunciantes no máximo por tela']]),
-  rP2(2, 8), rP3(d, 3, 8),
-  fmPg(d, 4, 8, ['Frequência', `Média de <b>${num(d.exhN)} exibições por hora</b> em cada tela`], 'local'),
-  nuPg(d, 5, 8, '', estH(d)),
-  ivPg(d, 6, 8, 'Ideal para capturar o pico máximo de turistas e movimento na cidade.', 'Melhor custo-benefício para fortalecer a marca o ano inteiro, tanto com moradores quanto com turistas.'),
-  cpPg(d, 7, 8), pxPg(d, 'à mesa')];
+const pagesR = (d, post) => numerar([
+  () => capaPg(d, post, 'Proposta comercial · mídia DOOH · restaurantes', 'à <em>mesa</em> com moradores e turistas.', 'Circuito de Restaurantes SkyNEO: telas digitais em pontos gastronômicos de Balneário Camboriú, do Passeio San Miguel ao Le Bistrot.', [[d.n, 'telas digitais no circuito'], [d.segN + ' s', 'por inserção'], [d.maxN, 'anunciantes no máximo por tela']]),
+  (n, t) => rP2(n, t), (n, t) => rP3(d, n, t), ...fotosPgs(d, 'r'),
+  (n, t) => fmPg(d, n, t, ['Frequência', `Média de <b>${num(d.exhN)} exibições por hora</b> em cada tela`], 'local'),
+  (n, t) => nuPg(d, n, t, '', estH(d)),
+  (n, t) => ivPg(d, n, t, 'Ideal para capturar o pico máximo de turistas e movimento na cidade.', 'Melhor custo-benefício para fortalecer a marca o ano inteiro, tanto com moradores quanto com turistas.'),
+  (n, t) => cpPg(d, n, t), () => pxPg(d, 'à mesa')]);
 
 /* hotéis + restaurantes: 11 páginas */
-const pagesC = (d, post) => { const H = d.H, R = d.R, t = 11; return [
-  capaPg(d, post, 'Proposta comercial · A jornada completa do turista', 'na <em>jornada completa</em> do turista.', 'Do lobby do hotel, onde o turista decide o roteiro, à mesa do restaurante, onde ele consome: sua marca acompanha quem visita Balneário Camboriú do começo ao fim do dia, e fala também com quem mora na cidade.', [[d.n, `telas: ${H.n} nos hotéis e ${R.n} nos restaurantes`], ['2', 'circuitos no mesmo plano'], [d.segN + ' s', 'por inserção']]),
-  hP2(2, t), hP3(H, 3, t), hP4(4, t), rP2(5, t), rP3(R, 6, t),
-  fmPg(d, 7, t, ['Resolução dos totens dos hotéis', 'Full HD Vertical 256 × 768 px'], 'local', `<b>${d.n} telas:</b> ${H.n} totens LED de 1,90 m nos hotéis e ${R.n} telas nos restaurantes (${esc(R.telasDesc.replace(/^digitais:\s*/, ''))})`),
-  nuPg(d, 8, t, g3(H), `nos hotéis, ${estH(H)} Nos restaurantes, ${estH(R)}${impH(H)}`),
-  ivPg(d, 9, t, 'Ideal para o pico de turistas na cidade, no lobby e à mesa.', 'Presença o ano inteiro, com turistas e moradores, nos dois circuitos.'),
-  cpPg(d, 10, t), pxPg(d, 'no lobby e à mesa')]; };
+const pagesC = (d, post) => { const H = d.H, R = d.R; return numerar([
+  () => capaPg(d, post, 'Proposta comercial · A jornada completa do turista', 'na <em>jornada completa</em> do turista.', 'Do lobby do hotel, onde o turista decide o roteiro, à mesa do restaurante, onde ele consome: sua marca acompanha quem visita Balneário Camboriú do começo ao fim do dia, e fala também com quem mora na cidade.', [[d.n, `telas: ${H.n} nos hotéis e ${R.n} nos restaurantes`], ['2', 'circuitos no mesmo plano'], [d.segN + ' s', 'por inserção']]),
+  (n, t) => hP2(n, t), (n, t) => hP3(H, n, t), ...fotosPgs(d, 'h'), (n, t) => hP4(n, t), (n, t) => rP2(n, t), (n, t) => rP3(R, n, t), ...fotosPgs(d, 'r'),
+  (n, t) => fmPg(d, n, t, ['Resolução dos totens dos hotéis', 'Full HD Vertical 256 × 768 px'], 'local', `<b>${d.n} telas:</b> ${H.n} totens LED de 1,90 m nos hotéis e ${R.n} telas nos restaurantes (${esc(R.telasDesc.replace(/^digitais:\s*/, ''))})`),
+  (n, t) => nuPg(d, n, t, g3(H), `nos hotéis, ${estH(H)} Nos restaurantes, ${estH(R)}${impH(H)}`),
+  (n, t) => ivPg(d, n, t, 'Ideal para o pico de turistas na cidade, no lobby e à mesa.', 'Presença o ano inteiro, com turistas e moradores, nos dois circuitos.'),
+  (n, t) => cpPg(d, n, t), () => pxPg(d, 'no lobby e à mesa')]); };
 const pages = (d, post) => d.circ === 'r' ? pagesR(d, post) : d.circ === 'c' ? pagesC(d, post) : pagesH(d, post);
 
 /* ---------- render ---------- */
@@ -1898,6 +1997,7 @@ function render() {
   const P = $('pages'), ps = pages(CUR, capa(CUR));
   if (P.children.length !== ps.length) { P.innerHTML = ps.map(() => '<div class="fit page-fit"><div class="sc"></div></div>').join(''); [...P.children].forEach(b => ro.observe(b)); }
   ps.forEach((h, i) => { const b = P.children[i]; b.firstElementChild.innerHTML = h; fit(b); });
+  botoesLocais();
   save();
 }
 
@@ -1982,12 +2082,12 @@ $('capa').addEventListener('change', async e => {
 });
 $('capX').addEventListener('click', () => { setCapa(''); render(); });
 
-const NOMES = {d: 'Painel', n: 'Negócios', f: 'Financeiro', h: 'Histórico', p: 'Propostas', v: 'Vídeos', e: 'Equipe'};
+const NOMES = {d: 'Painel', n: 'Negócios', f: 'Financeiro', h: 'Histórico', p: 'Propostas', v: 'Vídeos', l: 'Locais', e: 'Equipe'};
 let MSG_PEND = '';
 const GEN = {p: 'Monte a proposta em PDF no modelo do circuito e copie o texto para o WhatsApp.', v: 'Monte o vídeo do anúncio no formato da tela do totem e a cena do lobby.'};
 function showTab() {
   const antes = tab;
-  tab = {'#videos': 'v', '#historico': 'h', '#painel': 'd', '#equipe': 'e', '#propostas': 'p', '#negocios': 'n', '#financeiro': 'f'}[location.hash] || 'd';
+  tab = {'#videos': 'v', '#historico': 'h', '#painel': 'd', '#equipe': 'e', '#propostas': 'p', '#negocios': 'n', '#financeiro': 'f', '#locais': 'l'}[location.hash] || 'd';
   if (tab === 'e' && eu && eu.papel !== 'admin') tab = 'd';
   document.body.dataset.t = tab;
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -1998,6 +2098,7 @@ function showTab() {
   if (tab === 'd') carregarPainel();
   if (tab === 'n') carregarCRM();
   if (tab === 'f') carregarFin();
+  if (tab === 'l' || tab === 'p') carregarLocais();
   if (eu) carregarAprov();
   msg(MSG_PEND); MSG_PEND = '';
   if (antes !== tab) scrollTo(0, 0);
@@ -2102,6 +2203,7 @@ $('lobBtn').addEventListener('click', async () => {
 $('pdfBtn').addEventListener('click', async () => {
   if (working) return;
   if (!await liberarDesconto()) return;
+  await prepararFotos();
   if (!window.html2canvas || !window.jspdf) { msg('As bibliotecas do PDF não carregaram. Recarregue a página.'); return; }
   lock(true); const d = data(); await busy(true);
   try {
@@ -2313,8 +2415,17 @@ function demoClient() {
     for (let k = -2; k <= 1; k++) { const x = new Date(agora), venc = isoDia(new Date(x.getFullYear(), x.getMonth() + k, d)), pago = venc < hj ? venc : null;
       LC.push({id: ++lid, criado_em: iso(agora), tipo: 'pagar', categoria: cat, descricao: desc, pessoa: null, valor: v, vencimento: venc, pago_em: pago, negocio_id: null, origem_id: null, parcela: null, parcelas: null, auto: false, vendedor_id: null, cliente_pagou_em: null, nf_status: null, nf_numero: null, nf_em: null, comprovante: pago && rnd() < .6 ? `${venc.slice(0, 7)}/${lid}-boleto.pdf` : null, obs: null}); }
   });
+  // fotos de demonstração: desenhos simples, para a aba Locais e a página de fotos da proposta terem o que mostrar
+  const fotoDemo = p => { const k = [...String(p)].reduce((a, c) => a + c.charCodeAt(0), 0), h1 = 200 + k % 60, h2 = 20 + k % 40;
+    return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h1},45%,32%)"/><stop offset="1" stop-color="hsl(${h2},60%,58%)"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><rect x="0" y="430" width="800" height="170" fill="rgba(7,11,31,.35)"/><rect x="520" y="140" width="70" height="300" rx="8" fill="#070B1F"/><rect x="528" y="150" width="54" height="250" rx="4" fill="#8EA8E8"/><rect x="90" y="250" width="320" height="190" rx="10" fill="rgba(255,255,255,.18)"/><circle cx="660" cy="120" r="46" fill="rgba(255,255,255,.25)"/></svg>`); };
+  const LO = [];
+  String(CFD.h.hoteis).split('\n').forEach((nome, i) => LO.push({id: i + 1, criado_em: iso(agora - 40 * dia), atualizado_em: iso(agora - 3 * dia), circuito: 'h', nome, endereco: `Av. Atlântica, ${1200 + i * 150}`, bairro: ['Centro', 'Barra Sul', 'Pioneiros', 'Praia Brava'][i % 4], telas: 1, telas_desc: 'Totem LED vertical de 1,90 m na recepção', quartos: 80 + (i * 37) % 190,
+    publico: ['Famílias do Sul e do Sudeste na alta temporada', 'Casais e turistas argentinos', 'Executivos e eventos na baixa temporada'][i % 3], fotos: i < 6 ? [`demo:h${i}`, `demo:h${i}b`] : [], contato_nome: contatos[i % contatos.length], contato_tel: '(47) 99999-0000', ativo: true, ordem: i + 1, obs: null}));
+  String(CFD.r.hoteis).split('\n').forEach((l, i) => { const [nome, det] = l.split('|').map(x => x.trim()); LO.push({id: 100 + i, criado_em: iso(agora - 40 * dia), atualizado_em: iso(agora - 3 * dia), circuito: 'r', nome, endereco: `Rua 3100, ${200 + i * 40}`, bairro: 'Centro', telas: parseInt(det, 10) || null, telas_desc: det || null, quartos: null,
+    publico: 'Moradores no almoço e turistas no jantar', fotos: [`demo:r${i}`], contato_nome: contatos[(i + 3) % contatos.length], contato_tel: null, ativo: true, ordem: i + 1, obs: null}); });
   const T = {
     equipe: [{user_id: 'demo', nome: 'Você', email: 'voce@exemplo.com', papel: 'admin', whatsapp: null}, {user_id: 'v0', nome: 'Marina Costa', email: 'marina@exemplo.com', papel: 'gerente'}, {user_id: 'v1', nome: 'Pedro Alves', email: 'pedro@exemplo.com', papel: 'vendedor'}, {user_id: 'v2', nome: 'Ana Souza', email: 'ana@exemplo.com', papel: 'vendedor'}],
+    locais: LO,
     metas: [{user_id: 'demo', valor: 50000}, {user_id: 'v0', valor: 40000}, {user_id: 'v1', valor: 60000}, {user_id: 'v2', valor: 45000}],
     aprovacoes: [{id: 1, criado_em: iso(agora - 5 * 36e5), vendedor_id: 'v2', vendedor_nome: 'Ana Souza', marca: 'Ótica Visão', circuito: 'h', desconto: 22.22, assinatura: '-', dados: {circ: 'h', cf: {...CFD.h, tempMes: 7000}, campos: {marca: 'Ótica Visão', vendedor: 'Ana Souza'}, itens: [{t: 'Alta Temporada', u: 'por mês', d: 9000, c: 7000, pct: 22.2}]}, pedido: 'Fecha o anual em março se entrar agora na alta temporada.', status: 'pendente', motivo: null, decidido_em: null, decidido_nome: null},
       {id: 2, criado_em: iso(agora - 3 * dia), vendedor_id: 'demo', vendedor_nome: 'Você', marca: 'Restaurante Maré', circuito: 'r', desconto: 16, assinatura: JSON.stringify({c: 'r', m: norm('Restaurante Maré'), p: [2100, 4, 9000, 0, 6, 2000, 12]}), dados: {circ: 'r', cf: {...CFD.r, tempMes: 2100}, campos: {marca: 'Restaurante Maré', vendedor: 'Você'}, itens: [{t: 'Alta Temporada', u: 'por mês', d: 2500, c: 2100, pct: 16}]}, pedido: null, status: 'aprovado', motivo: null, decidido_em: iso(agora - 2 * dia), decidido_nome: 'Eliane Cellarius'}],
@@ -2323,7 +2434,7 @@ function demoClient() {
     circuitos: Object.entries(CFD).map(([id, dados]) => ({id, dados})),
     textos: [{segmento: 'Restaurante e bar', ordem: 1, argumento: 'Turistas e moradores escolhem onde comer olhando ao redor. {marca} aparece no momento em que o público decide a próxima refeição.', ideias: 'Prato do dia em destaque\nCardápio pelo QR code', faixas: 'Sua próxima\nmesa está\naqui perto', frase: 'Cozinha da casa e ambiente acolhedor', impacto: 'que fome…', chamada: 'Veja o cardápio'}],
     propostas: P};
-  const NOVO = {aprovacoes: {status: 'pendente', motivo: null, decidido_em: null, decidido_nome: null}, propostas: {status: 'enviada', plano: null, valor: null, status_em: null}, negocios: {exibicao_url: null, renovacao_de: null, etapa: 'lead', valor: null, plano: null, proposta_id: null, contrato_url: null, contrato_status: null, contrato_em: null, proximo_passo: null, proximo_em: null, motivo_perda: null}};
+  const NOVO = {locais: {fotos: [], ativo: true, ordem: 0}, aprovacoes: {status: 'pendente', motivo: null, decidido_em: null, decidido_nome: null}, propostas: {status: 'enviada', plano: null, valor: null, status_em: null}, negocios: {exibicao_url: null, renovacao_de: null, etapa: 'lead', valor: null, plano: null, proposta_id: null, contrato_url: null, contrato_status: null, contrato_em: null, proximo_passo: null, proximo_em: null, motivo_perda: null}};
   const regAtv = (nid, tipo, texto) => T.atividades.unshift({id: 1e6 + T.atividades.length, negocio_id: nid, criado_em: iso(Date.now()), autor_id: 'demo', autor_nome: 'Você', tipo, texto});
   const emular = (x, u) => { // o que os gatilhos do banco fazem com um negócio
     const now = iso(Date.now());
@@ -2359,6 +2470,8 @@ function demoClient() {
     return o; };
   return {from: q,
     storage: {from: () => ({upload: (p, f) => { ARQS[p] = f; return Promise.resolve({data: {path: p}, error: null}); },
+      getPublicUrl: p => ({data: {publicUrl: ARQS[p] ? URL.createObjectURL(ARQS[p]) : fotoDemo(p)}}),
+      remove: ps => { ps.forEach(p => { delete ARQS[p]; }); return Promise.resolve({data: [], error: null}); },
       createSignedUrl: p => Promise.resolve({data: {signedUrl: URL.createObjectURL(ARQS[p] || new Blob(['Comprovante de demonstração'], {type: 'text/plain'}))}, error: null}),
       download: p => Promise.resolve({data: ARQS[p] || new Blob(['Comprovante de demonstração'], {type: 'text/plain'}), error: null})})},
     rpc: n => n === 'gerar_renovacoes' ? Promise.resolve({data: renovar(), error: null}) : Promise.resolve({data: n === 'ocupacao' ? T.propostas.filter(p => p.status === 'fechada').map(p => ({circuito: p.circuito, marca: p.marca, plano: p.plano, fechada_em: p.status_em || p.criado_em})) : null, error: null}),
@@ -2636,7 +2749,7 @@ $('dCirc').addEventListener('change', () => desenharPainel(false));
 })();
 
 /* ---------- login ---------- */
-function sairTela(t) { document.body.classList.add('deslogado'); document.body.classList.remove('adm', 'vt', 'carregando'); ['drw', 'dGanho', 'dPerdido', 'dEtapas', 'dLanc', 'dNota', 'dPacote', 'dDesc', 'dAprov'].forEach(k => { if ($(k).open) $(k).close(); }); eu = null; uid = null; HIST = []; OCUP = []; DADOS_EM = 0; NEG = []; NEG_EM = 0; NEG_VINC = null; EQ = []; banner(); LANC = []; LANC_EM = 0; FIN = {}; FIN_ON = null; aplicarEtapas(null); RENOV_FEITO = false; RENOV_N = 0; METAS = null; METAS_EM = 0; PESSOAS = []; APR = []; APR_EM = 0; APR_OFF = false; LIMITE = 10; bannersAprovLimpos(); document.title = 'Entrar · SkyNEO Equipe'; if (t != null) $('lmsg').textContent = t; }
+function sairTela(t) { document.body.classList.add('deslogado'); document.body.classList.remove('adm', 'vt', 'carregando'); ['drw', 'dGanho', 'dPerdido', 'dEtapas', 'dLanc', 'dNota', 'dPacote', 'dDesc', 'dAprov', 'dLocal'].forEach(k => { if ($(k).open) $(k).close(); }); eu = null; uid = null; HIST = []; OCUP = []; DADOS_EM = 0; NEG = []; NEG_EM = 0; NEG_VINC = null; EQ = []; banner(); LANC = []; LANC_EM = 0; FIN = {}; FIN_ON = null; aplicarEtapas(null); RENOV_FEITO = false; RENOV_N = 0; METAS = null; METAS_EM = 0; PESSOAS = []; APR = []; APR_EM = 0; APR_OFF = false; LIMITE = 10; bannersAprovLimpos(); LOCAIS = null; LOC_EM = 0; FOTO_PROM = null; document.title = 'Entrar · SkyNEO Equipe'; if (t != null) $('lmsg').textContent = t; }
 async function entrar(session) {
   uid = session.user.id;
   const {data: row, error} = await sb.from('equipe').select('nome, papel, whatsapp, email').eq('user_id', uid).maybeSingle();
@@ -2654,7 +2767,7 @@ async function entrar(session) {
   if (!DEMO && !$('vendedor').value) $('vendedor').value = eu.nome || '';
   if (eu.whatsapp && !$('whats').value) $('whats').value = eu.whatsapp;
   makeQR(); thumbs(); render(); showTab();
-  carregarCRM().then(() => { carregarFin(); carregarAprov(true); });
+  carregarCRM().then(() => { carregarFin(); carregarAprov(true); carregarLocais(); });
 }
 function iniciarAuth() {
   if (DEMO) { sb = demoClient(); document.body.classList.add('demo'); $('demoBar').hidden = false; entrar({user: {id: 'demo'}}); return; }
@@ -2932,8 +3045,8 @@ $('kNovo').addEventListener('click', () => abrirNeg(null, ETAPAS[0].k));
 // O código da ativação junta o CRM (04) e o financeiro (05): uma colagem só no SQL Editor. Pode rodar de novo.
 async function copiarSQL() {
   try {
-    const t = (await Promise.all(['04-crm.sql', '05-financeiro.sql', '06-metas-descontos.sql'].map(async f => { const r = await fetch('/supabase/' + f, {cache: 'no-store'}); if (!r.ok) throw 0; return r.text(); }))).join('\n\n');
-    avisar(await copiarTexto(t) ? 'Código do CRM e do financeiro copiado. Cole no SQL Editor do Supabase e clique em Run.' : 'Não deu para copiar. Abra skyneomidia.com.br/supabase/04-crm.sql, 05-financeiro.sql e 06-metas-descontos.sql e copie de lá.');
+    const t = (await Promise.all(['04-crm.sql', '05-financeiro.sql', '06-metas-descontos.sql', '07-locais.sql'].map(async f => { const r = await fetch('/supabase/' + f, {cache: 'no-store'}); if (!r.ok) throw 0; return r.text(); }))).join('\n\n');
+    avisar(await copiarTexto(t) ? 'Código do CRM e do financeiro copiado. Cole no SQL Editor do Supabase e clique em Run.' : 'Não deu para copiar. Abra skyneomidia.com.br/supabase/04-crm.sql, 05-financeiro.sql, 06-metas-descontos.sql e 07-locais.sql e copie de lá.');
   } catch (e) { avisar('Não deu para buscar o código agora. Tente de novo.'); }
 }
 $('kCsv').addEventListener('click', async () => {
@@ -3924,6 +4037,153 @@ $('descF').addEventListener('submit', async e => {
   if (error) { $('descMsg').textContent = crmFaltando(error) ? 'Ative o CRM na aba Negócios primeiro.' : 'Não deu para salvar agora. Tente de novo.'; return; }
   LIMITE = v; $('descMsg').textContent = v ? `Pronto. Descontos acima de ${v}% precisam do seu ok.` : 'Pronto. Qualquer desconto agora precisa do seu ok.';
 });
+
+/* ---------- locais: a ficha de cada hotel e restaurante ---------- */
+
+async function carregarLocais(forcar) {
+  if (!sb || !uid) return;
+  if (!forcar && LOC_EM && Date.now() - LOC_EM < 30000) { if (tab === 'l') mostrarLocais(); botoesLocais(); return; }
+  const r = await sb.from('locais').select('*').order('ordem').limit(300);
+  LOCAIS = r.error ? null : (r.data || []); LOC_EM = Date.now(); FOTO_PROM = null;
+  if (tab === 'l') mostrarLocais();
+  botoesLocais(); prepararFotos().then(() => { if (tab === 'p' && FOTOS_NOVAS) { FOTOS_NOVAS = false; render(); } });
+}
+function mostrarLocais() {
+  const adm = eu && eu.papel === 'admin', off = !LOCAIS;
+  $('locOff').hidden = !off; $('locG').hidden = off; $('locChips').hidden = off; $('locNovo').hidden = off || !adm;
+  if (off) { $('locsNote').textContent = 'A ficha dos locais ainda não foi ativada no banco.'; return; }
+  const base = LOCAIS.filter(l => LOCF.ina || l.ativo !== false), cnt = c => base.filter(l => !c || l.circuito === c).length;
+  $('locChips').innerHTML = [['', 'Todos'], ['h', 'Hotéis'], ['r', 'Restaurantes']].map(([k, t]) => `<button type="button" data-lc="${k}" aria-pressed="${LOCF.c === k}">${t}<b>${cnt(k)}</b></button>`).join('');
+  const at = LOCAIS.filter(l => l.ativo !== false), tel = at.reduce((a, l) => a + (Number(l.telas) || 0), 0), nh = at.filter(l => l.circuito === 'h').length, nr = at.filter(l => l.circuito === 'r').length;
+  $('locsNote').textContent = `${plural(nh, 'hotel', 'hotéis')} e ${plural(nr, 'restaurante', 'restaurantes')} no ar${tel ? `, com ${plural(tel, 'tela', 'telas')}` : ''}. Os dados e as fotos vão para as propostas.`;
+  const L = base.filter(l => !LOCF.c || l.circuito === LOCF.c).sort((a, b) => (a.circuito > b.circuito) - (a.circuito < b.circuito) || ordLoc(a, b));
+  const vt = vePorTodos();
+  $('locG').innerHTML = L.map(l => { const f = l.fotos || [], u = fotoUrl(f[0]), id = Number(l.id);
+    const det = [telasTxt(l) + (l.telas_desc && !/^\d/.test(l.telas_desc) ? (telasTxt(l) ? ': ' : '') + l.telas_desc : l.telas_desc && !telasTxt(l) ? l.telas_desc : ''), l.quartos ? `${l.quartos} quartos` : ''].filter(Boolean);
+    return `<article class="lo-c${l.ativo === false ? ' ina' : ''}" aria-label="${esc(l.nome)}">
+    <div class="lo-f">${u ? `<img src="${esc(u)}" alt="Foto de ${esc(l.nome)}" loading="lazy" data-lo-main="${id}">` : `<div class="lo-ph">${ic('loc')}<span>${adm ? 'Sem foto ainda. Em Editar, envie até 4.' : 'Sem foto ainda'}</span></div>`}
+      <span class="lo-tag">${NOMEL[l.circuito] || ''}${l.ativo === false ? ' · inativo' : ''}</span></div>
+    ${f.length > 1 ? `<div class="lo-th">${f.map((p, i) => `<button type="button" data-lo-th="${id}" data-i="${i}" aria-label="Foto ${i + 1} de ${esc(l.nome)}"${i ? '' : ' aria-pressed="true"'}><img src="${esc(fotoUrl(p))}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+    <div class="lo-b"><h2>${esc(l.nome)}</h2>
+      ${l.endereco || l.bairro ? `<p class="lo-a">${esc([l.endereco, l.bairro].filter(Boolean).join(' · '))}</p>` : ''}
+      ${det.length ? `<p class="lo-d">${ic('video')}<span>${esc(det.join(' · '))}</span></p>` : ''}
+      ${l.publico ? `<p class="lo-p">${esc(l.publico)}</p>` : ''}
+      ${vt && (l.contato_nome || l.contato_tel) ? `<p class="lo-ct">Contato no local: ${esc(l.contato_nome || '')}${l.contato_tel && foneWa(l.contato_tel) ? ` · <a href="${esc(waLink(l.contato_tel))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</p>` : ''}
+      ${adm && l.obs ? `<p class="lo-o">${esc(l.obs)}</p>` : ''}
+      <div class="acts">${l.endereco || l.bairro ? `<a class="btn ghost sm" href="${esc(mapaUrl(l))}" target="_blank" rel="noopener">${ic('site')}Ver no mapa</a>` : ''}${adm ? `<button class="btn ghost sm" type="button" data-lo-ed="${id}">Editar</button>` : ''}</div>
+    </div></article>`; }).join('') || `<p class="vazio-g">${LOCAIS.length ? 'Nenhum local com esse filtro.' : adm ? 'Nenhum local ainda. Toque em "Novo local" para criar a primeira ficha.' : 'Nenhum local cadastrado ainda.'}</p>`;
+}
+$('locChips').addEventListener('click', e => { const b = e.target.closest('button[data-lc]'); if (!b) return; LOCF.c = b.dataset.lc; mostrarLocais(); const f = $('locChips').querySelector('[aria-pressed=true]'); if (f) f.focus(); });
+$('locIna').addEventListener('change', e => { LOCF.ina = e.target.checked; mostrarLocais(); });
+$('locG').addEventListener('click', e => {
+  const ed = e.target.closest('button[data-lo-ed]'); if (ed) { abrirLocal(ed.dataset.loEd); return; }
+  const th = e.target.closest('button[data-lo-th]'); if (!th) return;
+  const l = (LOCAIS || []).find(x => String(x.id) === th.dataset.loTh), img = $('locG').querySelector(`img[data-lo-main="${th.dataset.loTh}"]`);
+  if (l && img) { img.src = fotoUrl(l.fotos[+th.dataset.i]); th.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === th)); }
+});
+$('locNovo').addEventListener('click', () => abrirLocal(null));
+
+/* edição (só admin) */
+function abrirLocal(id) {
+  if (!eu || eu.papel !== 'admin') return;
+  const l = id != null ? (LOCAIS || []).find(x => String(x.id) === String(id)) : null;
+  LOC_ED = l || {id: null, circuito: LOCF.c || 'h', ativo: true, fotos: [], ordem: Math.max(0, ...(LOCAIS || []).map(x => Number(x.ordem) || 0)) + 1};
+  $('dLoT').textContent = l ? l.nome : 'Novo local';
+  const set = (k, v) => { $(k).value = v ?? ''; };
+  set('lNome', LOC_ED.nome); set('lCirc', LOC_ED.circuito); set('lEnd', LOC_ED.endereco); set('lBairro', LOC_ED.bairro); set('lTelas', LOC_ED.telas); set('lTelasD', LOC_ED.telas_desc);
+  set('lQuartos', LOC_ED.quartos); set('lPub', LOC_ED.publico); set('lCNome', LOC_ED.contato_nome); set('lCTel', LOC_ED.contato_tel); set('lOrdem', LOC_ED.ordem); set('loObs', LOC_ED.obs);
+  $('lAtivo').checked = LOC_ED.ativo !== false;
+  LOC_FOTOS = (LOC_ED.fotos || []).map(p => ({p, u: fotoUrl(p)}));
+  desenharFotosEd(); $('loMsg').textContent = ''; $('loDel').hidden = !l; $('loDel').textContent = 'Excluir local'; locDelT = 0;
+  quartosVis();
+  $('dLocal').showModal(); $('lNome').focus();
+}
+const quartosVis = () => { $('lQuartosL').hidden = $('lCirc').value !== 'h'; };
+$('lCirc').addEventListener('change', quartosVis);
+function desenharFotosEd() {
+  $('lFotos').innerHTML = LOC_FOTOS.map((f, i) => `<div class="lo-fe"><img src="${esc(f.u)}" alt="Foto ${i + 1}"><button type="button" class="xb sm" data-lf-x="${i}" aria-label="Tirar a foto ${i + 1}">${ic('x')}</button>${i ? `<button type="button" class="lo-cap" data-lf-1="${i}">Usar como capa</button>` : '<span class="lo-cap on">Capa</span>'}</div>`).join('');
+  $('lFotoAdd').hidden = LOC_FOTOS.length >= 4;
+  $('lFotoN').textContent = LOC_FOTOS.length >= 4 ? 'Já são 4 fotos, o máximo.' : `${LOC_FOTOS.length} de 4 fotos. A primeira é a capa e vai para a proposta.`;
+}
+$('lFotos').addEventListener('click', e => {
+  const x = e.target.closest('button[data-lf-x]'), c = e.target.closest('button[data-lf-1]');
+  if (x) { LOC_FOTOS.splice(+x.dataset.lfX, 1); desenharFotosEd(); }
+  else if (c) { const [f] = LOC_FOTOS.splice(+c.dataset.lf1, 1); LOC_FOTOS.unshift(f); desenharFotosEd(); }
+});
+$('lFotoAdd').addEventListener('click', () => $('lArq').click());
+$('lArq').addEventListener('change', async e => {
+  const fs = [...e.target.files].slice(0, 4 - LOC_FOTOS.length); e.target.value = '';
+  for (const f of fs) { if (!/^image\//.test(f.type)) continue; try { const b = await reduzirFoto(f); LOC_FOTOS.push({b, u: URL.createObjectURL(b)}); } catch (err) { $('loMsg').textContent = 'Não deu para ler uma das fotos. Tente outra.'; } }
+  desenharFotosEd();
+});
+// a foto sobe reduzida (até 1600 px, JPEG): cabe folgada no plano gratuito e no PDF
+async function reduzirFoto(f) {
+  const bm = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+  c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+  return await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('foto')), 'image/jpeg', .82));
+}
+$('dLoF').addEventListener('submit', async e => {
+  e.preventDefault(); if (!LOC_ED) return;
+  const v = id => $(id).value.trim(), n = id => v(id) === '' ? null : Math.max(0, Math.round(Number(v(id))));
+  const o = {nome: v('lNome').slice(0, 80), circuito: $('lCirc').value === 'r' ? 'r' : 'h', endereco: v('lEnd') || null, bairro: v('lBairro') || null, telas: n('lTelas'), telas_desc: v('lTelasD') || null,
+    quartos: $('lCirc').value === 'h' ? n('lQuartos') : null, publico: v('lPub') || null, contato_nome: v('lCNome') || null, contato_tel: v('lCTel') || null, ordem: n('lOrdem') || 0, ativo: $('lAtivo').checked, obs: v('loObs') || null};
+  if (!o.nome) { $('loMsg').textContent = 'Escreva o nome do local.'; $('lNome').focus(); return; }
+  if ([o.telas, o.quartos].some(x => x != null && !isFinite(x))) { $('loMsg').textContent = 'Telas e quartos são números.'; return; }
+  const b = $('lSalvar'); b.disabled = true; $('loMsg').textContent = LOC_FOTOS.some(f => f.b) ? 'Enviando as fotos…' : 'Salvando…';
+  const fotos = [];
+  for (const f of LOC_FOTOS) {
+    if (f.p) { fotos.push(f.p); continue; }
+    const p = `${o.circuito}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+    const {error} = await sb.storage.from('locais').upload(p, f.b, {contentType: 'image/jpeg', upsert: false});
+    if (error) { b.disabled = false; $('loMsg').textContent = 'Não deu para enviar uma foto agora. Tente de novo.'; return; }
+    f.p = p; f.b = null; fotos.push(p);
+  }
+  o.fotos = fotos;
+  const r = LOC_ED.id ? await sb.from('locais').update(o).eq('id', LOC_ED.id) : await sb.from('locais').insert(o);
+  b.disabled = false;
+  if (r.error) { $('loMsg').textContent = crmFaltando(r.error) ? 'A ficha dos locais ainda não foi ativada no banco.' : 'Não deu para salvar agora. Tente de novo.'; return; }
+  const sairam = (LOC_ED.fotos || []).filter(p => !fotos.includes(p) && !/^(https?:|data:|blob:|demo:)/.test(p));
+  if (sairam.length) { try { await sb.storage.from('locais').remove(sairam); } catch (err) {} }
+  $('dLocal').close(); avisar(`${o.nome}: ficha salva.`);
+  await carregarLocais(true);
+});
+$('loDel').addEventListener('click', async () => {
+  if (!LOC_ED || !LOC_ED.id) return;
+  if (Date.now() - locDelT > 4000) { locDelT = Date.now(); $('loDel').textContent = 'Toque de novo para excluir'; return; }
+  const {error} = await sb.from('locais').delete().eq('id', LOC_ED.id);
+  if (error) { $('loMsg').textContent = 'Não deu para excluir agora.'; return; }
+  const ps = (LOC_ED.fotos || []).filter(p => !/^(https?:|data:|blob:|demo:)/.test(p)); if (ps.length) { try { await sb.storage.from('locais').remove(ps); } catch (err) {} }
+  $('dLocal').close(); avisar(`${LOC_ED.nome} saiu da lista de locais.`); await carregarLocais(true);
+});
+
+/* nas propostas: a lista de locais e a página com as fotos */
+function linhasLocais(c) { return locaisDo(c).map(l => c === 'r' ? `${l.nome}${l.telas_desc ? ' | ' + l.telas_desc : telasTxt(l) ? ' | ' + telasTxt(l) : ''}` : l.nome).join('\n'); }
+function botoesLocais() {
+  const L = circ !== 'c' ? locaisDo(circ) : [];
+  $('locUsarBox').hidden = !L.length;
+  if (L.length) $('locUsar').lastChild.textContent = `Usar a lista da aba Locais (${L.length})`;
+  const n = CUR ? fotosDaProposta(CUR, true).length : 0;
+  $('fotosPgL').hidden = !n;
+  if (n) $('fotosPgT').textContent = `Página com as fotos dos locais (${plural(n, 'foto', 'fotos')})`;
+}
+$('locUsar').addEventListener('click', () => {
+  const L = locaisDo(circ); if (!L.length || circ === 'c') return;
+  $('hoteis').value = linhasLocais(circ);
+  const t = L.reduce((a, l) => a + (Number(l.telas) || 0), 0); if (t > 0) $('telas').value = t;
+  render(); msg(`Lista de ${plural(L.length, 'local', 'locais')} da aba Locais aplicada${t > 0 ? `, com ${plural(t, 'tela', 'telas')}` : ''}. Ajuste o que quiser.`);
+});
+$('fotosPg').addEventListener('change', () => render());
+function prepararFotos() {
+  if (FOTO_PROM) return FOTO_PROM;
+  const ps = [...new Set((LOCAIS || []).filter(l => l.ativo !== false && (l.fotos || []).length).map(l => l.fotos[0]))].filter(p => !FOTO_DATA[p]);
+  FOTO_PROM = Promise.all(ps.map(async p => {
+    try { const r = await fetch(fotoUrl(p)); if (!r.ok) return; const b = await r.blob();
+      FOTO_DATA[p] = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ok(''); fr.readAsDataURL(b); }); FOTOS_NOVAS = true;
+    } catch (e) {}
+  }));
+  return FOTO_PROM;
+}
 
 function bannersAprovLimpos() { document.querySelectorAll('[data-cnt=apr]').forEach(e => { e.hidden = true; }); $('aprBanA').hidden = true; $('aprBan').hidden = true; }
 
