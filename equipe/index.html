@@ -106,7 +106,7 @@ body.carregando .login{visibility:hidden}
 .vh h1{font-size:26px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
 .vh .note{margin-top:3px;font-size:14px}
 .vha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-body:not([data-t=n]) [data-tab=n],body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([data-t=h]) [data-tab=h],body:not([data-t=d]) [data-tab=d],body:not([data-t=e]) [data-tab=e],body:not([data-t=p]):not([data-t=v]) .gen,body:not(.adm) .adm,body:not(.vt) .vt,body[data-c=r] .oh,body[data-c=c] .nc{display:none!important}
+body:not([data-t=n]) [data-tab=n],body:not([data-t=f]) [data-tab=f],body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([data-t=h]) [data-tab=h],body:not([data-t=d]) [data-tab=d],body:not([data-t=e]) [data-tab=e],body:not([data-t=p]):not([data-t=v]) .gen,body:not(.adm) .adm,body:not(.vt) .vt,body[data-c=r] .oh,body[data-c=c] .nc{display:none!important}
 @media(max-width:860px){
 .shell{grid-template-columns:minmax(0,1fr);background:none}
 .side{display:none}
@@ -115,7 +115,7 @@ body:not([data-t=n]) [data-tab=n],body:not([data-t=p]) [data-tab=p],body:not([da
 .mtop div{display:flex;align-items:center;gap:6px}
 .main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
 .vh h1{font-size:24px}
-.tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--side);border-top:1px solid var(--side-line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(54px,1fr);overflow-x:auto;scrollbar-width:none;gap:2px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--side);border-top:1px solid var(--side-line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .tabbar a{display:grid;justify-items:center;gap:2px;padding:7px 2px 5px;border-radius:10px;color:var(--side-mute);text-decoration:none;font-size:11px;font-weight:600;line-height:1.2}
 .tabbar a[aria-current=page]{background:var(--side-on);color:#fff}
 .tabbar .ic{width:21px;height:21px}
@@ -149,6 +149,8 @@ body:not([data-t=n]) [data-tab=n],body:not([data-t=p]) [data-tab=p],body:not([da
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 20l1.4-4.1A7.6 7.6 0 1 1 8.3 18.6z"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></symbol>
+<symbol id="i-fin" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M15.5 15h2.5M7 3.5h10"/></symbol>
 </svg>
 
 <div class="shell">
@@ -159,6 +161,7 @@ body:not([data-t=n]) [data-tab=n],body:not([data-t=p]) [data-tab=p],body:not([da
     <a href="#painel" data-nav="d"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg>Painel</a>
     <a href="#negocios" data-nav="n"><svg class="ic" aria-hidden="true"><use href="#i-neg"/></svg>Negócios<span class="cnt atr" data-cnt="atr" title="Seus próximos passos vencidos" hidden></span></a>
     <a href="#historico" data-nav="h"><svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>Histórico<span class="cnt" data-cnt="ab" title="Propostas em aberto" hidden></span></a>
+    <a href="#financeiro" data-nav="f"><svg class="ic" aria-hidden="true"><use href="#i-fin"/></svg><span class="lbl">Financeiro</span><span class="cnt atr" data-cnt="fin" title="Parcelas atrasadas" hidden></span></a>
     <span class="grp">Criar</span>
     <a href="#propostas" data-nav="p"><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Propostas</a>
     <a href="#videos" data-nav="v"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Vídeos</a>
@@ -769,16 +772,16 @@ body.kb-drag,body.kb-drag *{cursor:grabbing!important}
 <section class="view crm" data-tab="n" aria-label="Negócios">
   <header class="vh">
     <div><h1>Negócios</h1><p class="note" id="crmNote"></p></div>
-    <div class="vha"><button class="btn ghost" type="button" id="kCsv"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Exportar planilha</button><button class="btn sky" type="button" id="kNovo"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Novo negócio</button></div>
+    <div class="vha"><button class="btn ghost adm" type="button" id="kEtapas"><svg class="ic" aria-hidden="true"><use href="#i-neg"/></svg>Etapas do funil</button><button class="btn ghost" type="button" id="kCsv"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Exportar planilha</button><button class="btn sky" type="button" id="kNovo"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Novo negócio</button></div>
   </header>
   <div class="card" id="crmOff" hidden>
-    <div><h2>Falta um passo para ligar o CRM</h2><p class="sub" id="crmOffSub">O quadro de negócios usa três tabelas novas no banco da equipe. Um admin ativa uma vez, em um minuto.</p></div>
+    <div><h2>Falta um passo para ligar o CRM e o financeiro</h2><p class="sub" id="crmOffSub">O quadro de negócios usa três tabelas novas no banco da equipe. Um admin ativa uma vez, em um minuto.</p></div>
     <ol class="passos" id="crmPassos">
-      <li><b>Copie o código</b>Toque em "Copiar o código do CRM", logo abaixo.</li>
+      <li><b>Copie o código</b>Toque em "Copiar o código", logo abaixo. Ele traz o CRM e o financeiro juntos.</li>
       <li><b>Abra o Supabase</b>Projeto Skyneo, menu SQL Editor, "New query".</li>
       <li><b>Cole e rode</b>Cole o código, clique em Run e recarregue esta página.</li>
     </ol>
-    <div class="acts" id="crmAcoes"><button class="btn sky" type="button" id="crmSql"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar o código do CRM</button><a class="btn ghost" href="https://supabase.com/dashboard/project/bshypnekxmtntumpvhkq/sql/new" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg>Abrir o SQL Editor</a></div>
+    <div class="acts" id="crmAcoes"><button class="btn sky" type="button" data-copiar-sql><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar o código</button><a class="btn ghost" href="https://supabase.com/dashboard/project/bshypnekxmtntumpvhkq/sql/new" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg>Abrir o SQL Editor</a></div>
   </div>
   <div id="crmOn" class="view" hidden>
     <div class="kstats" id="kst" aria-label="Resumo dos negócios"></div>
@@ -793,6 +796,97 @@ body.kb-drag,body.kb-drag *{cursor:grabbing!important}
     <p class="note khint" id="khint">Arraste um cartão para mudar a etapa. No celular, segure o cartão meio segundo antes de arrastar. Para ganho ou perdido, solte o cartão nas faixas que aparecem embaixo, ou abra o negócio e use os botões.</p>
   </div>
   <div class="kdrop" aria-hidden="true"><div data-drop="perdido"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Perdido</div><div data-drop="ganho"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Ganho</div></div>
+</section>
+
+<style>
+/* ---------- financeiro ---------- */
+.fmes{display:inline-flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);padding:2px}
+.fmes button{width:34px;height:34px;border:0;border-radius:6px;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.fmes button:hover{background:var(--card2)}
+.fmes b{min-width:150px;text-align:center;font-size:14px;font-weight:700}
+.fkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.fkpi>div{padding:14px 18px 13px;display:grid;gap:1px;align-content:start}
+.fkpi>div+div{border-left:1px solid var(--line)}
+.fkpi span{font-size:13px;color:var(--mute);font-weight:600}
+.fkpi b{font-size:clamp(21px,2.2vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fkpi small{font-size:12.5px;color:var(--mute);line-height:1.35}
+.fkpi .pos b{color:var(--ok)}.fkpi .neg b{color:var(--bad)}
+@media(max-width:900px){.fkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.fkpi>div:nth-child(3){border-left:0}.fkpi>div:nth-child(n+3){border-top:1px solid var(--line)}.fkpi>div{padding:11px 13px}}
+.fal{border-left:4px solid var(--bad)}
+.fal ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fal li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;font-size:14px}
+.fal li span{flex:1 1 220px}
+.fmel{display:flex;gap:12px;align-items:flex-start;border-style:dashed;background:var(--card2)}
+.fmel>.ic{width:22px;height:22px;color:var(--acc);margin-top:2px}
+.fmel h2{font-size:15px}
+.fmel p{margin:2px 0 0;font-size:13.5px;color:var(--mute);line-height:1.45}
+.fmel p b{color:var(--ink)}
+.card.fcfg{display:block}
+.fcfg summary{font-weight:800;font-size:15px;cursor:pointer;min-height:30px}
+.fcfg[open] summary{margin-bottom:10px}
+.fcfg .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.fcfg .grid{grid-template-columns:minmax(0,1fr)}}
+.fcfg .lead{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.fcfg.falta{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)}
+.tb .vl{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.tb .vl.r{color:var(--ok)}.tb .vl.p{color:var(--ink)}
+.tb .vc.atr{color:var(--bad);font-weight:700}
+.fbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.fin .tb .act .fbtns{flex-wrap:nowrap}
+.btn.ico{gap:0;padding:4px 8px}.btn.ico .ic+.ic{margin-left:-3px}
+.btn.ico.ok{color:var(--ok);border-color:var(--ok)}
+@media(max-width:760px){.fin .tb .act .fbtns{justify-content:flex-start}}
+.chip.s-pago{background:var(--ok-bg);border-color:transparent}.chip.s-pago i{background:var(--ok)}
+.chip.s-espera{background:var(--warn-bg);border-color:transparent}.chip.s-espera i{background:var(--warn)}
+.chip.s-atr{background:transparent;color:var(--bad);border-color:var(--bad)}.chip.s-atr i{background:var(--bad)}
+.lnk{border:0;background:none;padding:2px 0;font:inherit;font-size:12.5px;font-weight:700;color:var(--acc);cursor:pointer}
+.fsoma{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute)}
+.fsoma b{color:var(--ink)}
+.fpre{margin:0;padding:12px;border-radius:var(--r2);background:var(--card2);border:1px solid var(--line);font:13.5px/1.55 "Inter Tight",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.fcom{display:grid;gap:14px}
+</style>
+<section class="view fin" data-tab="f" aria-label="Financeiro">
+  <header class="vh">
+    <div><h1 id="finT">Financeiro</h1><p class="note" id="finNote"></p></div>
+    <div class="vha adm" id="finAcoes"><div class="fmes" role="group" aria-label="Mês"><button type="button" id="fAnt" aria-label="Mês anterior"><svg class="ic" aria-hidden="true" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><b id="fMes" aria-live="polite"></b><button type="button" id="fProx" aria-label="Próximo mês"><svg class="ic" aria-hidden="true" style="transform:rotate(90deg)"><use href="#i-up"/></svg></button></div><button class="btn ghost" type="button" id="fPacote"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Pacote do contador</button><button class="btn sky" type="button" id="fNovo"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Novo lançamento</button></div>
+  </header>
+  <div class="card" id="finOff" hidden>
+    <div><h2>Falta um passo para ligar o financeiro</h2><p class="sub" id="finOffSub">O financeiro usa uma tabela nova no banco da equipe. Um admin ativa uma vez, junto com o CRM, em um minuto.</p></div>
+    <div class="acts adm"><button class="btn sky" type="button" data-copiar-sql><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar o código</button><a class="btn ghost" href="https://supabase.com/dashboard/project/bshypnekxmtntumpvhkq/sql/new" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg>Abrir o SQL Editor</a></div>
+  </div>
+  <div class="view" id="finAdm" hidden>
+    <details class="card fcfg" id="fCfg">
+      <summary id="fCfgT">Ajustes do financeiro</summary>
+      <p class="lead" id="fCfgLead">Estas respostas vêm da Eliane e do contador. Com elas, o sistema separa o imposto, calcula comissão e repasse e prepara as notas.</p>
+      <form id="fCfgF" class="grid">
+        <label><span>Regime tributário</span><select id="cfRegime"><option value="">Não sei ainda</option><option value="simples">Simples Nacional</option><option value="presumido">Lucro Presumido</option><option value="real">Lucro Real</option><option value="mei">MEI</option></select></label>
+        <label><span>Como a nota é emitida</span><select id="cfNota"><option value="">Não sei ainda</option><option value="contador">O contador emite</option><option value="nacional">A equipe emite no Emissor Nacional</option><option value="nao_emite">Não emitimos nota</option></select></label>
+        <label><span>Imposto a separar (% do que entra)</span><input id="cfAliq" type="number" min="0" max="50" step="0.01" inputmode="decimal" placeholder="o contador informa"></label>
+        <label><span>Dia em que a guia do imposto vence</span><input id="cfDia" type="number" min="1" max="31" inputmode="numeric" placeholder="ex.: 20"></label>
+        <label><span>Comissão de quem vende (% de cada parcela)</span><input id="cfCom" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="ex.: 10"></label>
+        <label><span>Repasse aos hotéis e restaurantes (%)</span><input id="cfRep" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="se houver"></label>
+        <label><span>Código do serviço na nota</span><input id="cfCod" maxlength="40" placeholder="o contador informa"></label>
+        <label><span>Nome do contador</span><input id="cfCont" maxlength="80"></label>
+        <label><span>E-mail do contador</span><input id="cfMail" type="email" maxlength="120"></label>
+        <label><span>WhatsApp do contador</span><input id="cfWa" inputmode="tel" maxlength="30"></label>
+        <div style="display:flex;align-items:flex-end"><button class="btn sky" type="submit">Salvar ajustes</button></div>
+      </form>
+      <p class="note" id="fCfgMsg" role="status"></p>
+    </details>
+    <div class="fkpi" id="fKpi" aria-label="Resumo do mês"></div>
+    <div class="card fal" id="fAtr" hidden></div>
+    <div class="toolbar">
+      <div class="fchips" id="fChips" role="group" aria-label="Mostrar"></div>
+    </div>
+    <div class="tbw"><div class="tbx"><table class="tb" id="fTab"><thead><tr><th>Vencimento</th><th>Descrição</th><th class="num">Valor</th><th>Situação</th><th>Nota</th><th></th></tr></thead><tbody></tbody></table></div><p class="tfoot" id="fFoot"></p></div>
+    <div class="card fmel" id="fMel"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><div><h2>Melhoria guardada: emissão automática da nota</h2><p id="fMelTxt"></p></div></div>
+  </div>
+  <div class="view fcom" id="finCom" hidden>
+    <div class="fkpi" id="cKpi" aria-label="Resumo das comissões"></div>
+    <div class="tbw"><div class="tbx"><table class="tb" id="cTab"><thead><tr><th>Parcela do cliente</th><th>Negócio</th><th class="num">Comissão</th><th>Situação</th></tr></thead><tbody></tbody></table></div></div>
+    <p class="note">A comissão de cada parcela fica liberada quando o cliente paga. Quem paga a comissão é o admin.</p>
+  </div>
+  <input type="file" id="fArq" accept="image/*,application/pdf" hidden>
 </section>
 
 <section class="view hist" data-tab="h" aria-label="Histórico de propostas">
@@ -1092,6 +1186,7 @@ body.kb-drag,body.kb-drag *{cursor:grabbing!important}
         <div class="tel"><label><span>WhatsApp</span><input id="nTel" inputmode="tel" maxlength="30" placeholder="(47) 99999-9999"></label><a class="btn ghost" id="nTelWa" target="_blank" rel="noopener" aria-label="Abrir conversa no WhatsApp" title="Abrir conversa no WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg></a></div>
         <label><span>E-mail</span><input id="nEmail" type="email" maxlength="120"></label>
       </div>
+      <label><span>CNPJ ou CPF (para contrato e nota)</span><input id="nDoc" maxlength="20" inputmode="numeric"></label>
     </section>
     <section class="card" id="drwProp">
       <h3><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Proposta</h3>
@@ -1117,6 +1212,85 @@ body.kb-drag,body.kb-drag *{cursor:grabbing!important}
 </form>
 </dialog>
 
+<style>
+.dlg.dlg-l{width:min(780px,calc(100vw - 28px))}
+.etl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.etr{display:grid;grid-template-columns:auto minmax(0,1.6fr) minmax(0,.6fr) minmax(0,1.15fr) auto;gap:8px 10px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card2)}
+.etr.rem{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;align-items:center;background:transparent;border-style:dashed}
+.etr.rem .etn{color:var(--mute);font-weight:600}
+.etr .lk{border:0;background:none;cursor:pointer;font:inherit;font-weight:700;font-size:13.5px}
+.eto{display:flex;flex-direction:column;gap:4px}
+.xb.sm{width:30px;height:30px;border-radius:7px}
+.xb.sm .ic{width:15px;height:15px}
+.xb[disabled]{opacity:.35;cursor:default}
+.eth summary{font-size:13.5px;font-weight:700;cursor:pointer;color:var(--mute)}
+@media(max-width:640px){.etr{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.etr .eto{grid-row:1/4}.etr .etn-l{grid-column:2/-1}.etr .perdeu{grid-column:2/-1;justify-self:start}.etr.rem{grid-template-columns:minmax(0,1fr)}}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0;margin:0;padding:0}
+.shell .tipo label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:1px solid var(--line2);border-radius:var(--r2);cursor:pointer;font-weight:700;color:var(--ink);font-size:14px}
+.tipo label:has(input:checked){border-color:var(--acc);background:var(--acc-bg)}
+.shell .tipo input{width:16px;height:16px;min-height:0;padding:0;margin:0;accent-color:var(--acc)}
+</style>
+<dialog class="dlg dlg-l" id="dEtapas" aria-labelledby="dET">
+<form id="dEF" novalidate>
+  <h2 id="dET">Etapas do funil</h2>
+  <p class="note">Mude o nome, a ordem e a chance de fechar de cada etapa. Vale para toda a equipe. Ganho e Perdido ficam sempre fora do quadro.</p>
+  <ol class="etl" id="etl"></ol>
+  <div><button type="button" class="btn ghost sm" id="etAdd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Adicionar etapa</button></div>
+  <details class="eth"><summary>O que é a função de uma etapa?</summary><p class="note">"Recebe as propostas": cada PDF baixado leva o negócio para ela. "Negociação": dela em diante, a proposta aparece como em negociação no Histórico. "Contrato para assinar": colar o link do contrato leva o negócio para ela. Cada função fica numa etapa só, e uma etapa pode não ter função.</p></details>
+  <p class="note" id="etMsg" role="status"></p>
+  <div class="acts"><button class="btn sky" type="submit">Salvar etapas</button><button class="btn ghost" type="button" data-fechar>Cancelar</button></div>
+</form>
+</dialog>
+
+<dialog class="dlg" id="dLanc" aria-labelledby="dLT">
+<form id="dLF" novalidate>
+  <h2 id="dLT">Novo lançamento</h2>
+  <p class="note" id="dLS"></p>
+  <fieldset class="tipo" id="lTipo"><legend class="sr" style="position:absolute;left:-9999px">Tipo</legend><label><input type="radio" name="lTp" value="receber" checked>Entrada (a receber)</label><label><input type="radio" name="lTp" value="pagar">Saída (a pagar)</label></fieldset>
+  <label><span>Categoria</span><select id="lCat"></select></label>
+  <label><span>Descrição</span><input id="lDesc" maxlength="200" placeholder="Ex.: Internet dos totens, dezembro"></label>
+  <div class="row2">
+    <label><span>Valor (R$)</span><input id="lVal" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label><span>Vencimento</span><input id="lVenc" type="date"></label>
+  </div>
+  <div class="row2">
+    <label><span id="lPagoLab">Já foi pago em</span><input id="lPago" type="date"></label>
+    <label id="lRepL"><span>Repetir todo mês</span><select id="lRep"><option value="1">Só esta vez</option><option value="3">Por 3 meses</option><option value="6">Por 6 meses</option><option value="12">Por 12 meses</option></select></label>
+  </div>
+  <label><span>Cliente ou fornecedor (opcional)</span><input id="lPes" maxlength="120"></label>
+  <label><span>Observação (opcional)</span><input id="lObs" maxlength="300"></label>
+  <p class="note" id="lMsg" role="status"></p>
+  <div class="acts"><button class="btn sky" type="submit">Salvar</button><button class="btn ghost" type="button" data-fechar>Cancelar</button><button class="btn ghost sm perdeu" type="button" id="lDel" hidden>Excluir</button></div>
+</form>
+</dialog>
+
+<dialog class="dlg" id="dNota" aria-labelledby="dNT">
+<form id="dNF" novalidate>
+  <h2 id="dNT">Nota fiscal desta parcela</h2>
+  <p class="note" id="dNS"></p>
+  <pre class="fpre" id="nfDados"></pre>
+  <div class="acts" id="nfAcoes"></div>
+  <div class="row2">
+    <label><span>Número da nota</span><input id="nfNum" maxlength="30" inputmode="numeric"></label>
+    <label><span>Emitida em</span><input id="nfEm" type="date"></label>
+  </div>
+  <p class="note" id="nfMsg" role="status"></p>
+  <div class="acts"><button class="btn sky" type="submit">Marcar como emitida</button><button class="btn ghost" type="button" id="nfNao">Esta parcela não precisa de nota</button><button class="btn ghost" type="button" data-fechar>Fechar</button></div>
+  <p class="note" id="nfLembra"></p>
+</form>
+</dialog>
+
+<dialog class="dlg" id="dPacote" aria-labelledby="dPkT">
+<form id="dPkF" novalidate>
+  <h2 id="dPkT">Pacote do contador</h2>
+  <p class="note" id="pkS"></p>
+  <pre class="fpre" id="pkRes"></pre>
+  <div class="acts"><button class="btn sky" type="submit" id="pkEnviar"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Enviar ao contador</button><button class="btn ghost" type="button" id="pkBaixar"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Baixar o pacote (.zip)</button><button class="btn ghost" type="button" id="pkCopiar"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar o resumo</button></div>
+  <p class="note" id="pkMsg" role="status"></p>
+  <div class="acts"><button class="btn ghost" type="button" data-fechar>Fechar</button></div>
+</form>
+</dialog>
+
 <dialog class="dlg" id="dGanho" aria-labelledby="dGT">
 <form id="dGF">
   <h2 id="dGT">Negócio ganho</h2>
@@ -1124,6 +1298,8 @@ body.kb-drag,body.kb-drag *{cursor:grabbing!important}
   <label><span>Circuito</span><select id="gCirc"><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Jornada completa (hotéis + restaurantes)</option></select></label>
   <fieldset class="planos" id="gPlanos"></fieldset>
   <label><span>Valor fechado (R$)</span><input id="gValor" type="number" min="0" step="1" inputmode="numeric"></label>
+  <div class="row2" id="gCob" hidden><label><span>Primeira parcela vence em</span><input id="gIni" type="date"></label><label><span>Número de parcelas</span><input id="gParc" type="number" min="1" max="36" inputmode="numeric"></label></div>
+  <p class="note" id="gCobNota" hidden>As parcelas, a comissão e o repasse entram sozinhos no Financeiro.</p>
   <p class="note">A marca ocupa uma cota do circuito pelo tempo do plano (4, 6 ou 12 meses) e aparece no Painel.</p>
   <div class="acts"><button class="btn ganho" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Marcar como ganho</button><button class="btn ghost" type="button" data-fechar>Cancelar</button></div>
 </form>
@@ -1145,6 +1321,7 @@ body.kb-drag,body.kb-drag *{cursor:grabbing!important}
   <a href="#painel" data-nav="d"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg>Painel</a>
   <a href="#negocios" data-nav="n"><svg class="ic" aria-hidden="true"><use href="#i-neg"/></svg>Negócios</a>
   <a href="#historico" data-nav="h"><svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>Histórico</a>
+  <a href="#financeiro" data-nav="f"><svg class="ic" aria-hidden="true"><use href="#i-fin"/></svg><span class="lbl">Financeiro</span></a>
   <a href="#propostas" data-nav="p"><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Propostas</a>
   <a href="#videos" data-nav="v"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Vídeos</a>
   <a href="#equipe" data-nav="e" class="adm"><svg class="ic" aria-hidden="true"><use href="#i-equipe"/></svg>Equipe</a>
@@ -1727,12 +1904,12 @@ $('capa').addEventListener('change', async e => {
 });
 $('capX').addEventListener('click', () => { setCapa(''); render(); });
 
-const NOMES = {d: 'Painel', n: 'Negócios', h: 'Histórico', p: 'Propostas', v: 'Vídeos', e: 'Equipe'};
+const NOMES = {d: 'Painel', n: 'Negócios', f: 'Financeiro', h: 'Histórico', p: 'Propostas', v: 'Vídeos', e: 'Equipe'};
 let MSG_PEND = '';
 const GEN = {p: 'Monte a proposta em PDF no modelo do circuito e copie o texto para o WhatsApp.', v: 'Monte o vídeo do anúncio no formato da tela do totem e a cena do lobby.'};
 function showTab() {
   const antes = tab;
-  tab = {'#videos': 'v', '#historico': 'h', '#painel': 'd', '#equipe': 'e', '#propostas': 'p', '#negocios': 'n'}[location.hash] || 'd';
+  tab = {'#videos': 'v', '#historico': 'h', '#painel': 'd', '#equipe': 'e', '#propostas': 'p', '#negocios': 'n', '#financeiro': 'f'}[location.hash] || 'd';
   if (tab === 'e' && eu && eu.papel !== 'admin') tab = 'd';
   document.body.dataset.t = tab;
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -1742,6 +1919,7 @@ function showTab() {
   if (tab === 'e') carregarAcessos();
   if (tab === 'd') carregarPainel();
   if (tab === 'n') carregarCRM();
+  if (tab === 'f') carregarFin();
   msg(MSG_PEND); MSG_PEND = '';
   if (antes !== tab) scrollTo(0, 0);
   requestAnimationFrame(() => { fit($('cenaFit')); [...$('pages').children].forEach(fit); paint(); });
@@ -2022,9 +2200,33 @@ function demoClient() {
     atv(id, 'criado', `Negócio criado em ${ETN[et]}.`, t, vend[v]);
   });
   N.sort((a, b) => b.criado_em.localeCompare(a.criado_em)); AT.sort((a, b) => b.criado_em.localeCompare(a.criado_em));
+  // financeiro: o mesmo que o gatilho do banco faz quando um negócio é ganho (comissão de 10%, repasse de 20%)
+  const FD = {regime: 'simples', nota: 'nacional', aliquota: 6, dia_imposto: 20, comissao: 10, repasse: 20, codigo_servico: '', contador_nome: 'Contabilidade Exemplo', contador_email: 'contador@exemplo.com', contador_whats: '(47) 99999-0000'};
+  let lid = 0; const LC = [], ARQS = {};
+  const cobrar = (arr, n) => {
+    for (let i = arr.length - 1; i >= 0; i--) { const l = arr[i]; if (l && l.negocio_id === n.id && l.auto && l.tipo === 'receber' && !l.pago_em) { arr.splice(i, 1); for (let j = arr.length - 1; j >= 0; j--) if (arr[j].origem_id === l.id) arr.splice(j, 1); } }
+    if (n.etapa !== 'ganho' || !(Number(n.valor) > 0)) return;
+    const tot = n.cobranca_parcelas || (n.plano === 'anual' ? 12 : n.plano === 'temporada' ? 6 : 4), ja = arr.filter(l => l.negocio_id === n.id && l.auto && l.tipo === 'receber'), pago0 = ja.reduce((a, l) => a + Number(l.valor), 0);
+    if (ja.length >= tot) return;
+    const e = new Date(n.etapa_em), ini = n.cobranca_inicio || isoDia(new Date(e.getFullYear(), e.getMonth() + 1, 10)), falta = Number(n.valor) - pago0, parc = Math.round(falta / (tot - ja.length) * 100) / 100;
+    for (let i = ja.length + 1; i <= tot; i++) {
+      const venc = somaMeses(ini, i - 1), v = i === tot ? Math.round((falta - parc * (tot - ja.length - 1)) * 100) / 100 : parc;
+      const r = {id: ++lid, criado_em: iso(Date.now()), tipo: 'receber', categoria: 'Cota de anúncio', descricao: `${n.marca} · parcela ${i} de ${tot}`, pessoa: n.marca, valor: v, vencimento: venc, pago_em: null, negocio_id: n.id, origem_id: null, parcela: i, parcelas: tot, auto: true, vendedor_id: null, cliente_pagou_em: null, nf_status: 'a_emitir', nf_numero: null, nf_em: null, comprovante: null, obs: CIRC_CURTO[n.circuito] || null};
+      arr.push(r);
+      if (n.dono_id) arr.push({...r, id: ++lid, tipo: 'pagar', categoria: 'Comissão', descricao: `Comissão · ${n.marca} · parcela ${i} de ${tot}`, pessoa: n.dono_nome, valor: Math.round(v * FD.comissao) / 100, origem_id: r.id, vendedor_id: n.dono_id, nf_status: null, obs: null});
+      arr.push({...r, id: ++lid, tipo: 'pagar', categoria: 'Repasse aos locais', descricao: `Repasse · ${n.marca} · parcela ${i} de ${tot}`, pessoa: 'Hotéis e restaurantes parceiros', valor: Math.round(v * FD.repasse) / 100, origem_id: r.id, nf_status: null, obs: null});
+    }
+  };
+  N.filter(n => n.etapa === 'ganho').forEach(n => cobrar(LC, n));
+  const hj = hojeISO(); let atrasou = false;
+  LC.filter(l => l.tipo === 'receber' && l.vencimento < hj).forEach(l => { if (!atrasou && l.vencimento >= isoDia(new Date(agora - 25 * dia))) { atrasou = true; return; } l.pago_em = l.vencimento; l.nf_status = 'emitida'; l.nf_numero = String(200 + l.id); l.nf_em = l.vencimento; l.comprovante = rnd() < .7 ? `${l.vencimento.slice(0, 7)}/${l.id}-pix.pdf` : null; LC.filter(x => x.origem_id === l.id).forEach(x => { x.cliente_pagou_em = l.vencimento; if (x.vencimento < isoDia(new Date(agora - 20 * dia))) x.pago_em = somaMeses(x.vencimento, 0); }); });
+  [['Plataforma das telas (adMooH)', 'adMooH, 21 telas', 819, 5], ['Energia e internet', 'Internet dos totens', 480, 10], ['Contador', 'Honorários do contador', 650, 15]].forEach(([cat, desc, v, d]) => {
+    for (let k = -2; k <= 1; k++) { const x = new Date(agora), venc = isoDia(new Date(x.getFullYear(), x.getMonth() + k, d)), pago = venc < hj ? venc : null;
+      LC.push({id: ++lid, criado_em: iso(agora), tipo: 'pagar', categoria: cat, descricao: desc, pessoa: null, valor: v, vencimento: venc, pago_em: pago, negocio_id: null, origem_id: null, parcela: null, parcelas: null, auto: false, vendedor_id: null, cliente_pagou_em: null, nf_status: null, nf_numero: null, nf_em: null, comprovante: pago && rnd() < .6 ? `${venc.slice(0, 7)}/${lid}-boleto.pdf` : null, obs: null}); }
+  });
   const T = {
     equipe: [{user_id: 'demo', nome: 'Você', email: 'voce@exemplo.com', papel: 'admin', whatsapp: null}, {user_id: 'v0', nome: 'Marina Costa', email: 'marina@exemplo.com'}, {user_id: 'v1', nome: 'Pedro Alves', email: 'pedro@exemplo.com'}, {user_id: 'v2', nome: 'Ana Souza', email: 'ana@exemplo.com'}],
-    negocios: N, atividades: AT, ajustes: [{chave: 'assinatura', valor: {id: 'autentique', nome: 'Autentique', url: 'https://painel.autentique.com.br/'}}],
+    negocios: N, atividades: AT, lancamentos: LC, ajustes: [{chave: 'assinatura', valor: {id: 'autentique', nome: 'Autentique', url: 'https://painel.autentique.com.br/'}}, {chave: 'financeiro', valor: FD}],
     acessos: [{email: 'voce@exemplo.com', nome: 'Você', papel: 'admin'}, {email: 'marina@exemplo.com', nome: 'Marina Costa', papel: 'gerente'}, {email: 'pedro@exemplo.com', nome: 'Pedro Alves', papel: 'vendedor'}, {email: 'ana@exemplo.com', nome: 'Ana Souza', papel: 'vendedor'}, {email: 'lucas@exemplo.com', nome: 'Lucas Prado', papel: 'vendedor'}],
     circuitos: Object.entries(CFD).map(([id, dados]) => ({id, dados})),
     textos: [{segmento: 'Restaurante e bar', ordem: 1, argumento: 'Turistas e moradores escolhem onde comer olhando ao redor. {marca} aparece no momento em que o público decide a próxima refeição.', ideias: 'Prato do dia em destaque\nCardápio pelo QR code', faixas: 'Sua próxima\nmesa está\naqui perto', frase: 'Cozinha da casa e ambiente acolhedor', impacto: 'que fome…', chamada: 'Veja o cardápio'}],
@@ -2043,15 +2245,19 @@ function demoClient() {
     maybeSingle() { return Promise.resolve({data: T.equipe[0], error: null}); },
     update(u) { st.op = 'upd'; st.u = u; return o; }, delete() { st.op = 'del'; return o; },
     upsert(r) { const k = 'chave' in r ? 'chave' : 'email'; T[t] = T[t].filter(x => x[k] !== r[k]).concat([{...r}]); return Promise.resolve({error: null}); },
-    insert(r) { const now = iso(Date.now()), row = {id: Math.max(0, ...T[t].map(x => Number(x.id) || 0)) + 1, criado_em: now, ...(NOVO[t] || {}), ...(t === 'negocios' ? {atualizado_em: now, etapa_em: now} : {}), ...r};
-      T[t].unshift(row); if (t === 'negocios') regAtv(row.id, 'criado', `Negócio criado em ${ETN[row.etapa]}.`);
-      const pr = Promise.resolve({data: {...row}, error: null}), ch = {select: () => ch, single: () => pr, then: (a, b) => pr.then(a, b)}; return ch; },
+    insert(r) { const now = iso(Date.now()), rows = (Array.isArray(r) ? r : [r]).map(x => { const row = {id: (t === 'lancamentos' ? ++lid : Math.max(0, ...T[t].map(y => Number(y.id) || 0)) + 1), criado_em: now, ...(NOVO[t] || {}), ...(t === 'negocios' ? {atualizado_em: now, etapa_em: now} : {}), ...x};
+        T[t].unshift(row); if (t === 'negocios') { regAtv(row.id, 'criado', `Negócio criado em ${ETN[row.etapa]}.`); cobrar(T.lancamentos, row); } return row; });
+      const pr = Promise.resolve({data: Array.isArray(r) ? rows.map(x => ({...x})) : {...rows[0]}, error: null}), ch = {select: () => ch, single: () => pr, then: (a, b) => pr.then(a, b)}; return ch; },
     then(res, rej) { const m = x => st.f.every(([k, v]) => x[k] === v);
-      if (st.op === 'upd') T[t].filter(m).forEach(x => { if (t === 'negocios') emular(x, st.u); Object.assign(x, st.u); });
+      if (st.op === 'upd') T[t].filter(m).forEach(x => { if (t === 'negocios') emular(x, st.u); Object.assign(x, st.u); if (t === 'negocios' && ['etapa', 'valor', 'plano', 'dono_id', 'cobranca_inicio', 'cobranca_parcelas'].some(k => k in st.u)) cobrar(T.lancamentos, x); if (t === 'lancamentos' && 'pago_em' in st.u) T.lancamentos.filter(y => y.origem_id === x.id).forEach(y => { y.cliente_pagou_em = st.u.pago_em; }); });
+      if (st.op === 'del' && t === 'negocios') T.negocios.filter(m).forEach(x => { x.etapa = 'perdido'; cobrar(T.lancamentos, x); });
       if (st.op === 'del') T[t] = T[t].filter(x => !m(x));
       return Promise.resolve({data: st.op === 'sel' ? T[t].map(x => ({...x})) : null, error: null}).then(res, rej); } };
     return o; };
   return {from: q,
+    storage: {from: () => ({upload: (p, f) => { ARQS[p] = f; return Promise.resolve({data: {path: p}, error: null}); },
+      createSignedUrl: p => Promise.resolve({data: {signedUrl: URL.createObjectURL(ARQS[p] || new Blob(['Comprovante de demonstração'], {type: 'text/plain'}))}, error: null}),
+      download: p => Promise.resolve({data: ARQS[p] || new Blob(['Comprovante de demonstração'], {type: 'text/plain'}), error: null})})},
     rpc: n => Promise.resolve({data: n === 'ocupacao' ? T.propostas.filter(p => p.status === 'fechada').map(p => ({circuito: p.circuito, marca: p.marca, plano: p.plano, fechada_em: p.status_em || p.criado_em})) : null, error: null}),
     auth: {signOut: () => Promise.resolve({}), getSession: () => Promise.resolve({data: {session: null}}), onAuthStateChange() {}}};
 }
@@ -2330,7 +2536,7 @@ $('dCirc').addEventListener('change', () => desenharPainel(false));
 })();
 
 /* ---------- login ---------- */
-function sairTela(t) { document.body.classList.add('deslogado'); document.body.classList.remove('adm', 'vt', 'carregando'); ['drw', 'dGanho', 'dPerdido'].forEach(k => { if ($(k).open) $(k).close(); }); eu = null; uid = null; HIST = []; OCUP = []; DADOS_EM = 0; NEG = []; NEG_EM = 0; NEG_VINC = null; EQ = []; banner(); document.title = 'Entrar · SkyNEO Equipe'; if (t != null) $('lmsg').textContent = t; }
+function sairTela(t) { document.body.classList.add('deslogado'); document.body.classList.remove('adm', 'vt', 'carregando'); ['drw', 'dGanho', 'dPerdido', 'dEtapas', 'dLanc', 'dNota', 'dPacote'].forEach(k => { if ($(k).open) $(k).close(); }); eu = null; uid = null; HIST = []; OCUP = []; DADOS_EM = 0; NEG = []; NEG_EM = 0; NEG_VINC = null; EQ = []; banner(); LANC = []; LANC_EM = 0; FIN = {}; FIN_ON = null; aplicarEtapas(null); document.title = 'Entrar · SkyNEO Equipe'; if (t != null) $('lmsg').textContent = t; }
 async function entrar(session) {
   uid = session.user.id;
   const {data: row, error} = await sb.from('equipe').select('nome, papel, whatsapp, email').eq('user_id', uid).maybeSingle();
@@ -2348,7 +2554,7 @@ async function entrar(session) {
   if (!DEMO && !$('vendedor').value) $('vendedor').value = eu.nome || '';
   if (eu.whatsapp && !$('whats').value) $('whats').value = eu.whatsapp;
   makeQR(); thumbs(); render(); showTab();
-  carregarCRM();
+  carregarCRM().then(() => carregarFin());
 }
 function iniciarAuth() {
   if (DEMO) { sb = demoClient(); document.body.classList.add('demo'); $('demoBar').hidden = false; entrar({user: {id: 'demo'}}); return; }
@@ -2448,14 +2654,26 @@ $('capBtn').addEventListener('click', async () => {
 });
 
 /* ---------- negócios: CRM em quadro, ligado às propostas e à assinatura de contratos ---------- */
-const ETAPAS = [
-  {k: 'lead', t: 'Lead', c: 'Lead', p: .1, vazio: 'Toque em + para pôr aqui uma marca a abordar.'},
-  {k: 'contato', t: 'Contato feito', c: 'Contato', p: .2, vazio: 'Marcas com quem já houve conversa.'},
-  {k: 'proposta', t: 'Proposta enviada', c: 'Proposta', p: .4, vazio: 'Cada PDF baixado em Propostas entra aqui sozinho.'},
-  {k: 'negociacao', t: 'Negociação', c: 'Negociação', p: .6, vazio: 'Arraste para cá quando a marca responder.'},
-  {k: 'contrato', t: 'Contrato para assinar', c: 'Contrato', p: .9, vazio: 'Contratos enviados para assinatura.'}];
-const ETN = {lead: 'Lead', contato: 'Contato feito', proposta: 'Proposta enviada', negociacao: 'Negociação', contrato: 'Contrato para assinar', ganho: 'Ganho', perdido: 'Perdido'};
-const ORD = Object.fromEntries(ETAPAS.map((e, i) => [e.k, i]));
+// As etapas vêm do banco (ajustes, chave "etapas") e o admin muda pelo botão "Etapas do funil".
+// A função (papel) de uma etapa liga o quadro ao resto: proposta (onde cai cada PDF), negociação e contrato.
+const ETAPAS_PADRAO = [
+  {k: 'lead', t: 'Lead', c: 'Lead', p: 10},
+  {k: 'contato', t: 'Contato feito', c: 'Contato', p: 20},
+  {k: 'proposta', t: 'Proposta enviada', c: 'Proposta', p: 40, papel: 'proposta'},
+  {k: 'negociacao', t: 'Negociação', c: 'Negociação', p: 60, papel: 'negociacao'},
+  {k: 'contrato', t: 'Contrato para assinar', c: 'Contrato', p: 90, papel: 'contrato'}];
+const VAZIOS = {lead: 'Toque em + para pôr aqui uma marca a abordar.', contato: 'Marcas com quem já houve conversa.', proposta: 'Cada PDF baixado em Propostas entra aqui sozinho.', negociacao: 'Arraste para cá quando a marca responder.', contrato: 'Contratos enviados para assinatura.'};
+let ETAPAS = [], ETN = {}, ORD = {};
+function aplicarEtapas(lista) {
+  const L = Array.isArray(lista) && lista.length ? lista.filter(e => e && /^[a-z0-9_]{1,40}$/.test(e.k) && String(e.t || '').trim()) : ETAPAS_PADRAO;
+  ETAPAS = (L.length ? L : ETAPAS_PADRAO).map(e => ({k: e.k, t: String(e.t).trim(), c: String(e.c || e.t).trim(), p: Math.max(0, Math.min(100, Number(e.p) || 0)) / 100, papel: e.papel || ''}));
+  ETN = Object.fromEntries([...ETAPAS.map(e => [e.k, e.t]), ['ganho', 'Ganho'], ['perdido', 'Perdido']]);
+  ORD = Object.fromEntries(ETAPAS.map((e, i) => [e.k, i]));
+}
+aplicarEtapas(null);
+const papel = r => (ETAPAS.find(e => e.papel === r) || {}).k || null;
+const ordem = k => ORD[k] ?? -1;
+const vazioDe = e => VAZIOS[e.k] || VAZIOS[e.papel] || 'Arraste um cartão para cá.';
 const ORIGENS = ['Indicação', 'Instagram', 'Site ou WhatsApp', 'Evento ou feira', 'Prospecção ativa', 'Hotel ou restaurante parceiro', 'Outra'];
 const MOTIVOS = ['Preço', 'Sem verba agora', 'Escolheu outra mídia', 'Parou de responder', 'Fora do perfil do circuito', 'Outro'];
 const ASSIN = {
@@ -2466,7 +2684,7 @@ const ASSIN = {
   govbr: {nome: 'Assinador gov.br', url: 'https://assinador.iti.br/'}};
 const CST = {enviado: ['Aguardando assinatura', 'warn'], assinado: ['Contrato assinado', 'ok'], recusado: ['Contrato recusado', 'bad']};
 const CIRC_CURTO = {h: 'Hotéis', r: 'Restaurantes', c: 'Jornada completa'};
-const CAMPOS_NEG = 'id, criado_em, atualizado_em, etapa_em, dono_id, dono_nome, marca, contato, telefone, email, segmento, origem, circuito, etapa, valor, plano, proposta_id, contrato_url, contrato_status, contrato_em, proximo_passo, proximo_em, motivo_perda';
+const CAMPOS_NEG = 'id, criado_em, atualizado_em, etapa_em, dono_id, dono_nome, marca, contato, telefone, email, documento, segmento, origem, circuito, etapa, valor, plano, proposta_id, contrato_url, contrato_status, contrato_em, proximo_passo, proximo_em, motivo_perda';
 let NEG = [], NEG_EM = 0, CRM_OFF = false, NEGF = {q: '', dono: '', c: '', vis: 'aberto'}, AJ = {assinatura: {id: 'autentique', ...ASSIN.autentique}};
 let NEG_VINC = null, EQ = [], DRW = null, sujo = false, suprimirClique = false, GN = null, GOPS = [], PN = null, delT = 0;
 
@@ -2482,8 +2700,8 @@ const somaDias = k => { const d = new Date(); d.setDate(d.getDate() + k); return
 const diaCurto = s => dataCurta(String(s).slice(0, 10) + 'T12:00:00');
 const dataBR = s => new Date(s).toLocaleDateString('pt-BR');
 const urlOk = u => /^https:\/\/\S+$/i.test(String(u || '').trim());
-const crmFaltando = e => !!e && (['42P01', 'PGRST205', 'PGRST204', 'PGRST200'].includes(e.code) || /does not exist|schema cache|could not find/i.test(e.message || ''));
-const erroNeg = e => crmFaltando(e) ? 'O CRM ainda não foi ativado no banco. Peça a um admin.' : (e && (e.code === '42501' || /row-level security|permission/i.test(e.message || ''))) ? 'Sem permissão para mudar este negócio.' : 'Não deu para salvar agora. Tente de novo.';
+const crmFaltando = e => !!e && (['42P01', '42703', 'PGRST205', 'PGRST204', 'PGRST200'].includes(e.code) || /does not exist|schema cache|could not find/i.test(e.message || ''));
+const erroNeg = e => crmFaltando(e) ? 'O CRM ainda não foi ativado no banco. Peça a um admin.' : e && e.code === '23514' ? 'O banco precisa de uma atualização para isso: um admin roda de novo o código da aba Negócios.' : (e && (e.code === '42501' || /row-level security|permission/i.test(e.message || ''))) ? 'Sem permissão para mudar este negócio.' : 'Não deu para salvar agora. Tente de novo.';
 const nomeAss = () => (AJ.assinatura && AJ.assinatura.nome) || 'Autentique';
 function foneWa(t) { const raw = String(t || '').trim(); let d = raw.replace(/\D/g, ''); if (!d) return ''; if (!raw.startsWith('+') && d.length <= 11) d = '55' + d.replace(/^0+/, ''); return d; }
 const waLink = (tel, txt) => { const f = foneWa(tel); return `https://wa.me/${f}${txt ? '?text=' + encodeURIComponent(txt) : ''}`; };
@@ -2500,7 +2718,7 @@ async function carregarCRM(forcar) {
     carregarDados()]);
   if (a.error) { CRM_OFF = crmFaltando(a.error); NEG = []; if (tab === 'n') mostrarCRM(a.error); return false; }
   CRM_OFF = false; NEG = a.data || []; NEG_EM = Date.now();
-  (b.data || []).forEach(x => { if (x.chave === 'assinatura' && x.valor && urlOk(x.valor.url)) AJ.assinatura = x.valor; });
+  (b.data || []).forEach(x => { if (x.chave === 'assinatura' && x.valor && urlOk(x.valor.url)) AJ.assinatura = x.valor; if (x.chave === 'etapas' && x.valor && Array.isArray(x.valor.lista)) aplicarEtapas(x.valor.lista); });
   if (eu && eu.papel === 'admin' && !EQ.length) { const q = await sb.from('equipe').select('user_id, nome'); EQ = (q.data || []).filter(x => x.user_id && x.nome); }
   contarAtrasados(); opcoesDono();
   if (tab === 'n') mostrarCRM();
@@ -2529,13 +2747,13 @@ function filtrarNeg() {
 /* ---------- quadro ---------- */
 function mostrarCRM(err) {
   const on = !CRM_OFF && !err;
-  $('crmOff').hidden = on; $('crmOn').hidden = !on; $('kNovo').hidden = !on; $('kCsv').hidden = !on;
+  $('crmOff').hidden = on; $('crmOn').hidden = !on; $('kNovo').hidden = !on; $('kCsv').hidden = !on; $('kEtapas').hidden = !on;
   if (!on) {
     const adm = eu && eu.papel === 'admin';
-    $('crmNote').textContent = CRM_OFF ? 'O CRM ainda não foi ativado no banco da equipe.' : 'Não deu para carregar os negócios agora. Tente de novo.';
+    $('crmNote').textContent = CRM_OFF ? 'O CRM ainda não foi ativado (ou precisa de uma atualização) no banco da equipe.' : 'Não deu para carregar os negócios agora. Tente de novo.';
     $('crmOff').hidden = !CRM_OFF;
     $('crmPassos').hidden = !adm; $('crmAcoes').hidden = !adm;
-    $('crmOffSub').textContent = adm ? 'O quadro de negócios usa três tabelas novas no banco da equipe. Um admin ativa uma vez, em um minuto.' : 'O quadro de negócios ainda não foi ligado no banco da equipe. Peça à Eliane para ativar: leva um minuto.';
+    $('crmOffSub').textContent = adm ? 'O CRM e o financeiro usam tabelas novas no banco da equipe. Um admin ativa uma vez, em um minuto. Se o CRM já estava ativo, rode o código de novo para atualizar: nada se perde.' : 'O quadro de negócios ainda não foi ligado (ou atualizado) no banco da equipe. Peça à Eliane: leva um minuto.';
     return;
   }
   $('crmNote').textContent = (vePorTodos() ? 'Os negócios da equipe inteira.' : 'Os seus negócios.') + ' Arraste os cartões entre as etapas.';
@@ -2549,12 +2767,12 @@ function mostrarCRM(err) {
 function resumoNeg(L) {
   const A = L.filter(abertoN), m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
   const tot = A.reduce((a, n) => a + valorNeg(n), 0), pond = A.reduce((a, n) => a + valorNeg(n) * (ETAPAS[ORD[n.etapa]] || ETAPAS[0]).p, 0);
-  const ass = A.filter(n => n.etapa === 'contrato' && n.contrato_status !== 'assinado').length;
+  const ass = A.filter(n => n.etapa === papel('contrato') && n.contrato_status !== 'assinado').length;
   const G = L.filter(n => n.etapa === 'ganho' && new Date(n.etapa_em) >= m0), gv = G.reduce((a, n) => a + valorNeg(n), 0);
   $('kst').innerHTML = [
     ['Em aberto', brl(tot), plural(A.length, 'negócio', 'negócios')],
-    ['Previsão ponderada', brl(pond), '<span title="Lead 10%, Contato 20%, Proposta 40%, Negociação 60%, Contrato 90%">pela chance de cada etapa</span>'],
-    ['Contratos para assinar', ass.toLocaleString('pt-BR'), ass ? 'na etapa Contrato' : 'nenhum esperando'],
+    ['Previsão ponderada', brl(pond), `<span title="${esc(ETAPAS.map(e => `${e.t} ${Math.round(e.p * 100)}%`).join(', '))}">pela chance de cada etapa</span>`],
+    ['Contratos para assinar', ass.toLocaleString('pt-BR'), ass ? `na etapa ${ETN[papel('contrato')]}` : 'nenhum esperando'],
     ['Ganho neste mês', brl(gv), plural(G.length, 'negócio', 'negócios')]
   ].map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
 }
@@ -2568,7 +2786,7 @@ function passoNeg(n) {
 function chipCtr(n) {
   const s = CST[n.contrato_status];
   if (s) return `<span class="cst ${s[1]}">${ic('pen')}${s[0]}</span>`;
-  return n.etapa === 'contrato' ? `<span class="cst">${ic('pen')}Contrato ainda não enviado</span>` : '';
+  return n.etapa === papel('contrato') ? `<span class="cst">${ic('pen')}Contrato ainda não enviado</span>` : '';
 }
 function cartao(n) {
   const d = diasDesde(n.etapa_em || n.criado_em), v = valorNeg(n);
@@ -2580,15 +2798,15 @@ function cartao(n) {
 }
 function desenharQuadro(L) {
   const by = Object.fromEntries(ETAPAS.map(e => [e.k, []]));
-  L.forEach(n => (by[n.etapa] || by.lead).push(n));
+  L.forEach(n => (by[n.etapa] || by[ETAPAS[0].k]).push(n));
   const ordem = (a, b) => (a.proximo_em || '9999').localeCompare(b.proximo_em || '9999') || String(a.etapa_em).localeCompare(String(b.etapa_em));
   $('kb').innerHTML = ETAPAS.map((e, i) => {
     const C = by[e.k].sort(ordem), tot = C.reduce((a, n) => a + valorNeg(n), 0);
     return `<section class="kcol" data-etapa="${e.k}" aria-label="${esc(e.t)}, ${plural(C.length, 'negócio', 'negócios')}">
       <header class="kh"><div class="kh-t"><h2>${esc(e.t)}</h2><button type="button" class="kadd" data-novo="${e.k}" aria-label="Novo negócio em ${esc(e.t)}" title="Novo negócio nesta etapa">${ic('plus')}</button></div>
       <p><b>${brl(tot)}</b> · ${plural(C.length, 'negócio', 'negócios')}</p>
-      <div class="kprog" aria-hidden="true">${ETAPAS.map((_, j) => `<i${j <= i ? ' class="on"' : ''}></i>`).join('')}</div></header>
-      <div class="kcards">${C.map(cartao).join('') || `<p class="kempty">${e.vazio}</p>`}</div></section>`;
+      <div class="kprog" aria-hidden="true" style="grid-template-columns:repeat(${ETAPAS.length},minmax(0,1fr))">${ETAPAS.map((_, j) => `<i${j <= i ? ' class="on"' : ''}></i>`).join('')}</div></header>
+      <div class="kcards">${C.map(cartao).join('') || `<p class="kempty">${esc(vazioDe(e))}</p>`}</div></section>`;
   }).join('');
 }
 function desenharListaNeg(L) {
@@ -2607,12 +2825,14 @@ $('kCirc').addEventListener('change', e => { NEGF.c = e.target.value; mostrarCRM
 $('kDono').addEventListener('change', e => { NEGF.dono = e.target.value; mostrarCRM(); });
 $('kVis').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; NEGF.vis = b.dataset.v; mostrarCRM(); const f = $('kVis').querySelector('[aria-pressed=true]'); if (f) f.focus(); });
 $('kbList').addEventListener('click', e => { const b = e.target.closest('button[data-abrir-neg]'); if (b) abrirNeg(b.dataset.abrirNeg); });
-$('kNovo').addEventListener('click', () => abrirNeg(null, 'lead'));
-$('crmSql').addEventListener('click', async () => {
-  try { const r = await fetch('/supabase/04-crm.sql', {cache: 'no-store'}); if (!r.ok) throw 0; const t = await r.text();
-    avisar(await copiarTexto(t) ? 'Código copiado. Cole no SQL Editor do Supabase e clique em Run.' : 'Não deu para copiar. Abra skyneomidia.com.br/supabase/04-crm.sql e copie de lá.'); }
-  catch (e) { avisar('Não deu para buscar o código agora. Tente de novo.'); }
-});
+$('kNovo').addEventListener('click', () => abrirNeg(null, ETAPAS[0].k));
+// O código da ativação junta o CRM (04) e o financeiro (05): uma colagem só no SQL Editor. Pode rodar de novo.
+async function copiarSQL() {
+  try {
+    const t = (await Promise.all(['04-crm.sql', '05-financeiro.sql'].map(async f => { const r = await fetch('/supabase/' + f, {cache: 'no-store'}); if (!r.ok) throw 0; return r.text(); }))).join('\n\n');
+    avisar(await copiarTexto(t) ? 'Código do CRM e do financeiro copiado. Cole no SQL Editor do Supabase e clique em Run.' : 'Não deu para copiar. Abra skyneomidia.com.br/supabase/04-crm.sql e 05-financeiro.sql e copie de lá.');
+  } catch (e) { avisar('Não deu para buscar o código agora. Tente de novo.'); }
+}
 $('kCsv').addEventListener('click', async () => {
   const L = filtrarNeg(); if (!L.length) { avisar('Não há negócios para exportar.'); return; }
   const cel = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
@@ -2682,7 +2902,7 @@ async function salvarCampos(n, upd) {
   const antes = {...n}, agora = new Date().toISOString();
   const {error} = await sb.from('negocios').update(upd).eq('id', n.id);
   if (error) { avisar(erroNeg(error)); return false; }
-  Object.assign(n, upd, {atualizado_em: agora});
+  Object.assign(n, upd, {atualizado_em: agora}); LANC_EM = 0;
   if ('etapa' in upd && upd.etapa !== antes.etapa) n.etapa_em = agora;
   if ('contrato_status' in upd && upd.contrato_status !== antes.contrato_status) n.contrato_em = agora;
   contarAtrasados();
@@ -2699,15 +2919,17 @@ async function moverEtapa(n, etapa) {
   if (!await salvarCampos(n, {...extra, etapa, motivo_perda: null})) return;
   avisar(`${n.marca}: ${ETN[etapa]}.`);
   await syncProposta(n);
-  if (etapa === 'contrato' && !n.contrato_url && !(DRW && DRW.id === n.id)) abrirNeg(n.id, null, 'drwCtr');
+  if (etapa === papel('contrato') && !n.contrato_url && !(DRW && DRW.id === n.id)) abrirNeg(n.id, null, 'drwCtr');
 }
+// Da etapa com a função Negociação (ou Contrato) em diante, a proposta ligada está em negociação.
+const emNegociacao = n => { const k = papel('negociacao') || papel('contrato'); return abertoN(n) && !!k && ordem(n.etapa) >= ordem(k); };
 // O negócio manda na proposta ligada: negociação, ganho e perda aparecem também no Histórico e no Painel.
 async function syncProposta(n) {
   const p = propDe(n); if (!p || !podeMudar(p)) return;
   let up = null;
   if (n.etapa === 'ganho') { const pl = n.plano || 'alta', v = n.valor != null ? Number(n.valor) : valorPlano(p, pl); if (p.status !== 'fechada' || p.plano !== pl || Number(p.valor) !== v) up = {status: 'fechada', plano: pl, valor: v}; }
   else if (n.etapa === 'perdido') { if (p.status !== 'perdida') up = {status: 'perdida', plano: null, valor: null}; }
-  else if (['negociacao', 'contrato'].includes(n.etapa)) { if (p.status !== 'negociacao') up = {status: 'negociacao', plano: null, valor: null}; }
+  else if (emNegociacao(n)) { if (p.status !== 'negociacao') up = {status: 'negociacao', plano: null, valor: null}; }
   else if (['fechada', 'perdida'].includes(p.status)) up = {status: 'enviada', plano: null, valor: null};
   if (!up) return;
   up.status_em = new Date().toISOString();
@@ -2719,7 +2941,7 @@ async function syncNegDaProposta(p) {
   if (CRM_OFF || !NEG_EM) return;
   for (const n of NEG.filter(x => String(x.proposta_id) === String(p.id) && podeEditarNeg(x))) {
     const st = p.status || 'enviada';
-    const et = st === 'fechada' ? 'ganho' : st === 'perdida' ? 'perdido' : st === 'negociacao' ? (abertoN(n) && ORD[n.etapa] >= ORD.negociacao ? n.etapa : 'negociacao') : (abertoN(n) ? n.etapa : 'proposta');
+    const kn = papel('negociacao') || papel('contrato'), et = st === 'fechada' ? 'ganho' : st === 'perdida' ? 'perdido' : st === 'negociacao' ? (emNegociacao(n) || !kn ? (abertoN(n) ? n.etapa : kn || ETAPAS[0].k) : kn) : (abertoN(n) ? n.etapa : papel('proposta') || ETAPAS[0].k);
     const up = {etapa: et}; if (et === 'ganho') { up.plano = p.plano; up.valor = p.valor; } else if (!abertoN(n)) { up.motivo_perda = null; }
     if (et !== n.etapa || (et === 'ganho' && (n.plano !== p.plano || Number(n.valor) !== Number(p.valor)))) await salvarCampos(n, up);
   }
@@ -2730,7 +2952,7 @@ function abrirNeg(id, etapa, foco) {
   if (!eu) return;
   const n = id != null ? NEG.find(x => String(x.id) === String(id)) : null;
   if (id != null && !n) return;
-  DRW = n || {id: null, etapa: ETN[etapa] && !['ganho', 'perdido'].includes(etapa) ? etapa : 'lead', dono_id: uid, dono_nome: eu.nome || eu.email};
+  DRW = n || {id: null, etapa: ORD[etapa] != null ? etapa : ETAPAS[0].k, dono_id: uid, dono_nome: eu.nome || eu.email};
   preencherDrw(DRW);
   const d = $('drw'); if (!d.open) d.showModal();
   d.querySelector('.drb').scrollTop = 0;
@@ -2751,7 +2973,7 @@ function preencherDrw(n) {
     : `<div class="res ${n.etapa}">${ic(n.etapa === 'ganho' ? 'check' : 'x')}<span>${n.etapa === 'ganho' ? `Ganho em ${esc(dataBR(n.etapa_em))}${n.plano ? `, plano ${PLANO[n.plano]}` : ''}` : `Perdido em ${esc(dataBR(n.etapa_em))}${n.motivo_perda ? `. ${esc(n.motivo_perda)}` : ''}`}</span>${ed ? '<button class="lk" type="button" data-res="reabrir">Reabrir</button>' : ''}</div>`;
   const set = (id, val) => { $(id).value = val ?? ''; };
   set('nMarca', n.marca); set('nValor', n.valor != null && n.valor !== '' ? Math.round(Number(n.valor)) : ''); set('nPlano', n.plano); set('nCirc', n.circuito);
-  set('nPasso', n.proximo_passo); set('nPassoEm', n.proximo_em); set('nContato', n.contato); set('nTel', n.telefone); set('nEmail', n.email); set('nUrl', n.contrato_url); set('nCst', n.contrato_status);
+  set('nPasso', n.proximo_passo); set('nPassoEm', n.proximo_em); set('nContato', n.contato); set('nTel', n.telefone); set('nEmail', n.email); set('nDoc', n.documento); set('nUrl', n.contrato_url); set('nCst', n.contrato_status);
   const segs = TEXTOS.map(t => t.segmento); if (n.segmento && !segs.includes(n.segmento)) segs.push(n.segmento);
   $('nSeg').innerHTML = '<option value="">Escolha…</option>' + segs.map(s => `<option${s === n.segmento ? ' selected' : ''}>${esc(s)}</option>`).join('');
   const ors = ORIGENS.includes(n.origem) || !n.origem ? ORIGENS : [...ORIGENS, n.origem];
@@ -2795,14 +3017,14 @@ function dadosContrato(n) {
   const p = propDe(n), r = (p && p.resumo) || {}, pl = n.plano;
   const parc = pl === 'anual' ? r.anual : pl === 'temporada' ? r.semestral : pl === 'alta' ? r.alta : '';
   const op = [r.alta && `Alta Temporada ${r.alta}`, r.semestral && `Semestral ${r.semestral}`, r.anual && `Anual ${r.anual}`].filter(Boolean).join(' · ');
-  return [`Contratante: ${n.marca}`, n.contato && `Responsável na marca: ${n.contato}`, (n.telefone || n.email) && `Contato: ${[n.telefone, n.email].filter(Boolean).join(' · ')}`,
+  return [`Contratante: ${n.marca}`, n.documento && `CNPJ ou CPF: ${n.documento}`, n.contato && `Responsável na marca: ${n.contato}`, (n.telefone || n.email) && `Contato: ${[n.telefone, n.email].filter(Boolean).join(' · ')}`,
     `Mídia: SkyNEO, ${NOMEC[n.circuito] || 'circuito a definir'}`,
     pl ? `Plano: ${PLANO[pl]}${parc ? ` (${parc})` : ''}` : `Plano: a definir${op ? ` (opções da proposta: ${op})` : ''}`,
     valorNeg(n) ? `Valor total: ${brl(valorNeg(n))}` : '', p && `Proposta de referência: ${dataBR(p.criado_em)}`, n.dono_nome && `Vendedor SkyNEO: ${n.dono_nome}`].filter(Boolean).join('\n');
 }
 function camposDrw() {
   const v = id => $(id).value.trim(), nv = $('nValor').value === '' ? null : Math.max(0, Number($('nValor').value));
-  const o = {marca: v('nMarca'), contato: v('nContato') || null, telefone: v('nTel') || null, email: v('nEmail') || null, segmento: v('nSeg') || null, origem: v('nOrig') || null, circuito: v('nCirc') || null,
+  const o = {marca: v('nMarca'), contato: v('nContato') || null, telefone: v('nTel') || null, email: v('nEmail') || null, documento: v('nDoc') || null, segmento: v('nSeg') || null, origem: v('nOrig') || null, circuito: v('nCirc') || null,
     valor: isFinite(nv) ? nv : null, plano: v('nPlano') || null, proximo_passo: v('nPasso') || null, proximo_em: v('nPassoEm') || null, contrato_url: v('nUrl') || null, contrato_status: v('nCst') || null};
   if (eu.papel === 'admin' && !$('nDonoL').hidden && $('nDono').value) { o.dono_id = $('nDono').value; const x = EQ.find(y => y.user_id === o.dono_id); o.dono_nome = x ? x.nome : DRW.dono_nome; }
   return o;
@@ -2819,7 +3041,7 @@ async function salvarDrw(extra = {}) {
   if (ruim) { $('drwMsg').textContent = ruim[1]; $(ruim[0]).focus(); return false; }
   const b = $('drwSalvar'); b.disabled = true;
   if (!DRW.id) {
-    const row = {...o, etapa: DRW.etapa || 'lead', dono_id: o.dono_id || uid, dono_nome: o.dono_nome || eu.nome || eu.email};
+    const row = {...o, etapa: DRW.etapa || ETAPAS[0].k, dono_id: o.dono_id || uid, dono_nome: o.dono_nome || eu.nome || eu.email};
     const {data, error} = await sb.from('negocios').insert(row).select(CAMPOS_NEG).single();
     b.disabled = false;
     if (error) { $('drwMsg').textContent = erroNeg(error); return false; }
@@ -2857,7 +3079,7 @@ $('drwEtp').addEventListener('click', async e => {
 });
 $('drwRes').addEventListener('click', e => {
   const b = e.target.closest('[data-res]'); if (!b || !DRW || !DRW.id) return;
-  if (b.dataset.res === 'ganho') abrirGanho(DRW); else if (b.dataset.res === 'perdido') abrirPerdido(DRW); else moverEtapa(DRW, 'negociacao');
+  if (b.dataset.res === 'ganho') abrirGanho(DRW); else if (b.dataset.res === 'perdido') abrirPerdido(DRW); else moverEtapa(DRW, papel('negociacao') || ETAPAS[ETAPAS.length - 1].k);
 });
 $('drwDel').addEventListener('click', async () => {
   if (!DRW || !DRW.id) return; const b = $('drwDel');
@@ -2884,7 +3106,7 @@ $('nPropBox').addEventListener('click', async e => {
 });
 $('nPropBox').addEventListener('change', async e => {
   const s = e.target.closest('select[data-ligar]'); if (!s || !s.value || !DRW) return;
-  const n = DRW, up = {proposta_id: Number(s.value)}; if (abertoN(n) && ORD[n.etapa] < ORD.proposta) up.etapa = 'proposta';
+  const n = DRW, up = {proposta_id: Number(s.value)}, kp = papel('proposta'); if (kp && abertoN(n) && ordem(n.etapa) < ordem(kp)) up.etapa = kp;
   const p = HIST.find(x => String(x.id) === s.value); if (p && !n.circuito) up.circuito = p.circuito;
   if (await salvarCampos(n, up)) { avisar(`Proposta ligada a ${n.marca}.`); syncProposta(n); }
 });
@@ -2915,12 +3137,12 @@ async function ligarAoCRM(pid, d) {
   let n = NEG_VINC != null ? NEG.find(x => String(x.id) === String(NEG_VINC) && norm(x.marca) === m && podeEditarNeg(x)) : null;
   if (!n) n = NEG.find(x => abertoN(x) && norm(x.marca) === m && x.dono_id === uid) || NEG.find(x => abertoN(x) && norm(x.marca) === m && podeEditarNeg(x));
   if (n) {
-    const up = {proposta_id: pid}; if (abertoN(n) && ORD[n.etapa] < ORD.proposta) up.etapa = 'proposta';
+    const up = {proposta_id: pid}, kp = papel('proposta'); if (kp && abertoN(n) && ordem(n.etapa) < ordem(kp)) up.etapa = kp;
     if (!n.circuito || n.circuito !== circ) up.circuito = circ; if (!n.segmento && d.segmento) up.segmento = d.segmento;
     if (!await salvarCampos(n, up)) return '';
     await syncProposta(n); NEG_VINC = n.id; banner(); return n.marca;
   }
-  const row = {marca: d.marca.slice(0, 120), segmento: d.segmento || null, circuito: circ, etapa: 'proposta', proposta_id: pid, dono_id: uid, dono_nome: eu.nome || eu.email, proximo_passo: 'Confirmar se a proposta chegou', proximo_em: somaDias(2)};
+  const row = {marca: d.marca.slice(0, 120), segmento: d.segmento || null, circuito: circ, etapa: papel('proposta') || ETAPAS[0].k, proposta_id: pid, dono_id: uid, dono_nome: eu.nome || eu.email, proximo_passo: 'Confirmar se a proposta chegou', proximo_em: somaDias(2)};
   const {data, error} = await sb.from('negocios').insert(row).select(CAMPOS_NEG).single();
   if (error) return '';
   NEG.unshift(data); contarAtrasados(); NEG_VINC = data.id; banner(); return data.marca + ' (novo)';
@@ -2932,7 +3154,7 @@ async function salvarContrato() {
   if (u && !urlOk(u)) { $('drwMsg').textContent = 'O link do documento precisa começar com https://'; return; }
   if (u && !$('nCst').value) $('nCst').value = 'enviado';
   const s = $('nCst').value, extra = {}, eraAberto = abertoN(DRW), n = DRW;
-  if (s && s !== 'recusado' && eraAberto && ORD[n.etapa] < ORD.contrato) extra.etapa = 'contrato';
+  const kc = papel('contrato'); if (kc && s && s !== 'recusado' && eraAberto && ordem(n.etapa) < ordem(kc)) extra.etapa = kc;
   if (!await salvarDrw(extra)) return;
   if (extra.etapa) syncProposta(n);
   if (s === 'assinado' && eraAberto) abrirGanho(n, `Contrato de ${n.marca} assinado. Confirme o plano para marcar o negócio como ganho e ocupar a cota no circuito.`);
@@ -2948,28 +3170,31 @@ function abrirGanho(n, aviso) {
   GN = n; const p = propDe(n);
   $('dGS').textContent = aviso || `${n.marca}: escolha o plano que a marca fechou.`;
   $('gCirc').value = n.circuito || (p && p.circuito) || 'h';
+  $('gCob').hidden = !FIN_ON; $('gCobNota').hidden = !FIN_ON;
+  $('gIni').value = n.cobranca_inicio || (d => isoDia(new Date(d.getFullYear(), d.getMonth() + 1, 10)))(new Date());
   desenharPlanos(n.plano || 'alta', true);
   $('dGanho').showModal();
 }
 function desenharPlanos(sel, comValor) {
   const n = GN, p = propDe(n), base = p || {circuito: $('gCirc').value, dados: null}, cf = pacoteDe(base);
   const ops = [['alta', 'Alta Temporada', 'tempN', 'tempMes', 4], ['temporada', 'Semestral', 'extN', 'extMes', 6], ['anual', 'Anual', 'anualN', 'anualMes', 12]]
-    .map(([k, t, kn, km, d]) => ({k, t, v: valorPlano(base, k), det: `${Math.max(1, int(cf[kn], d))}x ${brl(int(cf[km], 0))}`}));
+    .map(([k, t, kn, km, d]) => ({k, t, v: valorPlano(base, k), x: Math.max(1, int(cf[kn], d)), det: `${Math.max(1, int(cf[kn], d))}x ${brl(int(cf[km], 0))}`}));
   GOPS = ops;
   $('gPlanos').innerHTML = `<legend>Plano fechado${p ? ', pelos pacotes da proposta' : ', pelos pacotes do circuito'}</legend>` + ops.map(o => `<label><input type="radio" name="gPl" value="${o.k}"${o.k === sel ? ' checked' : ''}><b>${o.t}</b><small>${o.v ? `${esc(o.det)}<br>total ${brl(o.v)}` : 'sem valor no pacote'}</small></label>`).join('');
-  if (comValor) { const o = ops.find(x => x.k === sel); $('gValor').value = n.valor != null && n.plano === sel ? Math.round(Number(n.valor)) : o && o.v ? Math.round(o.v) : ''; }
+  if (comValor) { const o = ops.find(x => x.k === sel); $('gValor').value = n.valor != null && n.plano === sel ? Math.round(Number(n.valor)) : o && o.v ? Math.round(o.v) : ''; $('gParc').value = n.cobranca_parcelas && n.plano === sel ? n.cobranca_parcelas : o ? o.x : 4; }
 }
-$('gPlanos').addEventListener('change', e => { if (e.target.name !== 'gPl') return; const o = GOPS.find(x => x.k === e.target.value), n = GN; $('gValor').value = n && n.valor != null && n.plano === e.target.value ? Math.round(Number(n.valor)) : o && o.v ? Math.round(o.v) : ''; });
+$('gPlanos').addEventListener('change', e => { if (e.target.name !== 'gPl') return; const o = GOPS.find(x => x.k === e.target.value), n = GN; $('gValor').value = n && n.valor != null && n.plano === e.target.value ? Math.round(Number(n.valor)) : o && o.v ? Math.round(o.v) : ''; $('gParc').value = o ? o.x : $('gParc').value; });
 $('gCirc').addEventListener('change', () => { const r = document.querySelector('input[name=gPl]:checked'); desenharPlanos(r ? r.value : 'alta', true); });
 $('dGF').addEventListener('submit', async e => {
   e.preventDefault(); const n = GN; if (!n) return;
   const pl = (document.querySelector('input[name=gPl]:checked') || {}).value || 'alta', val = $('gValor').value === '' ? null : Math.max(0, Number($('gValor').value));
   const b = $('dGF').querySelector('[type=submit]'); b.disabled = true;
   const extra = DRW && DRW.id === n.id && sujo ? camposDrw() : {};
-  const ok = await salvarCampos(n, {...extra, etapa: 'ganho', plano: pl, valor: isFinite(val) ? val : null, circuito: $('gCirc').value, motivo_perda: null});
+  const cob = FIN_ON ? {cobranca_inicio: $('gIni').value || null, cobranca_parcelas: Math.max(1, Math.min(36, Number($('gParc').value) || 0)) || null} : {};
+  const ok = await salvarCampos(n, {...extra, ...cob, etapa: 'ganho', plano: pl, valor: isFinite(val) ? val : null, circuito: $('gCirc').value, motivo_perda: null});
   b.disabled = false; if (!ok) return;
   $('dGanho').close(); await syncProposta(n); DADOS_EM = 0;
-  avisar(`${n.marca}: ganho, plano ${PLANO[pl]}${val ? ` (${brl(val)})` : ''}. A cota entra na ocupação do circuito.`);
+  avisar(`${n.marca}: ganho, plano ${PLANO[pl]}${val ? ` (${brl(val)})` : ''}. A cota entra na ocupação do circuito${FIN_ON ? ' e as parcelas no Financeiro' : ''}.`);
 });
 function abrirPerdido(n) {
   if (!podeEditarNeg(n)) return;
@@ -2987,6 +3212,382 @@ $('dPF').addEventListener('submit', async e => {
   $('dPerdido').close(); await syncProposta(n); DADOS_EM = 0; avisar(`${n.marca}: perdido.`);
 });
 document.querySelectorAll('.dlg [data-fechar]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+/* ---------- etapas do funil: o admin cria, renomeia, reordena e remove ---------- */
+let ETED = [];
+const qtdNaEtapa = k => NEG.filter(n => n.etapa === k).length;
+const FUNCOES = [['', 'Nenhuma'], ['proposta', 'Recebe as propostas'], ['negociacao', 'Negociação'], ['contrato', 'Contrato para assinar']];
+function abrirEtapas() {
+  if (!eu || eu.papel !== 'admin') return;
+  ETED = ETAPAS.map(e => ({k: e.k, t: e.t, t0: e.t, c: e.c, p: Math.round(e.p * 100), papel: e.papel, rem: false, destino: ''}));
+  desenharEtapas(); $('etMsg').textContent = ''; $('dEtapas').showModal();
+}
+function desenharEtapas() {
+  const vivas = ETED.filter(e => !e.rem);
+  $('etl').innerHTML = ETED.map((e, i) => {
+    const q = qtdNaEtapa(e.k);
+    if (e.rem) return `<li class="etr rem"><s class="etn">${esc(e.t || 'Etapa sem nome')}</s>${q ? `<label class="etd"><span>Mover ${q === 1 ? 'o negócio' : `os ${plural(q, 'negócio', 'negócios')}`} para</span><select data-dest="${i}">${vivas.map(v => `<option value="${esc(v.k)}"${v.k === e.destino ? ' selected' : ''}>${esc(v.t || 'Etapa sem nome')}</option>`).join('')}</select></label>` : '<span class="note">Sai do funil ao salvar.</span>'}<button type="button" class="lk" data-undo="${i}">Desfazer</button></li>`;
+    return `<li class="etr">
+      <div class="eto"><button type="button" class="xb sm" data-up="${i}" aria-label="Subir ${esc(e.t)}"${i === 0 ? ' disabled' : ''}>${ic('up')}</button><button type="button" class="xb sm" data-dn="${i}" aria-label="Descer ${esc(e.t)}"${i === ETED.length - 1 ? ' disabled' : ''}>${ic('dn')}</button></div>
+      <label class="etn-l"><span>Nome${q ? ` · ${plural(q, 'negócio', 'negócios')}` : ''}</span><input data-t="${i}" value="${esc(e.t)}" maxlength="40"></label>
+      <label class="etp-p"><span>Chance %</span><input data-p="${i}" type="number" min="0" max="100" step="5" inputmode="numeric" value="${esc(e.p)}"></label>
+      <label class="etp-f"><span>Função</span><select data-f="${i}">${FUNCOES.map(([v, t]) => `<option value="${v}"${v === (e.papel || '') ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+      <button type="button" class="btn ghost sm perdeu" data-rem="${i}" aria-label="Remover a etapa ${esc(e.t)}">${ic('x')}Remover</button></li>`;
+  }).join('');
+}
+$('kEtapas').addEventListener('click', abrirEtapas);
+$('etl').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.t != null) ETED[+t.dataset.t].t = t.value;
+  else if (t.dataset.p != null) ETED[+t.dataset.p].p = t.value;
+});
+$('etl').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.f != null) { const i = +t.dataset.f, v = t.value; if (v) ETED.forEach((x, j) => { if (j !== i && x.papel === v) x.papel = ''; }); ETED[i].papel = v; desenharEtapas(); $('etl').querySelector(`[data-f="${i}"]`).focus(); }
+  else if (t.dataset.dest != null) ETED[+t.dataset.dest].destino = t.value;
+});
+$('etl').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  let foco = null;
+  if (d.up != null) { const i = +d.up; [ETED[i - 1], ETED[i]] = [ETED[i], ETED[i - 1]]; foco = `[data-up="${i - 1}"]`; }
+  else if (d.dn != null) { const i = +d.dn; [ETED[i + 1], ETED[i]] = [ETED[i], ETED[i + 1]]; foco = `[data-dn="${i + 1}"]`; }
+  else if (d.rem != null) {
+    const i = +d.rem, vivas = ETED.filter((x, j) => !x.rem && j !== i);
+    if (!vivas.length) { $('etMsg').textContent = 'O funil precisa de pelo menos uma etapa.'; return; }
+    ETED[i].rem = true; ETED[i].destino = vivas[0].k; foco = `[data-undo="${i}"]`;
+    ETED.forEach(x => { if (x.rem && !ETED.some(v => !v.rem && v.k === x.destino)) x.destino = vivas[0].k; });
+  }
+  else if (d.undo != null) { const i = +d.undo; ETED[i].rem = false; foco = `[data-t="${i}"]`; }
+  else return;
+  desenharEtapas(); const f = foco && $('etl').querySelector(foco); if (f && !f.disabled) f.focus();
+});
+$('etAdd').addEventListener('click', () => {
+  if (ETED.filter(x => !x.rem).length >= 12) { $('etMsg').textContent = 'No máximo 12 etapas.'; return; }
+  ETED.push({k: 'e' + Date.now().toString(36), t: '', t0: null, c: '', p: 50, papel: '', rem: false, destino: ''});
+  desenharEtapas(); $('etl').querySelector(`[data-t="${ETED.length - 1}"]`).focus();
+});
+$('dEF').addEventListener('submit', async e => {
+  e.preventDefault(); if (!sb || !eu || eu.papel !== 'admin') return;
+  const vivas = ETED.filter(x => !x.rem), nomes = vivas.map(x => String(x.t).trim()), m = $('etMsg');
+  if (!vivas.length) { m.textContent = 'O funil precisa de pelo menos uma etapa.'; return; }
+  if (vivas.length > 12) { m.textContent = 'No máximo 12 etapas.'; return; }
+  const vazia = nomes.findIndex(x => !x); if (vazia >= 0) { m.textContent = 'Toda etapa precisa de um nome.'; const i = ETED.indexOf(vivas[vazia]); $('etl').querySelector(`[data-t="${i}"]`).focus(); return; }
+  if (new Set(nomes.map(norm)).size !== nomes.length) { m.textContent = 'Duas etapas estão com o mesmo nome.'; return; }
+  if (nomes.some(x => ['ganho', 'perdido'].includes(norm(x)))) { m.textContent = 'Ganho e Perdido já existem, fora do quadro. Escolha outro nome.'; return; }
+  const lista = vivas.map((x, j) => { const t = nomes[j], o = {k: x.k, t, c: t === x.t0 && x.c ? x.c : t, p: Math.max(0, Math.min(100, Math.round(Number(x.p) || 0)))}; if (x.papel) o.papel = x.papel; return o; });
+  const b = $('dEF').querySelector('[type=submit]'); b.disabled = true; m.textContent = 'Salvando…';
+  for (const r of ETED.filter(x => x.rem && qtdNaEtapa(x.k))) {
+    const {error} = await sb.from('negocios').update({etapa: r.destino}).eq('etapa', r.k);
+    if (error) { b.disabled = false; m.textContent = erroNeg(error); return; }
+    const agora = new Date().toISOString(); NEG.filter(n => n.etapa === r.k).forEach(n => { n.etapa = r.destino; n.etapa_em = agora; });
+  }
+  const {error} = await sb.from('ajustes').upsert({chave: 'etapas', valor: {lista}, atualizado_em: new Date().toISOString(), atualizado_por: uid});
+  b.disabled = false;
+  if (error) { m.textContent = erroNeg(error); return; }
+  aplicarEtapas(lista); $('dEtapas').close(); if (tab === 'n') mostrarCRM(); avisar('Etapas do funil salvas para toda a equipe.');
+});
+
+/* ---------- financeiro: entradas, saídas, notas, imposto a separar e pacote do contador ---------- */
+const CAT = {receber: ['Cota de anúncio', 'Produção de vídeo', 'Outras receitas'], pagar: ['Repasse aos locais', 'Comissão', 'Plataforma das telas (adMooH)', 'Manutenção de telas', 'Energia e internet', 'Produção de conteúdo', 'Marketing', 'Contador', 'Impostos', 'Outras despesas']};
+const REGIME = {simples: 'Simples Nacional', presumido: 'Lucro Presumido', real: 'Lucro Real', mei: 'MEI'};
+const EMISSOR_URL = 'https://www.nfse.gov.br/EmissorNacional';
+const ZIP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+const CAMPOS_LANC = 'id, criado_em, tipo, categoria, descricao, pessoa, valor, vencimento, pago_em, negocio_id, origem_id, parcela, parcelas, auto, vendedor_id, cliente_pagou_em, nf_status, nf_numero, nf_em, comprovante, obs';
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+let LANC = [], LANC_EM = 0, FIN_ON = null, FIN = {}, FMES = (d => ({y: d.getFullYear(), m: d.getMonth() + 1}))(new Date()), FF = 'tudo', LED = null, NFL = null, ARQ_ID = null, delL = 0;
+const mesKey = (y, m) => `${y}-${two(m)}`;
+const kMes = () => mesKey(FMES.y, FMES.m);
+const nomeMes = (y, m) => `${MESES[m - 1]} de ${y}`;
+const noMes = (d, k) => !!d && String(d).slice(0, 7) === k;
+const somaV = L => L.reduce((a, x) => a + (Number(x.valor) || 0), 0);
+const brlC = n => 'R$ ' + (Number(n) || 0).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const diaBR = s => s ? String(s).slice(0, 10).split('-').reverse().join('/') : '';
+const somaMeses = (iso, k) => { const [y, m, d] = iso.split('-').map(Number), x = new Date(y, m - 1 + k, 1), fim = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); return isoDia(new Date(x.getFullYear(), x.getMonth(), Math.min(d, fim))); };
+const ehAdm = () => !!eu && eu.papel === 'admin';
+const aliq = () => { const a = Number(FIN.aliquota); return isFinite(a) && a > 0 ? a : null; };
+const negDe = l => l && l.negocio_id != null ? NEG.find(n => String(n.id) === String(l.negocio_id)) || null : null;
+function csvDe(linhas) {
+  const cel = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return '\ufeff' + linhas.map(l => l.map(cel).join(';')).join('\r\n');
+}
+const numBR = n => (Number(n) || 0).toFixed(2).replace('.', ',');
+
+async function carregarFin(forcar) {
+  if (!sb || !uid) return false;
+  if (!forcar && LANC_EM && Date.now() - LANC_EM < 20000) { if (tab === 'f') mostrarFin(); return true; }
+  if (tab === 'f' && !LANC_EM) $('finNote').textContent = 'Carregando…';
+  const [a, b] = await Promise.all([
+    sb.from('lancamentos').select(CAMPOS_LANC).order('vencimento', {ascending: true}).limit(5000),
+    ehAdm() ? sb.from('ajustes').select('chave, valor') : Promise.resolve({data: []})]);
+  if (a.error) { FIN_ON = crmFaltando(a.error) ? false : FIN_ON; LANC = []; if (tab === 'f') mostrarFin(a.error); navFin(); return false; }
+  FIN_ON = true; LANC = a.data || []; LANC_EM = Date.now();
+  (b.data || []).forEach(x => { if (x.chave === 'financeiro' && x.valor) FIN = x.valor; });
+  navFin();
+  if (tab === 'f') mostrarFin();
+  return true;
+}
+function navFin() {
+  const t = ehAdm() ? 'Financeiro' : 'Comissões';
+  document.querySelectorAll('[data-nav=f] .lbl').forEach(e => { e.textContent = t; });
+  NOMES.f = t;
+  const h = hojeISO(), n = ehAdm() ? LANC.filter(l => l.tipo === 'receber' && !l.pago_em && l.vencimento < h).length : 0;
+  document.querySelectorAll('[data-cnt=fin]').forEach(e => { e.textContent = n; e.hidden = !n; });
+}
+
+function mostrarFin(err) {
+  const adm = ehAdm();
+  $('finT').textContent = adm ? 'Financeiro' : 'Minhas comissões';
+  const off = FIN_ON === false || (err && crmFaltando(err));
+  $('finOff').hidden = !off; $('finAcoes').hidden = off || !adm;
+  $('finAdm').hidden = off || !adm || !!err; $('finCom').hidden = off || adm || !!err;
+  if (off) { $('finNote').textContent = 'O financeiro ainda não foi ativado no banco da equipe.'; $('finOffSub').textContent = adm ? 'O financeiro usa uma tabela nova no banco da equipe. Um admin ativa uma vez, junto com o CRM, em um minuto.' : 'O financeiro ainda não foi ligado no banco da equipe. Quando a Eliane ativar, as suas comissões aparecem aqui.'; return; }
+  if (err) { $('finNote').textContent = 'Não deu para carregar o financeiro agora. Tente de novo.'; return; }
+  if (!adm) { mostrarComissoes(); return; }
+  const k = kMes(), h = hojeISO(), A = aliq();
+  $('fMes').textContent = nomeMes(FMES.y, FMES.m).replace(/^./, c => c.toUpperCase());
+  $('finNote').textContent = 'Entradas e saídas do mês. As parcelas dos negócios ganhos entram sozinhas.';
+  // ajustes
+  const falta = !FIN.nota || A == null;
+  $('fCfg').classList.toggle('falta', falta);
+  $('fCfgT').textContent = falta ? 'Falta configurar: regime, nota e imposto' : `Ajustes do financeiro · ${REGIME[FIN.regime] || 'regime não informado'} · imposto ${String(A).replace('.', ',')}%`;
+  if (falta && !$('fCfg').dataset.visto) { $('fCfg').open = true; $('fCfg').dataset.visto = '1'; }
+  preencherCfg();
+  // números do mês
+  const entrou = somaV(LANC.filter(l => l.tipo === 'receber' && noMes(l.pago_em, k)));
+  const saiu = somaV(LANC.filter(l => l.tipo === 'pagar' && noMes(l.pago_em, k)));
+  const imp = A != null ? entrou * A / 100 : null, sobrou = entrou - saiu - (imp || 0);
+  const prev = LANC.filter(l => l.tipo === 'receber' && noMes(l.vencimento, k)), falt = prev.filter(l => !l.pago_em);
+  const pagarMes = LANC.filter(l => l.tipo === 'pagar' && noMes(l.vencimento, k) && !l.pago_em);
+  $('fKpi').innerHTML = [
+    ['Entrou', brl(entrou), falt.length ? `faltam ${brl(somaV(falt))} de ${plural(falt.length, 'parcela', 'parcelas')} do mês` : prev.length ? 'todas as parcelas do mês recebidas' : 'nenhuma parcela prevista no mês', 'pos'],
+    ['Saiu', brl(saiu), pagarMes.length ? `ainda a pagar: ${brl(somaV(pagarMes))}` : 'nada pendente a pagar no mês', ''],
+    ['Imposto a separar', imp == null ? '—' : brl(imp), imp == null ? 'falta a alíquota do contador' : `${String(A).replace('.', ',')}% do que entrou${FIN.dia_imposto ? ` · guia vence dia ${FIN.dia_imposto}` : ''}`, ''],
+    ['Sobrou', (sobrou < 0 ? '−' : '') + brl(Math.abs(sobrou)), 'entrou, menos saiu, menos imposto', sobrou < 0 ? 'neg' : '']
+  ].map(([a, b, c, cl]) => `<div class="${cl}"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
+  // atrasados (todos os meses)
+  const atr = LANC.filter(l => l.tipo === 'receber' && !l.pago_em && l.vencimento < h).sort((a, b) => a.vencimento.localeCompare(b.vencimento));
+  $('fAtr').hidden = !atr.length;
+  if (atr.length) $('fAtr').innerHTML = `<div class="card-h"><div><h2>${plural(atr.length, 'parcela atrasada', 'parcelas atrasadas')}: ${brl(somaV(atr))}</h2><p class="sub">O botão de WhatsApp abre a conversa com a marca e a mensagem de cobrança pronta.</p></div></div><ul>${atr.slice(0, 8).map(l => { const n = negDe(l); return `<li><span><b>${esc(l.descricao)}</b> · ${brl(l.valor)} · venceu em ${diaBR(l.vencimento)} (${plural(diasDesde(l.vencimento + 'T12:00:00'), 'dia', 'dias')})</span><span class="fbtns">${n && foneWa(n.telefone) ? `<a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(waLink(n.telefone, msgCobranca(l, n)))}">${ic('msg')}Cobrar no WhatsApp</a>` : `<button class="btn ghost sm" type="button" data-cobrar="${Number(l.id)}">${ic('copy')}Copiar cobrança</button>`}<button class="btn ghost sm" type="button" data-pago="${Number(l.id)}">Marcar recebido</button></span></li>`; }).join('')}</ul>`;
+  // lista do mês
+  const doMes = LANC.filter(l => noMes(l.vencimento, k) || noMes(l.pago_em, k));
+  const filtros = {tudo: [doMes, 'Tudo'], receber: [doMes.filter(l => l.tipo === 'receber'), 'Entradas'], pagar: [doMes.filter(l => l.tipo === 'pagar'), 'Saídas'], notas: [LANC.filter(l => l.tipo === 'receber' && l.nf_status === 'a_emitir' && (l.vencimento <= `${k}-31` )), 'Notas a emitir'], comp: [doMes.filter(l => l.pago_em && !l.comprovante), 'Sem comprovante']};
+  $('fChips').innerHTML = Object.entries(filtros).map(([key, [L, t]]) => `<button type="button" data-ff="${key}" aria-pressed="${FF === key}">${t}<b>${L.length}</b></button>`).join('');
+  const L = (filtros[FF] || filtros.tudo)[0].slice().sort((a, b) => a.vencimento.localeCompare(b.vencimento) || a.tipo.localeCompare(b.tipo) || a.id - b.id);
+  const tb = $('fTab').tBodies[0];
+  tb.innerHTML = L.length ? L.map(linhaFin).join('') : `<tr><td colspan="6" class="vazio">${LANC.length ? 'Nada nesta lista no mês.' : 'Ainda não há lançamentos. As parcelas aparecem sozinhas quando um negócio é marcado como ganho, e as despesas entram em "Novo lançamento".'}</td></tr>`;
+  const ent = L.filter(l => l.tipo === 'receber'), sai = L.filter(l => l.tipo === 'pagar');
+  $('fFoot').textContent = L.length ? `${plural(L.length, 'lançamento', 'lançamentos')} na lista: entradas ${brl(somaV(ent))}, saídas ${brl(somaV(sai))}.` : '';
+  // lembrete permanente da opção B
+  $('fMelTxt').innerHTML = `Hoje a nota é ${FIN.nota === 'contador' ? 'emitida pelo contador' : 'emitida à mão no Emissor Nacional'}, com os dados que o sistema prepara: custo zero. Fica guardada para depois a <b>emissão automática</b>: o sistema manda a nota sozinho quando a parcela vence ou é paga, por uma API de notas. Exige o certificado digital A1 da SkyNEO. Preços em dez/2026: Focus NFe a partir de R$ 94,90/mês (100 notas), NFE.io a partir de R$ 190/mês; a Notaas anuncia um plano grátis de 20 notas/mês, a conferir. Em Balneário Camboriú, a NFS-e sai só pelo Emissor Nacional desde 1º/01/2026.`;
+}
+function msgCobranca(l, n) {
+  return `Oi${n && n.contato ? ', ' + primeiroNome(n.contato) : ''}! Tudo bem? Passando para lembrar da ${l.parcela ? `parcela ${l.parcela} de ${l.parcelas}` : 'cobrança'} da SkyNEO${n ? ` (${n.marca})` : ''}, de ${brlC(l.valor)}, com vencimento em ${diaBR(l.vencimento)}. Se já pagou, me avisa que eu dou baixa por aqui. Obrigado!${eu && eu.nome ? `\n${eu.nome} · SkyNEO` : ''}`;
+}
+function linhaFin(l) {
+  const h = hojeISO(), r = l.tipo === 'receber', espera = !r && l.origem_id && !l.cliente_pagou_em, atrasado = !l.pago_em && !espera && l.vencimento < h, id = Number(l.id);
+  const sit = l.pago_em ? `<span class="chip s-pago"><i></i>${r ? 'Recebido' : 'Pago'} em ${diaBR(l.pago_em)}</span> <button class="lnk" type="button" data-desfaz="${id}">desfazer</button>`
+    : `${atrasado ? `<span class="chip s-atr"><i></i>Atrasado</span> ` : espera ? '<span class="chip s-espera"><i></i>Aguarda o cliente pagar</span> ' : ''}<button class="btn ghost sm" type="button" data-pago="${id}">${r ? 'Marcar recebido' : 'Marcar pago'}</button>`;
+  const nota = !r ? '<span class="note">—</span>' : l.nf_status === 'emitida' ? `<span class="chip s-pago"><i></i>Nº ${esc(l.nf_numero || '')}</span>` : l.nf_status === 'nao_precisa' ? '<span class="note">Sem nota</span>' : `<button class="btn ghost sm" type="button" data-nota="${id}">${ic('prop')}Emitir nota</button>`;
+  return `<tr>
+    <td data-l="Vencimento" class="dt vc${atrasado ? ' atr' : ''}">${diaBR(l.vencimento)}</td>
+    <td data-l="Descrição" class="mk"><b>${esc(l.descricao)}</b><small>${esc([l.categoria, l.pessoa && l.pessoa !== l.descricao ? l.pessoa : '', l.auto ? 'automático' : ''].filter(Boolean).join(' · '))}</small></td>
+    <td data-l="Valor" class="vl ${r ? 'r' : 'p'}">${r ? '+' : '−'} ${brlC(l.valor)}</td>
+    <td data-l="Situação"><div class="st">${sit}</div></td>
+    <td data-l="Nota">${nota}</td>
+    <td data-l="" class="act"><div class="fbtns">${l.comprovante ? `<button class="btn ghost sm ico ok" type="button" data-ver="${id}" aria-label="Ver o comprovante de ${esc(l.descricao)}" title="Ver o comprovante">${ic('clip')}</button>` : `<button class="btn ghost sm ico" type="button" data-anexar="${id}" aria-label="Anexar comprovante a ${esc(l.descricao)}" title="Anexar comprovante">${ic('plus')}${ic('clip')}</button>`}<button class="btn ghost sm" type="button" data-editar="${id}">Editar</button></div></td></tr>`;
+}
+function mostrarComissoes() {
+  const C = LANC.filter(l => l.categoria === 'Comissão').sort((a, b) => a.vencimento.localeCompare(b.vencimento));
+  const pagas = C.filter(l => l.pago_em), liberadas = C.filter(l => !l.pago_em && l.cliente_pagou_em), espera = C.filter(l => !l.pago_em && !l.cliente_pagou_em);
+  $('finNote').textContent = 'A sua parte de cada parcela que os seus clientes pagam.';
+  $('cKpi').innerHTML = [['A receber', brl(somaV(liberadas)), 'o cliente já pagou'], ['Aguardando o cliente', brl(somaV(espera)), plural(espera.length, 'parcela', 'parcelas')], ['Já recebidas', brl(somaV(pagas)), plural(pagas.length, 'comissão', 'comissões')], ['Total', brl(somaV(C)), 'dos negócios ganhos']]
+    .map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
+  $('cTab').tBodies[0].innerHTML = C.length ? C.map(l => `<tr><td data-l="Parcela do cliente" class="dt">${diaBR(l.vencimento)}</td><td data-l="Negócio" class="mk"><b>${esc(l.descricao.replace(/^Comissão · /, ''))}</b></td><td data-l="Comissão" class="vl r">${brlC(l.valor)}</td><td data-l="Situação">${l.pago_em ? `<span class="chip s-pago"><i></i>Recebida em ${diaBR(l.pago_em)}</span>` : l.cliente_pagou_em ? `<span class="chip s-negociacao"><i></i>A receber: o cliente pagou em ${diaBR(l.cliente_pagou_em)}</span>` : '<span class="chip s-espera"><i></i>Aguardando o cliente pagar</span>'}</td></tr>`).join('')
+    : '<tr><td colspan="4" class="vazio">Nenhuma comissão ainda. Quando um negócio seu for ganho, as comissões de cada parcela aparecem aqui.</td></tr>';
+}
+
+/* ---------- ajustes ---------- */
+function preencherCfg() {
+  const set = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v ?? ''; };
+  set('cfRegime', FIN.regime); set('cfNota', FIN.nota); set('cfAliq', FIN.aliquota); set('cfDia', FIN.dia_imposto); set('cfCom', FIN.comissao); set('cfRep', FIN.repasse);
+  set('cfCod', FIN.codigo_servico); set('cfCont', FIN.contador_nome); set('cfMail', FIN.contador_email); set('cfWa', FIN.contador_whats);
+}
+$('fCfgF').addEventListener('submit', async e => {
+  e.preventDefault(); if (!ehAdm()) return;
+  const nv = id => { const v = $(id).value.trim(); if (v === '') return null; const n = Number(v.replace(',', '.')); return isFinite(n) ? n : null; };
+  const valor = {regime: $('cfRegime').value, nota: $('cfNota').value, aliquota: nv('cfAliq'), dia_imposto: nv('cfDia'), comissao: nv('cfCom'), repasse: nv('cfRep'),
+    codigo_servico: $('cfCod').value.trim(), contador_nome: $('cfCont').value.trim(), contador_email: $('cfMail').value.trim(), contador_whats: $('cfWa').value.trim()};
+  if (valor.contador_email && !/^\S+@\S+\.\S+$/.test(valor.contador_email)) { $('fCfgMsg').textContent = 'Confira o e-mail do contador.'; $('cfMail').focus(); return; }
+  const {error} = await sb.from('ajustes').upsert({chave: 'financeiro', valor, atualizado_em: new Date().toISOString(), atualizado_por: uid});
+  if (error) { $('fCfgMsg').textContent = erroNeg(error); return; }
+  FIN = valor; $('fCfgMsg').textContent = 'Ajustes salvos. Comissão e repasse valem para os próximos negócios ganhos.'; mostrarFin();
+});
+
+/* ---------- ações na lista ---------- */
+$('fAnt').addEventListener('click', () => { FMES = FMES.m === 1 ? {y: FMES.y - 1, m: 12} : {y: FMES.y, m: FMES.m - 1}; mostrarFin(); });
+$('fProx').addEventListener('click', () => { FMES = FMES.m === 12 ? {y: FMES.y + 1, m: 1} : {y: FMES.y, m: FMES.m + 1}; mostrarFin(); });
+$('fChips').addEventListener('click', e => { const b = e.target.closest('button[data-ff]'); if (!b) return; FF = b.dataset.ff; mostrarFin(); const f = $('fChips').querySelector('[aria-pressed=true]'); if (f) f.focus(); });
+async function salvarLanc(l, up) {
+  const {error} = await sb.from('lancamentos').update(up).eq('id', l.id);
+  if (error) { avisar(erroNeg(error)); return false; }
+  Object.assign(l, up);
+  if ('pago_em' in up && l.tipo === 'receber') LANC.filter(x => String(x.origem_id) === String(l.id)).forEach(x => { x.cliente_pagou_em = up.pago_em; });
+  navFin(); if (tab === 'f') mostrarFin();
+  return true;
+}
+$('conteudo').addEventListener('click', async e => {
+  const b = e.target.closest('.fin button'); if (!b) return; const d = b.dataset, l = LANC.find(x => String(x.id) === String(d.pago || d.desfaz || d.nota || d.ver || d.anexar || d.editar || d.cobrar));
+  if (d.pago && l) { b.disabled = true; if (await salvarLanc(l, {pago_em: hojeISO()})) avisar(`${l.descricao}: ${l.tipo === 'receber' ? 'recebido' : 'pago'} hoje.${l.tipo === 'receber' && !l.comprovante ? ' Anexe o comprovante para o contador.' : ''}`); else b.disabled = false; }
+  else if (d.desfaz && l) { if (await salvarLanc(l, {pago_em: null})) avisar(`${l.descricao}: voltou a ficar em aberto.`); }
+  else if (d.nota && l) abrirNota(l);
+  else if (d.anexar && l) { ARQ_ID = l.id; $('fArq').value = ''; $('fArq').click(); }
+  else if (d.ver && l) { const {data, error} = await sb.storage.from('financeiro').createSignedUrl(l.comprovante, 600); if (error || !data) avisar('Não deu para abrir o comprovante agora.'); else window.open(data.signedUrl, '_blank', 'noopener'); }
+  else if (d.editar && l) abrirLanc(l);
+  else if (d.cobrar && l) avisar(await copiarTexto(msgCobranca(l, negDe(l))) ? 'Mensagem de cobrança copiada.' : 'Não deu para copiar agora.');
+});
+$('fArq').addEventListener('change', async e => {
+  const f = e.target.files[0], l = LANC.find(x => String(x.id) === String(ARQ_ID)); if (!f || !l) return;
+  if (f.size > 10 * 1048576) { avisar('Arquivo grande demais: o limite é 10 MB.'); return; }
+  const base = (f.name || 'comprovante').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').slice(-60);
+  const path = `${String(l.pago_em || l.vencimento).slice(0, 7)}/${l.id}-${Date.now().toString(36)}-${base}`;
+  avisar('Enviando o comprovante…');
+  const {error} = await sb.storage.from('financeiro').upload(path, f, {upsert: false, contentType: f.type || undefined});
+  if (error) { avisar('Não deu para enviar o comprovante agora.'); return; }
+  if (await salvarLanc(l, {comprovante: path})) avisar('Comprovante guardado. Ele vai no pacote do contador.');
+});
+
+/* ---------- novo lançamento e edição ---------- */
+function opcoesCat(tp, atual) { const L = CAT[tp].includes(atual) || !atual ? CAT[tp] : [...CAT[tp], atual]; $('lCat').innerHTML = L.map(c => `<option${c === atual ? ' selected' : ''}>${esc(c)}</option>`).join(''); }
+function abrirLanc(l) {
+  LED = l || null; delL = 0;
+  const tp = l ? l.tipo : 'pagar';
+  document.querySelectorAll('input[name=lTp]').forEach(r => { r.checked = r.value === tp; r.disabled = !!l; });
+  opcoesCat(tp, l ? l.categoria : tp === 'pagar' ? 'Outras despesas' : 'Cota de anúncio');
+  $('dLT').textContent = l ? 'Editar lançamento' : 'Novo lançamento';
+  $('dLS').textContent = l && l.auto ? 'Criado sozinho a partir de um negócio ganho. Mudar o negócio refaz as parcelas que ainda não foram pagas.' : l ? '' : 'Despesas fixas (internet, adMooH, contador) podem se repetir todo mês.';
+  $('lDesc').value = l ? l.descricao : ''; $('lVal').value = l ? Number(l.valor) : ''; $('lVenc').value = l ? l.vencimento : hojeISO();
+  $('lPago').value = l && l.pago_em ? l.pago_em : ''; $('lPes').value = l && l.pessoa || ''; $('lObs').value = l && l.obs || '';
+  $('lRepL').hidden = !!l; $('lRep').value = '1'; $('lDel').hidden = !l; $('lDel').textContent = 'Excluir'; $('lMsg').textContent = '';
+  $('lPagoLab').textContent = tp === 'receber' ? 'Já foi recebido em' : 'Já foi pago em';
+  $('dLanc').showModal(); $(l ? 'lVal' : 'lDesc').focus();
+}
+$('fNovo').addEventListener('click', () => abrirLanc(null));
+$('lTipo').addEventListener('change', e => { if (e.target.name !== 'lTp') return; const tp = e.target.value; opcoesCat(tp, tp === 'pagar' ? 'Outras despesas' : 'Cota de anúncio'); $('lPagoLab').textContent = tp === 'receber' ? 'Já foi recebido em' : 'Já foi pago em'; });
+$('dLF').addEventListener('submit', async e => {
+  e.preventDefault(); if (!ehAdm()) return;
+  const tp = (document.querySelector('input[name=lTp]:checked') || {}).value || 'pagar', desc = $('lDesc').value.trim(), val = Number(String($('lVal').value).replace(',', '.')), venc = $('lVenc').value, m = $('lMsg');
+  if (!desc) { m.textContent = 'Escreva uma descrição.'; $('lDesc').focus(); return; }
+  if (!isFinite(val) || val < 0 || $('lVal').value === '') { m.textContent = 'Informe o valor.'; $('lVal').focus(); return; }
+  if (!venc) { m.textContent = 'Informe o vencimento.'; $('lVenc').focus(); return; }
+  const base = {categoria: $('lCat').value, descricao: desc, valor: Math.round(val * 100) / 100, vencimento: venc, pago_em: $('lPago').value || null, pessoa: $('lPes').value.trim() || null, obs: $('lObs').value.trim() || null};
+  const b = $('dLF').querySelector('[type=submit]'); b.disabled = true;
+  if (LED) { const ok = await salvarLanc(LED, base); b.disabled = false; if (ok) { $('dLanc').close(); avisar('Lançamento salvo.'); } return; }
+  const n = Math.max(1, Number($('lRep').value) || 1), rows = Array.from({length: n}, (_, i) => ({...base, tipo: tp, vencimento: somaMeses(venc, i), pago_em: i ? null : base.pago_em, descricao: n > 1 ? `${desc} (${i + 1}/${n})` : desc, nf_status: tp === 'receber' ? (FIN.nota === 'nao_emite' ? 'nao_precisa' : 'a_emitir') : null}));
+  const {data, error} = await sb.from('lancamentos').insert(rows).select(CAMPOS_LANC);
+  b.disabled = false;
+  if (error) { m.textContent = erroNeg(error); return; }
+  LANC.push(...(Array.isArray(data) ? data : [data]).filter(Boolean)); navFin(); $('dLanc').close(); mostrarFin();
+  avisar(n > 1 ? `${plural(n, 'lançamento criado', 'lançamentos criados')}, um por mês.` : 'Lançamento criado.');
+});
+$('lDel').addEventListener('click', async () => {
+  if (!LED) return;
+  if (Date.now() - delL > 5000) { delL = Date.now(); $('lDel').textContent = 'Toque de novo para excluir'; return; }
+  const l = LED, {error} = await sb.from('lancamentos').delete().eq('id', l.id);
+  if (error) { $('lMsg').textContent = erroNeg(error); return; }
+  LANC = LANC.filter(x => x !== l && String(x.origem_id) !== String(l.id)); navFin(); $('dLanc').close(); mostrarFin(); avisar('Lançamento excluído.');
+});
+
+/* ---------- nota fiscal ---------- */
+function dadosNota(l) {
+  const n = negDe(l), [y, m] = String(l.vencimento).split('-');
+  return [`Tomador: ${n ? n.marca : l.pessoa || ''}`, `CNPJ ou CPF do tomador: ${n && n.documento ? n.documento : 'pedir à marca'}`, n && n.email ? `E-mail do tomador: ${n.email}` : '',
+    `Serviço: veiculação de publicidade em telas digitais (mídia DOOH) da SkyNEO${n && n.circuito ? `, ${NOMEC[n.circuito]}` : l.obs ? `, ${l.obs}` : ''}.${l.parcela ? ` Parcela ${l.parcela} de ${l.parcelas}.` : ''} Competência ${m}/${y}.`,
+    `Código do serviço: ${FIN.codigo_servico || 'o contador informa'}`, `Valor: ${brlC(l.valor)}`, `Vencimento: ${diaBR(l.vencimento)}`].filter(Boolean).join('\n');
+}
+function abrirNota(l) {
+  NFL = l; const t = dadosNota(l), cont = FIN.nota === 'contador';
+  $('dNS').textContent = cont ? 'Quem emite é o contador: mande os dados para ele e anote aqui o número que ele devolver.' : 'Emita no Emissor Nacional com estes dados e anote aqui o número da nota.';
+  $('nfDados').textContent = t;
+  $('nfAcoes').innerHTML = (cont ? (foneWa(FIN.contador_whats) ? `<a class="btn sky" target="_blank" rel="noopener" href="${esc(waLink(FIN.contador_whats, 'Oi! Pode emitir esta nota da SkyNEO, por favor?\n\n' + t))}">${ic('msg')}Mandar ao contador no WhatsApp</a>` : '') : `<a class="btn sky" target="_blank" rel="noopener" href="${EMISSOR_URL}">${ic('site')}Abrir o Emissor Nacional</a>`)
+    + `<button class="btn ghost" type="button" id="nfCopiar">${ic('copy')}Copiar os dados</button>`;
+  $('nfNum').value = l.nf_numero || ''; $('nfEm').value = l.nf_em || hojeISO(); $('nfMsg').textContent = '';
+  $('nfLembra').textContent = 'Emissão automática da nota: guardada como melhoria futura, com custo mensal. Veja no fim da página do Financeiro.';
+  $('dNota').showModal();
+}
+$('nfAcoes').addEventListener('click', async e => { if (e.target.closest('#nfCopiar') && NFL) $('nfMsg').textContent = await copiarTexto(dadosNota(NFL)) ? 'Dados copiados.' : 'Não deu para copiar agora.'; });
+$('dNF').addEventListener('submit', async e => {
+  e.preventDefault(); if (!NFL) return; const num = $('nfNum').value.trim();
+  if (!num) { $('nfMsg').textContent = 'Escreva o número da nota.'; $('nfNum').focus(); return; }
+  if (await salvarLanc(NFL, {nf_status: 'emitida', nf_numero: num, nf_em: $('nfEm').value || hojeISO()})) { $('dNota').close(); avisar(`Nota ${num} anotada. Ela vai no pacote do contador.`); }
+});
+$('nfNao').addEventListener('click', async () => { if (NFL && await salvarLanc(NFL, {nf_status: 'nao_precisa'})) $('dNota').close(); });
+
+/* ---------- pacote do contador ---------- */
+function resumoMes(k) {
+  const [y, m] = k.split('-').map(Number), A = aliq();
+  const ent = LANC.filter(l => l.tipo === 'receber' && noMes(l.pago_em, k)), sai = LANC.filter(l => l.tipo === 'pagar' && noMes(l.pago_em, k));
+  const notas = LANC.filter(l => l.nf_status === 'emitida' && noMes(l.nf_em, k)), pend = LANC.filter(l => l.tipo === 'receber' && l.nf_status === 'a_emitir' && l.vencimento <= `${k}-31`);
+  const porCat = {}; sai.forEach(l => { porCat[l.categoria] = (porCat[l.categoria] || 0) + Number(l.valor); });
+  const semComp = [...ent, ...sai].filter(l => !l.comprovante).length;
+  const linhas = [`SkyNEO · resumo financeiro de ${nomeMes(y, m)}`, '', `Recebido no mês: ${brlC(somaV(ent))} (${plural(ent.length, 'entrada', 'entradas')})`, `Pago no mês: ${brlC(somaV(sai))} (${plural(sai.length, 'saída', 'saídas')})`,
+    ...Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(([c, v]) => `  ${c}: ${brlC(v)}`),
+    `Notas emitidas no mês: ${notas.length}${notas.length ? ` (${brlC(somaV(notas))})` : ''}`, pend.length ? `Notas ainda por emitir: ${pend.length}` : '',
+    A != null ? `Imposto separado (estimativa, ${String(A).replace('.', ',')}% do recebido): ${brlC(somaV(ent) * A / 100)}` : '', FIN.regime ? `Regime: ${REGIME[FIN.regime]}` : '',
+    semComp ? `Lançamentos sem comprovante: ${semComp}` : 'Todos os lançamentos pagos têm comprovante.', '', 'Arquivos: entradas, saídas e notas em planilha (CSV) e os comprovantes do mês.'];
+  return {ent, sai, notas, texto: linhas.filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n')};
+}
+function abrirPacote() {
+  const k = kMes(), r = resumoMes(k);
+  $('pkS').textContent = `Tudo o que o contador pede de ${nomeMes(FMES.y, FMES.m)} num arquivo só: resumo em PDF, planilhas e comprovantes.${FIN.contador_nome ? ` Contador: ${FIN.contador_nome}.` : ''}`;
+  $('pkRes').textContent = r.texto; $('pkMsg').textContent = '';
+  $('dPacote').showModal();
+}
+$('fPacote').addEventListener('click', abrirPacote);
+async function carregarZip() {
+  if (window.JSZip) return true;
+  try { await new Promise((ok, falha) => { const s = document.createElement('script'); s.src = ZIP_URL; s.onload = ok; s.onerror = falha; document.head.appendChild(s); }); } catch (e) { return false; }
+  return !!window.JSZip;
+}
+async function montarPacote() {
+  const k = kMes(), r = resumoMes(k);
+  if (!await carregarZip()) throw new Error('zip');
+  const zip = new window.JSZip(), linhaL = l => [diaBR(l.vencimento), diaBR(l.pago_em), l.categoria, l.descricao, l.pessoa || '', numBR(l.valor), l.nf_numero || '', l.comprovante ? l.comprovante.split('/').pop() : ''];
+  const cab = ['Vencimento', 'Pago ou recebido em', 'Categoria', 'Descrição', 'Cliente ou fornecedor', 'Valor (R$)', 'Nota', 'Comprovante'];
+  zip.file(`entradas-${k}.csv`, csvDe([cab, ...r.ent.map(linhaL)]));
+  zip.file(`saidas-${k}.csv`, csvDe([cab, ...r.sai.map(linhaL)]));
+  zip.file(`notas-${k}.csv`, csvDe([['Número', 'Emitida em', 'Tomador', 'Valor (R$)', 'Descrição'], ...r.notas.map(l => [l.nf_numero || '', diaBR(l.nf_em), (negDe(l) || {}).marca || l.pessoa || '', numBR(l.valor), l.descricao])]));
+  if (window.jspdf) {
+    const doc = new window.jspdf.jsPDF({unit: 'mm', format: 'a4'});
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text(r.texto.split('\n')[0], 15, 20);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(11);
+    let y = 32; r.texto.split('\n').slice(1).forEach(t => { doc.splitTextToSize(t, 180).forEach(s => { if (y > 280) { doc.addPage(); y = 20; } doc.text(s, 15, y); y += 6.5; }); });
+    zip.file(`resumo-${k}.pdf`, doc.output('blob'));
+  } else zip.file(`resumo-${k}.txt`, r.texto);
+  const comp = [...r.ent, ...r.sai].filter(l => l.comprovante);
+  for (const l of comp) { const {data, error} = await sb.storage.from('financeiro').download(l.comprovante); if (!error && data) zip.file('comprovantes/' + l.comprovante.split('/').pop(), data); }
+  return {blob: await zip.generateAsync({type: 'blob'}), nome: `skyneo-contador-${k}.zip`, texto: r.texto};
+}
+$('pkBaixar').addEventListener('click', async () => {
+  const b = $('pkBaixar'); b.disabled = true; $('pkMsg').textContent = 'Montando o pacote…';
+  try { const p = await montarPacote(); await downloads.save({filename: p.nome, data: p.blob}); $('pkMsg').textContent = `${p.nome} baixado. Anexe no e-mail ou no WhatsApp do contador.`; }
+  catch (e) { $('pkMsg').textContent = 'Não deu para montar o pacote agora. Tente de novo.'; }
+  b.disabled = false;
+});
+$('pkCopiar').addEventListener('click', async () => { $('pkMsg').textContent = await copiarTexto(resumoMes(kMes()).texto) ? 'Resumo copiado.' : 'Não deu para copiar agora.'; });
+$('dPkF').addEventListener('submit', async e => {
+  e.preventDefault(); const b = $('pkEnviar'); b.disabled = true; $('pkMsg').textContent = 'Montando o pacote…';
+  try {
+    const p = await montarPacote(), arq = new File([p.blob], p.nome, {type: 'application/zip'});
+    if (navigator.canShare && navigator.canShare({files: [arq]})) { await navigator.share({files: [arq], title: p.nome, text: p.texto}); $('pkMsg').textContent = 'Pacote enviado.'; }
+    else {
+      await downloads.save({filename: p.nome, data: p.blob});
+      const assunto = `SkyNEO · fechamento de ${nomeMes(FMES.y, FMES.m)}`, corpo = `${p.texto}\n\nO arquivo ${p.nome} vai em anexo.`;
+      $('pkMsg').innerHTML = `${esc(p.nome)} baixado. Agora anexe o arquivo numa mensagem para o contador: ${FIN.contador_email ? `<a class="lk" href="mailto:${esc(FIN.contador_email)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}">abrir o e-mail</a>` : ''}${FIN.contador_email && foneWa(FIN.contador_whats) ? ' ou ' : ''}${foneWa(FIN.contador_whats) ? `<a class="lk" target="_blank" rel="noopener" href="${esc(waLink(FIN.contador_whats, corpo))}">abrir o WhatsApp</a>` : ''}${!FIN.contador_email && !foneWa(FIN.contador_whats) ? 'o contato do contador fica em Ajustes do financeiro.' : '.'}`;
+    }
+  } catch (er) { $('pkMsg').textContent = er && er.name === 'AbortError' ? 'Envio cancelado.' : 'Não deu para montar o pacote agora. Tente de novo.'; }
+  b.disabled = false;
+});
+document.querySelectorAll('[data-copiar-sql]').forEach(b => b.addEventListener('click', copiarSQL));
+
 
 /* ---------- plataforma de assinatura (admin, aba Equipe) ---------- */
 function preencherAss() {

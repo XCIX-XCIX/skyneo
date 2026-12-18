@@ -1,6 +1,6 @@
 -- SkyNEO · Área da equipe · parte 4 (rodar depois do 03-painel.sql)
 -- CRM de negócios em quadro (no estilo do Pipedrive): os negócios e suas etapas, a linha do tempo de cada
--- negócio e os ajustes da equipe (a plataforma de assinatura de contratos que o botão do negócio abre).
+-- negócio e os ajustes da equipe (as etapas do funil, que o admin muda pelo site, e a plataforma de assinatura).
 -- Pode rodar de novo sem perder nada. Este arquivo é público: não tem e-mails, preços nem chaves.
 
 -- ---------- tabelas ----------
@@ -15,10 +15,11 @@ create table if not exists public.negocios (
   contato text,
   telefone text,
   email text,
+  documento text,
   segmento text,
   origem text,
   circuito text check (circuito in ('h', 'r', 'c')),
-  etapa text not null default 'lead' check (etapa in ('lead', 'contato', 'proposta', 'negociacao', 'contrato', 'ganho', 'perdido')),
+  etapa text not null default 'lead',
   valor numeric(12,2) check (valor is null or valor >= 0),
   plano text check (plano in ('alta', 'temporada', 'anual')),
   proposta_id bigint references public.propostas (id) on delete set null,
@@ -29,6 +30,10 @@ create table if not exists public.negocios (
   proximo_em date,
   motivo_perda text
 );
+-- etapas livres: o admin cria, renomeia e remove etapas pelo site (ganho e perdido são fixas)
+alter table public.negocios add column if not exists documento text;
+alter table public.negocios drop constraint if exists negocios_etapa_check;
+alter table public.negocios add constraint negocios_etapa_check check (etapa ~ '^[a-z0-9_]{1,40}$');
 create index if not exists negocios_dono on public.negocios (dono_id);
 create index if not exists negocios_etapa on public.negocios (etapa);
 create index if not exists negocios_proposta on public.negocios (proposta_id);
@@ -53,6 +58,14 @@ create table if not exists public.ajustes (
 insert into public.ajustes (chave, valor) values
   ('assinatura', '{"id": "autentique", "nome": "Autentique", "url": "https://painel.autentique.com.br/"}')
 on conflict (chave) do nothing;
+insert into public.ajustes (chave, valor) values
+  ('etapas', '{"lista": [
+    {"k": "lead", "t": "Lead", "c": "Lead", "p": 10},
+    {"k": "contato", "t": "Contato feito", "c": "Contato", "p": 20},
+    {"k": "proposta", "t": "Proposta enviada", "c": "Proposta", "p": 40, "papel": "proposta"},
+    {"k": "negociacao", "t": "Negociação", "c": "Negociação", "p": 60, "papel": "negociacao"},
+    {"k": "contrato", "t": "Contrato para assinar", "c": "Contrato", "p": 90, "papel": "contrato"}]}')
+on conflict (chave) do nothing;
 
 -- ---------- datas automáticas ----------
 create or replace function public.negocio_datas() returns trigger
@@ -75,10 +88,13 @@ create trigger antes_de_salvar_negocio before insert or update on public.negocio
 
 -- ---------- linha do tempo: cada mudança importante vira uma linha ----------
 create or replace function public.nome_etapa(e text) returns text
-language sql immutable set search_path = '' as $$
-  select case e when 'lead' then 'Lead' when 'contato' then 'Contato feito' when 'proposta' then 'Proposta enviada'
-    when 'negociacao' then 'Negociação' when 'contrato' then 'Contrato para assinar' when 'ganho' then 'Ganho'
-    when 'perdido' then 'Perdido' else coalesce(e, '') end;
+language sql stable set search_path = '' as $$
+  select coalesce(
+    (select x ->> 't' from public.ajustes a, jsonb_array_elements(a.valor -> 'lista') x
+     where a.chave = 'etapas' and x ->> 'k' = e limit 1),
+    case e when 'lead' then 'Lead' when 'contato' then 'Contato feito' when 'proposta' then 'Proposta enviada'
+      when 'negociacao' then 'Negociação' when 'contrato' then 'Contrato para assinar' when 'ganho' then 'Ganho'
+      when 'perdido' then 'Perdido' else coalesce(e, '') end);
 $$;
 
 create or replace function public.negocio_historico() returns trigger
