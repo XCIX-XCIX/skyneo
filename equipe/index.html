@@ -77,6 +77,7 @@ body.deslogado .shell,body:not(.deslogado) .login{display:none}
 .navg a[aria-current=page]{background:var(--sky);color:var(--ink0)}
 .cnt{margin-left:auto;font-size:12px;font-weight:700;min-width:22px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:var(--side-on);color:var(--side-ink)}
 .navg a[aria-current=page] .cnt{background:rgba(7,11,31,.16);color:var(--ink0)}
+.navg .cnt.atr{background:#F0857F;color:#070B1F}
 .shell .side :is(a,button):focus-visible,.tabbar a:focus-visible,.shell .mtop :is(a,button):focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .shell .navg a[aria-current=page]:focus-visible{outline-color:#fff}
 #conteudo:focus{outline:0}
@@ -105,7 +106,7 @@ body.carregando .login{visibility:hidden}
 .vh h1{font-size:26px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
 .vh .note{margin-top:3px;font-size:14px}
 .vha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([data-t=h]) [data-tab=h],body:not([data-t=d]) [data-tab=d],body:not([data-t=e]) [data-tab=e],body:not([data-t=p]):not([data-t=v]) .gen,body:not(.adm) .adm,body:not(.vt) .vt,body[data-c=r] .oh,body[data-c=c] .nc{display:none!important}
+body:not([data-t=n]) [data-tab=n],body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([data-t=h]) [data-tab=h],body:not([data-t=d]) [data-tab=d],body:not([data-t=e]) [data-tab=e],body:not([data-t=p]):not([data-t=v]) .gen,body:not(.adm) .adm,body:not(.vt) .vt,body[data-c=r] .oh,body[data-c=c] .nc{display:none!important}
 @media(max-width:860px){
 .shell{grid-template-columns:minmax(0,1fr);background:none}
 .side{display:none}
@@ -142,6 +143,12 @@ body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([da
 <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
 <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2z"/></symbol>
 <symbol id="i-site" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M11 7H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-neg" viewBox="0 0 24 24"><rect x="3.5" y="4" width="4.6" height="16" rx="1.3"/><rect x="9.7" y="4" width="4.6" height="11" rx="1.3"/><rect x="15.9" y="4" width="4.6" height="7" rx="1.3"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.3 8.7a2.1 2.1 0 0 0-3-3L5 17v3zM14.5 7.5l3 3M13 20h7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 20l1.4-4.1A7.6 7.6 0 1 1 8.3 18.6z"/></symbol>
 </svg>
 
 <div class="shell">
@@ -150,6 +157,7 @@ body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([da
   <nav class="navg" aria-label="Ferramentas">
     <span class="grp">Acompanhar</span>
     <a href="#painel" data-nav="d"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg>Painel</a>
+    <a href="#negocios" data-nav="n"><svg class="ic" aria-hidden="true"><use href="#i-neg"/></svg>Negócios<span class="cnt atr" data-cnt="atr" title="Seus próximos passos vencidos" hidden></span></a>
     <a href="#historico" data-nav="h"><svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>Histórico<span class="cnt" data-cnt="ab" title="Propostas em aberto" hidden></span></a>
     <span class="grp">Criar</span>
     <a href="#propostas" data-nav="p"><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Propostas</a>
@@ -182,6 +190,7 @@ body:not([data-t=p]) [data-tab=p],body:not([data-t=v]) [data-tab=v],body:not([da
 
 <div class="view gen">
 <header class="vh"><div><h1 id="genT">Propostas</h1><p class="note" id="genS"></p></div></header>
+<p class="negban" data-tab="p" id="negBan" role="status" hidden></p>
 <style>
 /* ---------- geradores: painel de campos ---------- */
 .app{display:grid;grid-template-columns:minmax(0,368px) minmax(0,1fr);gap:20px;align-items:start}
@@ -699,6 +708,93 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
 </style>
 
 
+<style>
+/* ---------- negócios (CRM em quadro) ---------- */
+.kstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.kstats>div{padding:12px 18px 11px;display:grid;gap:1px;align-content:start}
+.kstats>div+div{border-left:1px solid var(--line)}
+.kstats span{font-size:12.5px;color:var(--mute);font-weight:600}
+.kstats b{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kstats small{font-size:12.5px;color:var(--mute);line-height:1.35}
+@media(max-width:900px){.kstats{grid-template-columns:repeat(2,minmax(0,1fr))}.kstats>div:nth-child(3){border-left:0}.kstats>div:nth-child(n+3){border-top:1px solid var(--line)}.kstats b{font-size:19px}.kstats>div{padding:10px 13px}}
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(204px,1fr);gap:12px;overflow-x:auto;align-items:start;padding:2px 2px 8px;margin:-2px -2px 0;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.kcol{background:var(--card2);border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-rows:auto minmax(0,1fr);min-height:360px;scroll-snap-align:start;transition:background-color .12s}
+.kcol.alvo{background:var(--acc-bg);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.kh{padding:11px 12px 10px;border-bottom:1px solid var(--line);display:grid;gap:7px}
+.kh-t{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.kh h2{font-size:14.5px;font-weight:800;line-height:1.25}
+.kh p{margin:0;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.kh p b{color:var(--ink);font-weight:700}
+.kprog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.kprog i{height:4px;border-radius:2px;background:var(--line2)}
+.kprog i.on{background:var(--acc)}
+.kadd{width:30px;height:30px;flex:none;border-radius:8px;border:1px solid var(--line2);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--mute);padding:0}
+.kadd:hover{color:var(--ink);border-color:var(--ink)}
+.kadd .ic{width:16px;height:16px}
+.kcards{display:grid;gap:8px;padding:10px;align-content:start}
+.kc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 11px 10px;display:grid;gap:5px;cursor:grab;box-shadow:0 1px 2px rgba(7,11,31,.06);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.kc:hover{border-color:var(--line2);box-shadow:0 2px 10px -4px rgba(7,11,31,.18)}
+.kc.ro{cursor:pointer}
+.kc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.kc.arrastando{opacity:.32}
+.kc-t{font-weight:700;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.kc-s{font-size:12.5px;color:var(--mute);line-height:1.35}
+.kc-r{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
+.kc-v{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.kc-v.sem{font-weight:600;color:var(--faint);font-size:12.5px}
+.kc .av{width:22px;height:22px;font-size:9.5px}
+.px,.cst{display:flex;align-items:flex-start;gap:5px;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.35}
+.px .ic,.cst .ic{width:14px;height:14px;margin-top:1.5px}
+.px.atr{color:var(--bad)}.px.hoje{color:var(--warn)}.px.sem{color:var(--faint);font-weight:500}
+.cst{color:var(--faint)}.cst.warn{color:var(--warn)}.cst.ok{color:var(--ok)}.cst.bad{color:var(--bad)}
+.kempty{font-size:13px;color:var(--faint);padding:10px 4px;margin:0;text-align:center;line-height:1.4}
+.kghost{position:fixed;left:0;top:0;z-index:500;pointer-events:none;width:var(--w);margin:0;transform-origin:0 0;cursor:grabbing;box-shadow:0 18px 38px rgba(7,11,31,.3);border-color:var(--acc)}
+.kdrop{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:450;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(540px,calc(100vw - 28px))}
+body.kb-drag .kdrop{display:grid}
+body.kb-drag,body.kb-drag *{cursor:grabbing!important}
+.kdrop div{min-height:62px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;border:2px dashed;background:var(--card);box-shadow:0 10px 30px rgba(7,11,31,.22)}
+.kdrop .ic{width:20px;height:20px;stroke-width:2.2}
+.kdrop [data-drop=perdido]{color:var(--bad);border-color:var(--bad)}
+.kdrop [data-drop=ganho]{color:var(--ok);border-color:var(--ok)}
+.kdrop [data-drop=perdido].alvo{background:var(--bad);color:var(--card);border-style:solid}
+.kdrop [data-drop=ganho].alvo{background:var(--ok);color:var(--card);border-style:solid}
+.khint{margin:0}
+.crm .fchips button b{min-width:22px}
+.negban{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:10px 14px;border-radius:var(--r);background:var(--acc-bg);font-size:14px;line-height:1.4}
+.negban .ic{color:var(--acc)}
+.negban span{flex:1 1 240px}
+.negban button{border:0;background:none;padding:4px 2px;cursor:pointer;font:inherit;font-weight:700;color:var(--acc)}
+@media(max-width:860px){.kb{grid-auto-columns:min(84vw,300px);margin-right:-14px;padding-right:14px}.kdrop{bottom:calc(86px + env(safe-area-inset-bottom))}}
+</style>
+<section class="view crm" data-tab="n" aria-label="Negócios">
+  <header class="vh">
+    <div><h1>Negócios</h1><p class="note" id="crmNote"></p></div>
+    <div class="vha"><button class="btn ghost" type="button" id="kCsv"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Exportar planilha</button><button class="btn sky" type="button" id="kNovo"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Novo negócio</button></div>
+  </header>
+  <div class="card" id="crmOff" hidden>
+    <div><h2>Falta um passo para ligar o CRM</h2><p class="sub" id="crmOffSub">O quadro de negócios usa três tabelas novas no banco da equipe. Um admin ativa uma vez, em um minuto.</p></div>
+    <ol class="passos" id="crmPassos">
+      <li><b>Copie o código</b>Toque em "Copiar o código do CRM", logo abaixo.</li>
+      <li><b>Abra o Supabase</b>Projeto Skyneo, menu SQL Editor, "New query".</li>
+      <li><b>Cole e rode</b>Cole o código, clique em Run e recarregue esta página.</li>
+    </ol>
+    <div class="acts" id="crmAcoes"><button class="btn sky" type="button" id="crmSql"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar o código do CRM</button><a class="btn ghost" href="https://supabase.com/dashboard/project/bshypnekxmtntumpvhkq/sql/new" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg>Abrir o SQL Editor</a></div>
+  </div>
+  <div id="crmOn" class="view" hidden>
+    <div class="kstats" id="kst" aria-label="Resumo dos negócios"></div>
+    <div class="toolbar">
+      <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="kBusca" type="search" placeholder="Buscar por marca, contato ou dono" aria-label="Buscar negócios"></label>
+      <div class="fchips" id="kVis" role="group" aria-label="Mostrar"></div>
+      <select id="kDono" class="vt" aria-label="Dono do negócio"><option value="">Toda a equipe</option></select>
+      <select id="kCirc" aria-label="Circuito"><option value="">Todos os circuitos</option><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Jornada completa</option></select>
+    </div>
+    <div class="kb" id="kb" aria-label="Quadro de negócios por etapa" aria-describedby="khint"></div>
+    <div id="kbList" hidden></div>
+    <p class="note khint" id="khint">Arraste um cartão para mudar a etapa. No celular, segure o cartão meio segundo antes de arrastar. Para ganho ou perdido, solte o cartão nas faixas que aparecem embaixo, ou abra o negócio e use os botões.</p>
+  </div>
+  <div class="kdrop" aria-hidden="true"><div data-drop="perdido"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Perdido</div><div data-drop="ganho"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Ganho</div></div>
+</section>
+
 <section class="view hist" data-tab="h" aria-label="Histórico de propostas">
   <header class="vh">
     <div><h1>Histórico</h1><p class="note" id="histNote"></p></div>
@@ -726,10 +822,21 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
   </div>
   <div class="tbw"><div class="tbx"><table class="tb" id="acT"><thead><tr><th>Pessoa</th><th>Papel</th><th>Situação</th><th></th></tr></thead><tbody></tbody></table></div></div>
   <ul class="roles">
-    <li><b>Vendedor</b>Usa os geradores e vê só as próprias propostas.</li>
-    <li><b>Gerente</b>Vê o histórico e o painel da equipe inteira.</li>
-    <li><b>Admin</b>Também muda os pacotes dos circuitos e os acessos.</li>
+    <li><b>Vendedor</b>Usa os geradores e o CRM, e vê só as próprias propostas e negócios.</li>
+    <li><b>Gerente</b>Vê o histórico, o painel e os negócios da equipe inteira.</li>
+    <li><b>Admin</b>Também muda os pacotes, os acessos, a plataforma de assinatura e os negócios de todos.</li>
   </ul>
+  <div class="card" id="assCard">
+    <div class="card-h"><div><h2>Assinatura de contratos</h2><p class="sub">A plataforma que o botão "Abrir" de cada negócio do CRM abre. Vale para toda a equipe.</p></div></div>
+    <form id="assF" class="ass">
+      <label><span>Plataforma</span><select id="assP"><option value="autentique">Autentique</option><option value="zapsign">ZapSign</option><option value="clicksign">Clicksign</option><option value="docusign">DocuSign</option><option value="govbr">Assinador gov.br</option><option value="outra">Outra</option></select></label>
+      <label id="assNL" hidden><span>Nome</span><input id="assN" maxlength="40"></label>
+      <label class="u"><span>Endereço que o botão abre</span><input id="assU" type="url" maxlength="300" placeholder="https://"></label>
+      <button class="btn sky" type="submit">Salvar</button>
+    </form>
+    <p class="note" id="assMsg" role="status"></p>
+  </div>
+  <style>.ass{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.ass label{flex:1 1 180px}.ass label.u{flex:2 1 280px}</style>
 </section>
 
 <style>
@@ -873,10 +980,170 @@ body[data-t=p] .prev>.acts{position:sticky;top:12px;z-index:5;box-shadow:var(--s
 
 </div><!-- .main -->
 </div><!-- .col -->
+<style>
+/* ---------- negócio aberto (gaveta) e confirmações ---------- */
+.shell dialog{color:var(--ink)}
+.shell dialog::backdrop{background:rgba(7,11,31,.5)}
+.drw{position:fixed;inset:0 0 0 auto;margin:0;width:min(600px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--line);background:var(--bg);font-size:14.5px;line-height:1.5;overflow:hidden}
+.drw form{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+@media (prefers-reduced-motion:no-preference){.drw[open]{animation:drwIn .2s ease-out}.dlg[open]{animation:dlgIn .16s ease-out}}
+@keyframes drwIn{from{transform:translateX(28px);opacity:0}}
+@keyframes dlgIn{from{transform:translateY(8px);opacity:0}}
+.drh{background:var(--card);border-bottom:1px solid var(--line);padding:14px 18px;display:grid;gap:12px}
+.drh-t{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.drh h2{font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.2;overflow-wrap:anywhere}
+.eb{font:500 11.5px/1.3 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 3px}
+.drh .note{margin-top:3px}
+.xb{width:40px;height:40px;flex:none;border-radius:9px;border:1px solid var(--line2);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0}
+.xb:hover{background:var(--card2)}
+.etp{display:flex;gap:2px}
+.etp button{flex:1 1 0;min-width:0;min-height:36px;border:0;background:var(--card2);color:var(--mute);font-size:12.5px;font-weight:700;cursor:pointer;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%,9px 50%);padding:0 6px 0 13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etp button:first-child{clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%);border-radius:7px 0 0 7px;padding-left:8px}
+.etp button:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,9px 50%);border-radius:0 7px 7px 0}
+.etp button.feito{background:var(--acc-bg);color:var(--ink)}
+.etp button[aria-pressed=true]{background:var(--acc);color:light-dark(#FFFFFF,#070B1F)}
+.etp button:hover:not([disabled]){filter:brightness(.95)}
+.etp button:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;filter:brightness(.9)}
+.etp button[disabled]{cursor:default}
+.drh-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn.ganho{background:light-dark(#0A6B1A,#4FCB63);color:light-dark(#FFFFFF,#071A0C)}
+.btn.perdeu{color:var(--bad)}
+.res{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:9px 12px;border-radius:var(--r2);font-weight:600;font-size:14px;flex:1 1 100%}
+.res .ic{flex:none}
+.res span{flex:1 1 200px}
+.res.ganho{background:var(--ok-bg)}.res.ganho .ic{color:var(--ok)}
+.res.perdido{background:var(--card2);color:var(--mute)}
+.res .lk,.drh-a .lk{border:0;background:none;padding:4px 0;cursor:pointer;font:inherit;font-weight:700;font-size:14px}
+.drb{overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 28px;display:grid;gap:14px;align-content:start}
+.drb .card{gap:12px;scroll-margin-top:12px}
+.drb h3{font-size:15px;font-weight:800;line-height:1.3;margin:0;display:flex;align-items:center;gap:8px}
+.drb h3 .ic{color:var(--acc)}
+.drf{background:var(--card);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+.drf .note{flex:1 1 140px}
+.quick{display:flex;flex-wrap:wrap;gap:6px}
+.quick button{min-height:30px;padding:2px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:12.5px;font-weight:600;cursor:pointer;color:var(--mute)}
+.quick button:hover{color:var(--ink);border-color:var(--ink)}
+.tel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end}
+.pbox{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card2)}
+.pbox small{font-size:12.5px;color:var(--mute);line-height:1.4}
+.ctr-passos{margin:0;padding:0 0 0 20px;font-size:13.5px;color:var(--mute);display:grid;gap:3px}
+.ctr-passos b{color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0;display:grid}
+.tl li{position:relative;padding:0 0 12px 22px}
+.tl li::before{content:"";position:absolute;left:4px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.tl li::after{content:"";position:absolute;left:8px;top:19px;bottom:1px;width:1px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl li.tl-nota::before{background:var(--acc)}
+.tl li.tl-etapa::before{background:var(--deep)}
+.tl li.tl-contrato::before{background:var(--warn)}
+.tl li.vz{padding-left:0}.tl li.vz::before{display:none}
+.tl p{margin:0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.tl small{font-size:12px;color:var(--mute)}
+.dlg{border:0;border-radius:14px;padding:0;width:min(470px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:var(--card);box-shadow:0 24px 60px rgba(7,11,31,.35)}
+.dlg form{padding:20px;display:grid;gap:14px}
+.dlg h2{font-size:20px;font-weight:800;line-height:1.2}
+.planos{border:0;margin:0;padding:0;display:grid;gap:8px}
+.planos legend{font-size:13px;color:var(--mute);margin:0 0 6px;padding:0}
+.shell .planos label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r2);cursor:pointer;color:var(--ink);font-size:14px}
+.planos label:has(input:checked){border-color:var(--acc);background:var(--acc-bg)}
+.shell .planos input{width:18px;height:18px;min-height:0;padding:0;accent-color:var(--acc);flex:none;margin:0}
+.planos b{font-size:14.5px}
+.planos small{margin-left:auto;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums;text-align:right;line-height:1.35}
+.row2.passo{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:560px){.row2.passo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.drw{width:100vw;border-left:0}.drh h2{font-size:20px}.etp button{font-size:11.5px;padding:0 4px 0 12px}}
+</style>
+<dialog class="drw" id="drw" aria-labelledby="drwT">
+<form id="drwF" novalidate autocomplete="off">
+  <header class="drh">
+    <div class="drh-t"><div><p class="eb" id="drwE">Negócio</p><h2 id="drwT">Novo negócio</h2><p class="note" id="drwS"></p></div><button type="button" class="xb" id="drwX" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="etp" id="drwEtp" role="group" aria-label="Etapa do negócio"></div>
+    <div class="drh-a" id="drwRes"></div>
+  </header>
+  <div class="drb">
+    <section class="card">
+      <h3>Negócio</h3>
+      <label><span>Marca</span><input id="nMarca" maxlength="120" required placeholder="Nome da marca anunciante"></label>
+      <div class="row2">
+        <label><span>Valor (R$)</span><input id="nValor" type="number" min="0" step="1" inputmode="numeric"></label>
+        <label><span>Plano</span><select id="nPlano"><option value="">A definir</option><option value="alta">Alta Temporada</option><option value="temporada">Semestral</option><option value="anual">Anual</option></select></label>
+      </div>
+      <div class="row2">
+        <label><span>Circuito</span><select id="nCirc"><option value="">A definir</option><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Jornada completa</option></select></label>
+        <label><span>Segmento</span><select id="nSeg"></select></label>
+      </div>
+      <div class="row2">
+        <label><span>Como chegou</span><select id="nOrig"></select></label>
+        <label id="nDonoL" hidden><span>Dono do negócio</span><select id="nDono"></select></label>
+      </div>
+    </section>
+    <section class="card">
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Próximo passo</h3>
+      <div class="row2 passo">
+        <label><span>O que fazer</span><input id="nPasso" maxlength="140" placeholder="Ex.: ligar para apresentar a proposta"></label>
+        <label><span>Quando</span><input id="nPassoEm" type="date"></label>
+      </div>
+      <div class="quick" id="nQuick" role="group" aria-label="Datas rápidas"><button type="button" data-d="0">Hoje</button><button type="button" data-d="1">Amanhã</button><button type="button" data-d="3">Em 3 dias</button><button type="button" data-d="7">Em uma semana</button></div>
+    </section>
+    <section class="card">
+      <h3>Contato na marca</h3>
+      <label><span>Nome</span><input id="nContato" maxlength="80"></label>
+      <div class="row2">
+        <div class="tel"><label><span>WhatsApp</span><input id="nTel" inputmode="tel" maxlength="30" placeholder="(47) 99999-9999"></label><a class="btn ghost" id="nTelWa" target="_blank" rel="noopener" aria-label="Abrir conversa no WhatsApp" title="Abrir conversa no WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg></a></div>
+        <label><span>E-mail</span><input id="nEmail" type="email" maxlength="120"></label>
+      </div>
+    </section>
+    <section class="card" id="drwProp">
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Proposta</h3>
+      <div id="nPropBox" style="display:grid;gap:10px"></div>
+    </section>
+    <section class="card" id="drwCtr">
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>Contrato e assinatura</h3>
+      <p class="note" id="ctrPlat"></p>
+      <div class="acts"><a class="btn sky" id="ctrAbrir" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg><span id="ctrAbrirT">Abrir a plataforma</span></a><button class="btn ghost" type="button" id="ctrDados"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar dados do contrato</button></div>
+      <ol class="ctr-passos"><li>Na plataforma, suba o contrato da SkyNEO com os dados copiados e envie para a marca.</li><li>Cole aqui o link do documento.</li><li>Quando a marca assinar, marque <b>Assinado</b>: o negócio vai para ganho.</li></ol>
+      <label><span>Link do documento na plataforma</span><input id="nUrl" type="url" maxlength="500" placeholder="https://"></label>
+      <label><span>Situação da assinatura</span><select id="nCst"><option value="">Ainda não enviado</option><option value="enviado">Enviado, aguardando assinatura</option><option value="assinado">Assinado</option><option value="recusado">Recusado</option></select></label>
+      <div class="acts" id="ctrLinks"><a class="btn ghost sm" id="ctrWa" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Mandar o link pelo WhatsApp</a><button class="btn ghost sm" type="button" id="ctrCopiar"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar a mensagem</button><a class="btn ghost sm" id="ctrVer" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg>Abrir o documento</a></div>
+    </section>
+    <section class="card" id="drwTl">
+      <h3>Notas e histórico</h3>
+      <label><span>Nova nota</span><textarea id="nNota" maxlength="4000" placeholder="O que a marca disse, o que ficou combinado…" style="min-height:70px"></textarea></label>
+      <div><button class="btn ghost sm" type="button" id="nNotaBtn">Salvar nota</button></div>
+      <ol class="tl" id="nTl" aria-live="polite"></ol>
+    </section>
+  </div>
+  <footer class="drf"><button class="btn sky" type="submit" id="drwSalvar">Salvar</button><span class="note" id="drwMsg" role="status"></span><button class="btn ghost sm perdeu" type="button" id="drwDel">Excluir negócio</button></footer>
+</form>
+</dialog>
+
+<dialog class="dlg" id="dGanho" aria-labelledby="dGT">
+<form id="dGF">
+  <h2 id="dGT">Negócio ganho</h2>
+  <p class="note" id="dGS"></p>
+  <label><span>Circuito</span><select id="gCirc"><option value="h">Hotéis</option><option value="r">Restaurantes</option><option value="c">Jornada completa (hotéis + restaurantes)</option></select></label>
+  <fieldset class="planos" id="gPlanos"></fieldset>
+  <label><span>Valor fechado (R$)</span><input id="gValor" type="number" min="0" step="1" inputmode="numeric"></label>
+  <p class="note">A marca ocupa uma cota do circuito pelo tempo do plano (4, 6 ou 12 meses) e aparece no Painel.</p>
+  <div class="acts"><button class="btn ganho" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Marcar como ganho</button><button class="btn ghost" type="button" data-fechar>Cancelar</button></div>
+</form>
+</dialog>
+
+<dialog class="dlg" id="dPerdido" aria-labelledby="dPT">
+<form id="dPF">
+  <h2 id="dPT">Marcar como perdido</h2>
+  <p class="note" id="dPS"></p>
+  <label><span>Motivo</span><select id="pMot"></select></label>
+  <label><span>Detalhe (opcional)</span><input id="pDet" maxlength="200" placeholder="Ex.: fechou com outdoor na BR-101"></label>
+  <div class="acts"><button class="btn" type="submit">Marcar como perdido</button><button class="btn ghost" type="button" data-fechar>Cancelar</button></div>
+</form>
+</dialog>
+
 </div><!-- .shell -->
 
 <nav class="tabbar" aria-label="Ferramentas">
   <a href="#painel" data-nav="d"><svg class="ic" aria-hidden="true"><use href="#i-painel"/></svg>Painel</a>
+  <a href="#negocios" data-nav="n"><svg class="ic" aria-hidden="true"><use href="#i-neg"/></svg>Negócios</a>
   <a href="#historico" data-nav="h"><svg class="ic" aria-hidden="true"><use href="#i-hist"/></svg>Histórico</a>
   <a href="#propostas" data-nav="p"><svg class="ic" aria-hidden="true"><use href="#i-prop"/></svg>Propostas</a>
   <a href="#videos" data-nav="v"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>Vídeos</a>
@@ -1460,11 +1727,12 @@ $('capa').addEventListener('change', async e => {
 });
 $('capX').addEventListener('click', () => { setCapa(''); render(); });
 
-const NOMES = {d: 'Painel', h: 'Histórico', p: 'Propostas', v: 'Vídeos', e: 'Equipe'};
+const NOMES = {d: 'Painel', n: 'Negócios', h: 'Histórico', p: 'Propostas', v: 'Vídeos', e: 'Equipe'};
+let MSG_PEND = '';
 const GEN = {p: 'Monte a proposta em PDF no modelo do circuito e copie o texto para o WhatsApp.', v: 'Monte o vídeo do anúncio no formato da tela do totem e a cena do lobby.'};
 function showTab() {
   const antes = tab;
-  tab = {'#videos': 'v', '#historico': 'h', '#painel': 'd', '#equipe': 'e', '#propostas': 'p'}[location.hash] || 'd';
+  tab = {'#videos': 'v', '#historico': 'h', '#painel': 'd', '#equipe': 'e', '#propostas': 'p', '#negocios': 'n'}[location.hash] || 'd';
   if (tab === 'e' && eu && eu.papel !== 'admin') tab = 'd';
   document.body.dataset.t = tab;
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -1473,7 +1741,8 @@ function showTab() {
   if (tab === 'h') carregarHist();
   if (tab === 'e') carregarAcessos();
   if (tab === 'd') carregarPainel();
-  msg('');
+  if (tab === 'n') carregarCRM();
+  msg(MSG_PEND); MSG_PEND = '';
   if (antes !== tab) scrollTo(0, 0);
   requestAnimationFrame(() => { fit($('cenaFit')); [...$('pages').children].forEach(fit); paint(); });
 }
@@ -1583,7 +1852,8 @@ $('pdfBtn').addEventListener('click', async () => {
     for (let i = 0; i < ps.length; i++) { const c = await shoot(ps[i], 794, 1123, 2); if (i) doc.addPage('a4', 'portrait'); doc.addImage(c.toDataURL('image/jpeg', .88), 'JPEG', 0, 0, 210, 297); }
     const blob = doc.output('blob'); await busy(false);
     await downloads.save({filename: nome(d, 'proposta A4') + '.pdf', data: blob});
-    msg(await registrar(d) ? 'PDF baixado e guardado no histórico.' : 'PDF baixado. Não deu para guardar no histórico agora.');
+    const reg = await registrar(d);
+    msg(reg ? 'PDF baixado e guardado no histórico.' + (reg.neg ? ` No CRM: negócio ${reg.neg}.` : '') : 'PDF baixado. Não deu para guardar no histórico agora.');
   } catch (e) { await busy(false); msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não deu para salvar o PDF agora. Tente de novo.'); }
   lock(false);
 });
@@ -1690,7 +1960,7 @@ const iniciais = n => { const p = String(n || '').trim().split(/\s+/).map(x => x
 const primeiroNome = n => String(n || '').trim().split(/\s+/)[0] || '';
 const av = n => `<span class="av" aria-hidden="true">${esc(iniciais(n))}</span>`;
 let toastT;
-function avisar(t) { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, 5000); }
+function avisar(t) { const e = $('toast'), d = [...document.querySelectorAll('dialog[open]')].pop() || document.body; if (e.parentNode !== d) d.appendChild(e); e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, 5000); }
 async function copiarTexto(t) {
   try { await navigator.clipboard.writeText(t); return true; }
   catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} a.remove(); return ok; }
@@ -1727,20 +1997,57 @@ function demoClient() {
       status_em: st === 'enviada' ? null : st === 'negociacao' ? iso(agora - Math.floor(rnd() * Math.min(idade, 19)) * dia - 36e5) : iso(Math.min(agora - 36e5, t + (2 + Math.floor(rnd() * 11)) * dia))});
   }
   P.sort((a, b) => b.criado_em.localeCompare(a.criado_em));
+  // negócios: o mais recente de cada marca vira um negócio, mais alguns leads ainda sem proposta
+  const diaISO = k => isoDia(new Date(agora + k * dia));
+  const contatos = ['Juliana Prado', 'Rafael Moura', 'Camila Duarte', 'Bruno Teixeira', 'Fernanda Lima', 'Diego Martins', 'Patrícia Rocha', 'Thiago Nunes', 'Aline Ferraz'];
+  const passosD = ['Ligar para apresentar a proposta', 'Mandar o vídeo de exemplo', 'Visita com o dono da marca', 'Cobrar retorno da proposta', 'Ajustar o pacote anual', 'Mandar o contrato'];
+  const N = [], AT = [], vistas = new Set(); let na = 0;
+  const atv = (nid, tipo, texto, t, autor) => AT.push({id: ++na, negocio_id: nid, criado_em: iso(t), autor_id: null, autor_nome: autor, tipo, texto});
+  P.forEach(p => {
+    if (vistas.has(p.marca) || N.length >= 15) return; vistas.add(p.marca);
+    const et = p.status === 'fechada' ? 'ganho' : p.status === 'perdida' ? 'perdido' : p.status === 'negociacao' ? (rnd() < .45 ? 'contrato' : 'negociacao') : 'proposta';
+    const ab = !['ganho', 'perdido'].includes(et), cst = et === 'ganho' ? 'assinado' : et === 'contrato' ? pick(['enviado', 'enviado', null]) : null;
+    const id = N.length + 1, t0 = Date.parse(p.criado_em), t1 = Date.parse(p.status_em || p.criado_em), temPasso = ab && rnd() > .15;
+    N.push({id, criado_em: p.criado_em, atualizado_em: iso(t1), etapa_em: iso(t1), dono_id: p.vendedor_id, dono_nome: p.vendedor_nome, marca: p.marca, contato: pick(contatos), telefone: `(47) 9${8100 + Math.floor(rnd() * 1800)}-${1000 + Math.floor(rnd() * 8999)}`, email: null,
+      segmento: p.dados.campos.segmento, origem: pick(ORIGENS), circuito: p.circuito, etapa: et, valor: p.valor, plano: p.plano, proposta_id: p.id, contrato_url: cst ? 'https://painel.autentique.com.br/' : null, contrato_status: cst, contrato_em: cst ? iso(t1) : null,
+      proximo_passo: temPasso ? pick(passosD) : null, proximo_em: temPasso ? diaISO(Math.floor(rnd() * 13) - 4) : null, motivo_perda: et === 'perdido' ? pick(MOTIVOS) : null});
+    atv(id, 'criado', 'Negócio criado em Proposta enviada.', t0, p.vendedor_nome);
+    if (et !== 'proposta') atv(id, 'etapa', `Proposta enviada → ${ETN[et]}.`, t1, p.vendedor_nome);
+    if (cst) atv(id, 'contrato', cst === 'assinado' ? 'Contrato assinado.' : 'Contrato enviado para assinatura.', t1 + 36e5, p.vendedor_nome);
+  });
+  [['Pousada Vento Sul', 'lead'], ['Academia Orla Fit', 'lead'], ['Chocolateria da Serra', 'lead'], ['Barco Pirata BC', 'contato'], ['Hostel Centro BC', 'contato'], ['Clínica Sorriso Praia', 'contato']].forEach(([marca, et], i) => {
+    const v = i % 4, id = N.length + 1, t = agora - (2 + i * 3) * dia;
+    N.push({id, criado_em: iso(t), atualizado_em: iso(t), etapa_em: iso(t), dono_id: v === 3 ? 'demo' : 'v' + v, dono_nome: vend[v], marca, contato: pick(contatos), telefone: null, email: null, segmento: null, origem: pick(ORIGENS), circuito: i % 2 ? 'h' : 'r', etapa: et,
+      valor: et === 'contato' ? [30000, 41800, 12000][i % 3] : null, plano: null, proposta_id: null, contrato_url: null, contrato_status: null, contrato_em: null, proximo_passo: pick(passosD), proximo_em: diaISO(i - 1), motivo_perda: null});
+    atv(id, 'criado', `Negócio criado em ${ETN[et]}.`, t, vend[v]);
+  });
+  N.sort((a, b) => b.criado_em.localeCompare(a.criado_em)); AT.sort((a, b) => b.criado_em.localeCompare(a.criado_em));
   const T = {
-    equipe: [{user_id: 'demo', nome: 'Você', email: 'voce@exemplo.com', papel: 'admin', whatsapp: null}, {email: 'marina@exemplo.com'}, {email: 'pedro@exemplo.com'}, {email: 'ana@exemplo.com'}],
+    equipe: [{user_id: 'demo', nome: 'Você', email: 'voce@exemplo.com', papel: 'admin', whatsapp: null}, {user_id: 'v0', nome: 'Marina Costa', email: 'marina@exemplo.com'}, {user_id: 'v1', nome: 'Pedro Alves', email: 'pedro@exemplo.com'}, {user_id: 'v2', nome: 'Ana Souza', email: 'ana@exemplo.com'}],
+    negocios: N, atividades: AT, ajustes: [{chave: 'assinatura', valor: {id: 'autentique', nome: 'Autentique', url: 'https://painel.autentique.com.br/'}}],
     acessos: [{email: 'voce@exemplo.com', nome: 'Você', papel: 'admin'}, {email: 'marina@exemplo.com', nome: 'Marina Costa', papel: 'gerente'}, {email: 'pedro@exemplo.com', nome: 'Pedro Alves', papel: 'vendedor'}, {email: 'ana@exemplo.com', nome: 'Ana Souza', papel: 'vendedor'}, {email: 'lucas@exemplo.com', nome: 'Lucas Prado', papel: 'vendedor'}],
     circuitos: Object.entries(CFD).map(([id, dados]) => ({id, dados})),
     textos: [{segmento: 'Restaurante e bar', ordem: 1, argumento: 'Turistas e moradores escolhem onde comer olhando ao redor. {marca} aparece no momento em que o público decide a próxima refeição.', ideias: 'Prato do dia em destaque\nCardápio pelo QR code', faixas: 'Sua próxima\nmesa está\naqui perto', frase: 'Cozinha da casa e ambiente acolhedor', impacto: 'que fome…', chamada: 'Veja o cardápio'}],
     propostas: P};
+  const NOVO = {propostas: {status: 'enviada', plano: null, valor: null, status_em: null}, negocios: {etapa: 'lead', valor: null, plano: null, proposta_id: null, contrato_url: null, contrato_status: null, contrato_em: null, proximo_passo: null, proximo_em: null, motivo_perda: null}};
+  const regAtv = (nid, tipo, texto) => T.atividades.unshift({id: 1e6 + T.atividades.length, negocio_id: nid, criado_em: iso(Date.now()), autor_id: 'demo', autor_nome: 'Você', tipo, texto});
+  const emular = (x, u) => { // o que os gatilhos do banco fazem com um negócio
+    const now = iso(Date.now());
+    if ('etapa' in u && u.etapa !== x.etapa) { const pl = PLANO[u.plano || x.plano]; regAtv(x.id, 'etapa', `${ETN[x.etapa]} → ${ETN[u.etapa]}${u.etapa === 'ganho' && pl ? '. Plano ' + pl : ''}${u.etapa === 'perdido' && u.motivo_perda ? '. Motivo: ' + u.motivo_perda : ''}.`); x.etapa_em = now; }
+    if ('proposta_id' in u && u.proposta_id != null && u.proposta_id !== x.proposta_id) regAtv(x.id, 'proposta', 'Proposta ligada ao negócio.');
+    if ('contrato_status' in u && u.contrato_status !== x.contrato_status) { x.contrato_em = now; regAtv(x.id, 'contrato', {enviado: 'Contrato enviado para assinatura.', assinado: 'Contrato assinado.', recusado: 'Contrato recusado.'}[u.contrato_status] || 'Contrato marcado como não enviado.'); }
+    if ('dono_id' in u && u.dono_id !== x.dono_id) regAtv(x.id, 'dono', `Negócio passado para ${u.dono_nome || 'outra pessoa'}.`);
+    x.atualizado_em = now; };
   const q = t => { const st = {f: [], op: 'sel'}; const o = {
     select() { return o; }, order() { return o; }, limit() { return o; }, eq(k, v) { st.f.push([k, v]); return o; },
     maybeSingle() { return Promise.resolve({data: T.equipe[0], error: null}); },
     update(u) { st.op = 'upd'; st.u = u; return o; }, delete() { st.op = 'del'; return o; },
-    upsert(r) { T[t] = T[t].filter(x => x.email !== r.email).concat([{...r}]); return Promise.resolve({error: null}); },
-    insert(r) { T[t].unshift({id: T[t].length + 1, criado_em: iso(Date.now()), status: 'enviada', plano: null, valor: null, status_em: null, ...r}); return Promise.resolve({error: null}); },
+    upsert(r) { const k = 'chave' in r ? 'chave' : 'email'; T[t] = T[t].filter(x => x[k] !== r[k]).concat([{...r}]); return Promise.resolve({error: null}); },
+    insert(r) { const now = iso(Date.now()), row = {id: Math.max(0, ...T[t].map(x => Number(x.id) || 0)) + 1, criado_em: now, ...(NOVO[t] || {}), ...(t === 'negocios' ? {atualizado_em: now, etapa_em: now} : {}), ...r};
+      T[t].unshift(row); if (t === 'negocios') regAtv(row.id, 'criado', `Negócio criado em ${ETN[row.etapa]}.`);
+      const pr = Promise.resolve({data: {...row}, error: null}), ch = {select: () => ch, single: () => pr, then: (a, b) => pr.then(a, b)}; return ch; },
     then(res, rej) { const m = x => st.f.every(([k, v]) => x[k] === v);
-      if (st.op === 'upd') T[t].filter(m).forEach(x => Object.assign(x, st.u));
+      if (st.op === 'upd') T[t].filter(m).forEach(x => { if (t === 'negocios') emular(x, st.u); Object.assign(x, st.u); });
       if (st.op === 'del') T[t] = T[t].filter(x => !m(x));
       return Promise.resolve({data: st.op === 'sel' ? T[t].map(x => ({...x})) : null, error: null}).then(res, rej); } };
     return o; };
@@ -1758,9 +2065,11 @@ async function registrar(d) {
   const dados = {circ, cf: readCF(), campos: Object.fromEntries(PCAMPOS.map(k => [k, $(k).value]))};
   if (circ === 'c') { dados.h = {...DEF.h, ...(CV.h || {})}; dados.r = {...DEF.r, ...(CV.r || {})}; }
   const resumo = {alta: `${d.tn}x ${brl(d.tm)}`, semestral: d.em > 0 ? `${d.en}x ${brl(d.em)}` : '', anual: `${d.an}x ${brl(d.am)}`, vista: d.vista ? brl(d.vista) : '', telas: d.n};
-  const {error} = await sb.from('propostas').insert({vendedor_id: uid, vendedor_nome: d.vendedor || (eu && eu.nome) || '', marca: d.nomeM, circuito: circ, resumo, dados});
-  if (!error) { DADOS_EM = 0; carregarDados(); }
-  return !error;
+  const {data: nova, error} = await sb.from('propostas').insert({vendedor_id: uid, vendedor_nome: d.vendedor || (eu && eu.nome) || '', marca: d.nomeM, circuito: circ, resumo, dados}).select('id').single();
+  if (error) return false;
+  DADOS_EM = 0; await carregarDados();
+  let neg = ''; try { neg = await ligarAoCRM(nova && nova.id, d); } catch (e) {}
+  return {neg};
 }
 const aberta = p => ['enviada', 'negociacao'].includes(p.status || 'enviada');
 function contarAbertas() { const n = HIST.filter(aberta).length; document.querySelectorAll('[data-cnt=ab]').forEach(e => { e.textContent = n; e.hidden = !n; }); }
@@ -1816,7 +2125,8 @@ function abrirProposta(id) {
   circ = ['r', 'c'].includes(D.circ) ? D.circ : 'h';
   CV[circ] = D.cf || null; if (circ === 'c') { CV.h = D.h || null; CV.r = D.r || null; }
   writeCF(Object.assign({}, DEF[circ], CV[circ] || {})); applyCirc(); render();
-  location.hash = '#propostas'; msg(`Proposta de ${p.marca} aberta. Ajuste o que quiser e baixe de novo.`);
+  MSG_PEND = `Proposta de ${p.marca} aberta. Ajuste o que quiser e baixe de novo.`;
+  if (location.hash === '#propostas') showTab(); else location.hash = '#propostas';
 }
 $('conteudo').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) abrirProposta(b.dataset.id); });
 $('csvBtn').addEventListener('click', async () => {
@@ -1857,6 +2167,7 @@ $('conteudo').addEventListener('change', async e => {
   const {error} = await sb.from('propostas').update(upd).eq('id', p.id);
   if (error) { avisar('Não deu para mudar a situação agora. Tente de novo.'); el.disabled = false; return; }
   Object.assign(p, upd); contarAbertas();
+  await syncNegDaProposta(p);
   await carregarDados(true);
   if (tab === 'd') desenharPainel(false); else mostrarHist();
   const de = $('conteudo').querySelector(`select[data-${campo}="${Number(p.id)}"]`) || $('conteudo').querySelector(`select[data-st="${Number(p.id)}"]`); if (de) de.focus();
@@ -2019,7 +2330,7 @@ $('dCirc').addEventListener('change', () => desenharPainel(false));
 })();
 
 /* ---------- login ---------- */
-function sairTela(t) { document.body.classList.add('deslogado'); document.body.classList.remove('adm', 'vt', 'carregando'); eu = null; uid = null; HIST = []; OCUP = []; DADOS_EM = 0; document.title = 'Entrar · SkyNEO Equipe'; if (t != null) $('lmsg').textContent = t; }
+function sairTela(t) { document.body.classList.add('deslogado'); document.body.classList.remove('adm', 'vt', 'carregando'); ['drw', 'dGanho', 'dPerdido'].forEach(k => { if ($(k).open) $(k).close(); }); eu = null; uid = null; HIST = []; OCUP = []; DADOS_EM = 0; NEG = []; NEG_EM = 0; NEG_VINC = null; EQ = []; banner(); document.title = 'Entrar · SkyNEO Equipe'; if (t != null) $('lmsg').textContent = t; }
 async function entrar(session) {
   uid = session.user.id;
   const {data: row, error} = await sb.from('equipe').select('nome, papel, whatsapp, email').eq('user_id', uid).maybeSingle();
@@ -2037,6 +2348,7 @@ async function entrar(session) {
   if (!DEMO && !$('vendedor').value) $('vendedor').value = eu.nome || '';
   if (eu.whatsapp && !$('whats').value) $('whats').value = eu.whatsapp;
   makeQR(); thumbs(); render(); showTab();
+  carregarCRM();
 }
 function iniciarAuth() {
   if (DEMO) { sb = demoClient(); document.body.classList.add('demo'); $('demoBar').hidden = false; entrar({user: {id: 'demo'}}); return; }
@@ -2090,6 +2402,7 @@ const linkEquipe = () => location.origin + '/equipe/';
 const convite = (nome, email) => `Oi, ${primeiroNome(nome)}! Seu acesso à área da equipe SkyNEO está liberado.\n\n1. Abra ${linkEquipe()}\n2. Toque em "Primeiro acesso? Crie sua senha"\n3. Use o e-mail ${email} e escolha a sua senha`;
 async function carregarAcessos() {
   if (!sb || !eu || eu.papel !== 'admin') return;
+  preencherAss();
   const [a, q] = await Promise.all([sb.from('acessos').select('email, nome, papel').order('criado_em'), sb.from('equipe').select('email')]);
   if (a.error) { $('acMsg').textContent = 'Não deu para carregar os acessos agora.'; return; }
   const com = new Set((q.data || []).map(x => (x.email || '').toLowerCase())), meu = (eu.email || '').toLowerCase();
@@ -2132,6 +2445,566 @@ $('capBtn').addEventListener('click', async () => {
     await downloads.save({filename: nome(d, 'quadro', 1) + '.png', data: blob}); msg('Quadro salvo. Se a mesma marca tiver proposta, envie em "Anúncio na capa".');
   } catch (e) { msg(e && e.code === 'declined' ? 'Download cancelado.' : 'Não deu para salvar agora. Tente de novo.'); }
   lock(false);
+});
+
+/* ---------- negócios: CRM em quadro, ligado às propostas e à assinatura de contratos ---------- */
+const ETAPAS = [
+  {k: 'lead', t: 'Lead', c: 'Lead', p: .1, vazio: 'Toque em + para pôr aqui uma marca a abordar.'},
+  {k: 'contato', t: 'Contato feito', c: 'Contato', p: .2, vazio: 'Marcas com quem já houve conversa.'},
+  {k: 'proposta', t: 'Proposta enviada', c: 'Proposta', p: .4, vazio: 'Cada PDF baixado em Propostas entra aqui sozinho.'},
+  {k: 'negociacao', t: 'Negociação', c: 'Negociação', p: .6, vazio: 'Arraste para cá quando a marca responder.'},
+  {k: 'contrato', t: 'Contrato para assinar', c: 'Contrato', p: .9, vazio: 'Contratos enviados para assinatura.'}];
+const ETN = {lead: 'Lead', contato: 'Contato feito', proposta: 'Proposta enviada', negociacao: 'Negociação', contrato: 'Contrato para assinar', ganho: 'Ganho', perdido: 'Perdido'};
+const ORD = Object.fromEntries(ETAPAS.map((e, i) => [e.k, i]));
+const ORIGENS = ['Indicação', 'Instagram', 'Site ou WhatsApp', 'Evento ou feira', 'Prospecção ativa', 'Hotel ou restaurante parceiro', 'Outra'];
+const MOTIVOS = ['Preço', 'Sem verba agora', 'Escolheu outra mídia', 'Parou de responder', 'Fora do perfil do circuito', 'Outro'];
+const ASSIN = {
+  autentique: {nome: 'Autentique', url: 'https://painel.autentique.com.br/'},
+  zapsign: {nome: 'ZapSign', url: 'https://app.zapsign.com.br/'},
+  clicksign: {nome: 'Clicksign', url: 'https://app.clicksign.com/'},
+  docusign: {nome: 'DocuSign', url: 'https://app.docusign.com/'},
+  govbr: {nome: 'Assinador gov.br', url: 'https://assinador.iti.br/'}};
+const CST = {enviado: ['Aguardando assinatura', 'warn'], assinado: ['Contrato assinado', 'ok'], recusado: ['Contrato recusado', 'bad']};
+const CIRC_CURTO = {h: 'Hotéis', r: 'Restaurantes', c: 'Jornada completa'};
+const CAMPOS_NEG = 'id, criado_em, atualizado_em, etapa_em, dono_id, dono_nome, marca, contato, telefone, email, segmento, origem, circuito, etapa, valor, plano, proposta_id, contrato_url, contrato_status, contrato_em, proximo_passo, proximo_em, motivo_perda';
+let NEG = [], NEG_EM = 0, CRM_OFF = false, NEGF = {q: '', dono: '', c: '', vis: 'aberto'}, AJ = {assinatura: {id: 'autentique', ...ASSIN.autentique}};
+let NEG_VINC = null, EQ = [], DRW = null, sujo = false, suprimirClique = false, GN = null, GOPS = [], PN = null, delT = 0;
+
+const abertoN = n => !['ganho', 'perdido'].includes(n.etapa);
+const norm = s => String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const propDe = n => n && n.proposta_id != null ? HIST.find(p => String(p.id) === String(n.proposta_id)) || null : null;
+const valorNeg = n => n.valor != null && n.valor !== '' ? Number(n.valor) || 0 : (p => p ? valorRef(p) : 0)(propDe(n));
+const podeEditarNeg = n => !!eu && (eu.papel === 'admin' || !n || !n.id || n.dono_id === uid);
+const vePorTodos = () => !!eu && ['admin', 'gerente'].includes(eu.papel);
+const isoDia = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+const hojeISO = () => isoDia(new Date());
+const somaDias = k => { const d = new Date(); d.setDate(d.getDate() + k); return isoDia(d); };
+const diaCurto = s => dataCurta(String(s).slice(0, 10) + 'T12:00:00');
+const dataBR = s => new Date(s).toLocaleDateString('pt-BR');
+const urlOk = u => /^https:\/\/\S+$/i.test(String(u || '').trim());
+const crmFaltando = e => !!e && (['42P01', 'PGRST205', 'PGRST204', 'PGRST200'].includes(e.code) || /does not exist|schema cache|could not find/i.test(e.message || ''));
+const erroNeg = e => crmFaltando(e) ? 'O CRM ainda não foi ativado no banco. Peça a um admin.' : (e && (e.code === '42501' || /row-level security|permission/i.test(e.message || ''))) ? 'Sem permissão para mudar este negócio.' : 'Não deu para salvar agora. Tente de novo.';
+const nomeAss = () => (AJ.assinatura && AJ.assinatura.nome) || 'Autentique';
+function foneWa(t) { const raw = String(t || '').trim(); let d = raw.replace(/\D/g, ''); if (!d) return ''; if (!raw.startsWith('+') && d.length <= 11) d = '55' + d.replace(/^0+/, ''); return d; }
+const waLink = (tel, txt) => { const f = foneWa(tel); return `https://wa.me/${f}${txt ? '?text=' + encodeURIComponent(txt) : ''}`; };
+const msgAssinar = n => `Oi${n.contato ? ', ' + primeiroNome(n.contato) : ''}! Segue o contrato da SkyNEO para ${n.marca}, pronto para assinar pelo celular:\n${n.contrato_url}\n\nQualquer dúvida, é só me chamar.${eu && eu.nome ? `\n${eu.nome} · SkyNEO` : ''}`;
+
+/* ---------- leitura ---------- */
+async function carregarCRM(forcar) {
+  if (!sb || !uid) return false;
+  if (!forcar && NEG_EM && Date.now() - NEG_EM < 20000) { if (tab === 'n') mostrarCRM(); return true; }
+  if (tab === 'n' && !NEG_EM) $('crmNote').textContent = 'Carregando…';
+  const [a, b] = await Promise.all([
+    sb.from('negocios').select(CAMPOS_NEG).order('criado_em', {ascending: false}).limit(2000),
+    sb.from('ajustes').select('chave, valor'),
+    carregarDados()]);
+  if (a.error) { CRM_OFF = crmFaltando(a.error); NEG = []; if (tab === 'n') mostrarCRM(a.error); return false; }
+  CRM_OFF = false; NEG = a.data || []; NEG_EM = Date.now();
+  (b.data || []).forEach(x => { if (x.chave === 'assinatura' && x.valor && urlOk(x.valor.url)) AJ.assinatura = x.valor; });
+  if (eu && eu.papel === 'admin' && !EQ.length) { const q = await sb.from('equipe').select('user_id, nome'); EQ = (q.data || []).filter(x => x.user_id && x.nome); }
+  contarAtrasados(); opcoesDono();
+  if (tab === 'n') mostrarCRM();
+  if (tab === 'e') preencherAss();
+  return true;
+}
+function contarAtrasados() {
+  const h = hojeISO(), n = NEG.filter(x => abertoN(x) && x.dono_id === uid && x.proximo_em && x.proximo_em < h).length;
+  document.querySelectorAll('[data-cnt=atr]').forEach(e => { e.textContent = n; e.hidden = !n; });
+}
+function opcoesDono() {
+  if (!vePorTodos()) return;
+  const donos = new Map();
+  NEG.forEach(n => { if (n.dono_id && n.dono_id !== uid) donos.set(n.dono_id, n.dono_nome || 'Sem nome'); });
+  EQ.forEach(x => { if (x.user_id !== uid) donos.set(x.user_id, x.nome); });
+  $('kDono').innerHTML = '<option value="">Toda a equipe</option><option value="eu">Só os meus</option>' + [...donos].sort((a, b) => a[1].localeCompare(b[1], 'pt-BR')).map(([id, nome]) => `<option value="${esc(id)}">${esc(nome)}</option>`).join('');
+  $('kDono').value = [...$('kDono').options].some(o => o.value === NEGF.dono) ? NEGF.dono : '';
+}
+function filtrarNeg() {
+  const q = norm(NEGF.q);
+  return NEG.filter(n => (!q || norm(n.marca).includes(q) || norm(n.contato).includes(q) || norm(n.dono_nome).includes(q))
+    && (!NEGF.c || n.circuito === NEGF.c)
+    && (!NEGF.dono || (NEGF.dono === 'eu' ? n.dono_id === uid : n.dono_id === NEGF.dono)));
+}
+
+/* ---------- quadro ---------- */
+function mostrarCRM(err) {
+  const on = !CRM_OFF && !err;
+  $('crmOff').hidden = on; $('crmOn').hidden = !on; $('kNovo').hidden = !on; $('kCsv').hidden = !on;
+  if (!on) {
+    const adm = eu && eu.papel === 'admin';
+    $('crmNote').textContent = CRM_OFF ? 'O CRM ainda não foi ativado no banco da equipe.' : 'Não deu para carregar os negócios agora. Tente de novo.';
+    $('crmOff').hidden = !CRM_OFF;
+    $('crmPassos').hidden = !adm; $('crmAcoes').hidden = !adm;
+    $('crmOffSub').textContent = adm ? 'O quadro de negócios usa três tabelas novas no banco da equipe. Um admin ativa uma vez, em um minuto.' : 'O quadro de negócios ainda não foi ligado no banco da equipe. Peça à Eliane para ativar: leva um minuto.';
+    return;
+  }
+  $('crmNote').textContent = (vePorTodos() ? 'Os negócios da equipe inteira.' : 'Os seus negócios.') + ' Arraste os cartões entre as etapas.';
+  const base = filtrarNeg(), cnt = k => base.filter(n => k === 'aberto' ? abertoN(n) : n.etapa === k).length;
+  $('kVis').innerHTML = [['aberto', 'Em aberto'], ['ganho', 'Ganhos'], ['perdido', 'Perdidos']].map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${NEGF.vis === k}">${t}<b>${cnt(k)}</b></button>`).join('');
+  resumoNeg(base);
+  const q = NEGF.vis === 'aberto';
+  $('kb').hidden = !q; $('khint').hidden = !q; $('kbList').hidden = q;
+  if (q) desenharQuadro(base.filter(abertoN)); else desenharListaNeg(base.filter(n => n.etapa === NEGF.vis));
+}
+function resumoNeg(L) {
+  const A = L.filter(abertoN), m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
+  const tot = A.reduce((a, n) => a + valorNeg(n), 0), pond = A.reduce((a, n) => a + valorNeg(n) * (ETAPAS[ORD[n.etapa]] || ETAPAS[0]).p, 0);
+  const ass = A.filter(n => n.etapa === 'contrato' && n.contrato_status !== 'assinado').length;
+  const G = L.filter(n => n.etapa === 'ganho' && new Date(n.etapa_em) >= m0), gv = G.reduce((a, n) => a + valorNeg(n), 0);
+  $('kst').innerHTML = [
+    ['Em aberto', brl(tot), plural(A.length, 'negócio', 'negócios')],
+    ['Previsão ponderada', brl(pond), '<span title="Lead 10%, Contato 20%, Proposta 40%, Negociação 60%, Contrato 90%">pela chance de cada etapa</span>'],
+    ['Contratos para assinar', ass.toLocaleString('pt-BR'), ass ? 'na etapa Contrato' : 'nenhum esperando'],
+    ['Ganho neste mês', brl(gv), plural(G.length, 'negócio', 'negócios')]
+  ].map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
+}
+function passoNeg(n) {
+  if (!abertoN(n)) return '';
+  if (!n.proximo_em && !n.proximo_passo) return `<span class="px sem">${ic('alert')}Sem próximo passo</span>`;
+  const h = hojeISO(), q = n.proximo_em, cls = q && q < h ? 'atr' : q === h ? 'hoje' : '';
+  const quando = !q ? '' : q === h ? 'hoje' : q === somaDias(1) ? 'amanhã' : q < h ? `venceu ${diaCurto(q)}` : diaCurto(q);
+  return `<span class="px ${cls}">${ic('cal')}<span>${esc(n.proximo_passo || 'Próximo passo')}${quando ? ` · ${quando}` : ''}</span></span>`;
+}
+function chipCtr(n) {
+  const s = CST[n.contrato_status];
+  if (s) return `<span class="cst ${s[1]}">${ic('pen')}${s[0]}</span>`;
+  return n.etapa === 'contrato' ? `<span class="cst">${ic('pen')}Contrato ainda não enviado</span>` : '';
+}
+function cartao(n) {
+  const d = diasDesde(n.etapa_em || n.criado_em), v = valorNeg(n);
+  const sub = [n.contato, CIRC_CURTO[n.circuito]].filter(Boolean).join(' · ');
+  return `<article class="kc${podeEditarNeg(n) ? '' : ' ro'}" tabindex="0" data-neg="${Number(n.id)}" aria-label="${esc(n.marca)}, ${v ? brl(v) : 'sem valor'}${n.dono_nome ? ', de ' + esc(n.dono_nome) : ''}">
+    <b class="kc-t">${esc(n.marca)}</b>${sub ? `<span class="kc-s">${esc(sub)}</span>` : ''}
+    <div class="kc-r">${v ? `<span class="kc-v">${brl(v)}</span>` : '<span class="kc-v sem">sem valor</span>'}${vePorTodos() && n.dono_nome ? `<span title="${esc(n.dono_nome)}">${av(n.dono_nome)}</span>` : ''}</div>
+    ${passoNeg(n)}${chipCtr(n)}${d >= 15 ? `<span class="px atr">${ic('alert')}${d} dias nesta etapa</span>` : ''}</article>`;
+}
+function desenharQuadro(L) {
+  const by = Object.fromEntries(ETAPAS.map(e => [e.k, []]));
+  L.forEach(n => (by[n.etapa] || by.lead).push(n));
+  const ordem = (a, b) => (a.proximo_em || '9999').localeCompare(b.proximo_em || '9999') || String(a.etapa_em).localeCompare(String(b.etapa_em));
+  $('kb').innerHTML = ETAPAS.map((e, i) => {
+    const C = by[e.k].sort(ordem), tot = C.reduce((a, n) => a + valorNeg(n), 0);
+    return `<section class="kcol" data-etapa="${e.k}" aria-label="${esc(e.t)}, ${plural(C.length, 'negócio', 'negócios')}">
+      <header class="kh"><div class="kh-t"><h2>${esc(e.t)}</h2><button type="button" class="kadd" data-novo="${e.k}" aria-label="Novo negócio em ${esc(e.t)}" title="Novo negócio nesta etapa">${ic('plus')}</button></div>
+      <p><b>${brl(tot)}</b> · ${plural(C.length, 'negócio', 'negócios')}</p>
+      <div class="kprog" aria-hidden="true">${ETAPAS.map((_, j) => `<i${j <= i ? ' class="on"' : ''}></i>`).join('')}</div></header>
+      <div class="kcards">${C.map(cartao).join('') || `<p class="kempty">${e.vazio}</p>`}</div></section>`;
+  }).join('');
+}
+function desenharListaNeg(L) {
+  const g = NEGF.vis === 'ganho';
+  L.sort((a, b) => String(b.etapa_em).localeCompare(String(a.etapa_em)));
+  $('kbList').innerHTML = `<div class="tbw"><div class="tbx"><table class="tb"><thead><tr><th>Marca</th><th class="vt">Dono</th><th class="num">Valor</th><th>${g ? 'Plano' : 'Motivo'}</th><th>${g ? 'Ganho em' : 'Perdido em'}</th><th></th></tr></thead><tbody>${L.map(n => `<tr>
+    <td data-l="Marca" class="mk"><b>${esc(n.marca)}</b><small>${esc([n.contato, CIRC_CURTO[n.circuito]].filter(Boolean).join(' · '))}</small></td>
+    <td data-l="Dono" class="vt"><span class="pes">${av(n.dono_nome)}${esc(n.dono_nome || '')}</span></td>
+    <td data-l="Valor" class="num">${valorNeg(n) ? brl(valorNeg(n)) : '—'}</td>
+    <td data-l="${g ? 'Plano' : 'Motivo'}">${esc(g ? (PLANO[n.plano] || '—') : (n.motivo_perda || '—'))}</td>
+    <td data-l="${g ? 'Ganho em' : 'Perdido em'}" class="dt">${esc(dataBR(n.etapa_em))}</td>
+    <td data-l="" class="act"><button class="btn ghost sm" type="button" data-abrir-neg="${Number(n.id)}">Abrir</button></td></tr>`).join('') || `<tr><td colspan="6" class="vazio">${g ? 'Nenhum negócio ganho com esses filtros. Solte um cartão em "Ganho" quando a marca fechar.' : 'Nenhum negócio perdido com esses filtros.'}</td></tr>`}</tbody></table></div></div>`;
+}
+$('kBusca').addEventListener('input', e => { NEGF.q = e.target.value; mostrarCRM(); });
+$('kCirc').addEventListener('change', e => { NEGF.c = e.target.value; mostrarCRM(); });
+$('kDono').addEventListener('change', e => { NEGF.dono = e.target.value; mostrarCRM(); });
+$('kVis').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; NEGF.vis = b.dataset.v; mostrarCRM(); const f = $('kVis').querySelector('[aria-pressed=true]'); if (f) f.focus(); });
+$('kbList').addEventListener('click', e => { const b = e.target.closest('button[data-abrir-neg]'); if (b) abrirNeg(b.dataset.abrirNeg); });
+$('kNovo').addEventListener('click', () => abrirNeg(null, 'lead'));
+$('crmSql').addEventListener('click', async () => {
+  try { const r = await fetch('/supabase/04-crm.sql', {cache: 'no-store'}); if (!r.ok) throw 0; const t = await r.text();
+    avisar(await copiarTexto(t) ? 'Código copiado. Cole no SQL Editor do Supabase e clique em Run.' : 'Não deu para copiar. Abra skyneomidia.com.br/supabase/04-crm.sql e copie de lá.'); }
+  catch (e) { avisar('Não deu para buscar o código agora. Tente de novo.'); }
+});
+$('kCsv').addEventListener('click', async () => {
+  const L = filtrarNeg(); if (!L.length) { avisar('Não há negócios para exportar.'); return; }
+  const cel = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const linhas = [['Marca', 'Etapa', 'Valor (R$)', 'Plano', 'Circuito', 'Dono', 'Contato', 'WhatsApp', 'E-mail', 'Segmento', 'Como chegou', 'Próximo passo', 'Data do próximo passo', 'Assinatura', 'Link do contrato', 'Motivo da perda', 'Criado em', 'Na etapa desde']]
+    .concat(L.map(n => [n.marca, ETN[n.etapa], valorNeg(n) ? String(Math.round(valorNeg(n))) : '', n.plano ? PLANO[n.plano] : '', NOMEC[n.circuito] || '', n.dono_nome || '', n.contato || '', n.telefone || '', n.email || '', n.segmento || '', n.origem || '', n.proximo_passo || '', n.proximo_em ? n.proximo_em.split('-').reverse().join('/') : '', n.contrato_status ? CST[n.contrato_status][0] : '', n.contrato_url || '', n.motivo_perda || '', dataBR(n.criado_em), dataBR(n.etapa_em)]));
+  const blob = new Blob(['\ufeff' + linhas.map(l => l.map(cel).join(';')).join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  try { await downloads.save({filename: `skyneo-negocios-${new Date().toISOString().slice(0, 10)}.csv`, data: blob}); avisar('Planilha salva. Abre no Excel e no Google Planilhas.'); }
+  catch (e) { avisar('Não deu para salvar a planilha agora. Tente de novo.'); }
+});
+
+/* ---------- arrastar e soltar (mouse, toque e caneta) ---------- */
+(() => {
+  const kb = $('kb'); let st = null;
+  const limpar = () => { if (!st) return; clearTimeout(st.timer); cancelAnimationFrame(st.raf); if (st.ghost) st.ghost.remove(); st.el.classList.remove('arrastando'); document.body.classList.remove('kb-drag'); document.querySelectorAll('.alvo').forEach(x => x.classList.remove('alvo')); st = null; };
+  const alvo = (x, y) => { const el = document.elementFromPoint(x, y); return el && (el.closest('[data-drop]') || el.closest('.kcol')); };
+  const mover = (x, y) => {
+    st.x = x; st.y = y; st.ghost.style.transform = `translate(${x - st.dx}px, ${y - st.dy}px) rotate(1.5deg) scale(${st.k})`;
+    const a = alvo(x, y); document.querySelectorAll('.alvo').forEach(z => { if (z !== a) z.classList.remove('alvo'); });
+    if (a && !(a.classList.contains('kcol') && a.dataset.etapa === st.etapa)) a.classList.add('alvo');
+  };
+  const rolar = () => { if (!st || !st.on) return; const r = kb.getBoundingClientRect(), m = 56; if (st.x > r.right - m) kb.scrollLeft += 14; else if (st.x < r.left + m) kb.scrollLeft -= 14; if (st.y > innerHeight - 110) scrollBy(0, 12); else if (st.y < 80) scrollBy(0, -12); st.raf = requestAnimationFrame(rolar); };
+  const comecar = () => {
+    const r = st.el.getBoundingClientRect(), g = st.el.cloneNode(true);
+    g.classList.add('kghost'); g.removeAttribute('tabindex'); g.setAttribute('aria-hidden', 'true'); g.style.setProperty('--w', r.width + 'px');
+    st.k = st.toque ? .62 : 1; if (st.toque) { st.dx = r.width * st.k / 2; st.dy = r.height * st.k + 26; } else { st.dx = st.x - r.left; st.dy = st.y - r.top; } document.body.appendChild(g); st.ghost = g; st.on = true;
+    st.el.classList.add('arrastando'); document.body.classList.add('kb-drag'); mover(st.x, st.y); st.raf = requestAnimationFrame(rolar);
+    if (st.toque && navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+  };
+  kb.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.kc'); if (!c || e.button > 0 || c.classList.contains('ro') || e.target.closest('button,a')) return;
+    st = {el: c, id: c.dataset.neg, etapa: c.closest('.kcol').dataset.etapa, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, toque: e.pointerType !== 'mouse', pid: e.pointerId, on: false};
+    if (st.toque) st.timer = setTimeout(() => { if (st && !st.on) comecar(); }, 380);
+  });
+  addEventListener('pointermove', e => {
+    if (!st || e.pointerId !== st.pid) return;
+    if (!st.on) {
+      const dist = Math.hypot(e.clientX - st.x0, e.clientY - st.y0);
+      if (st.toque) { if (dist > 10) limpar(); return; }
+      if (dist < 6) return;
+      st.x = e.clientX; st.y = e.clientY; comecar();
+    }
+    mover(e.clientX, e.clientY);
+  });
+  kb.addEventListener('touchmove', e => { if (st && st.on) e.preventDefault(); }, {passive: false});
+  addEventListener('pointerup', e => {
+    if (!st || e.pointerId !== st.pid) return;
+    if (!st.on) { limpar(); return; }
+    const s = st, a = alvo(e.clientX, e.clientY); limpar();
+    suprimirClique = true; setTimeout(() => { suprimirClique = false; }, 60);
+    const n = NEG.find(x => String(x.id) === s.id); if (!n || !a) return;
+    const destino = a.dataset.drop || a.dataset.etapa;
+    if (destino && destino !== n.etapa) moverEtapa(n, destino);
+  });
+  addEventListener('pointercancel', e => { if (st && e.pointerId === st.pid) limpar(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && st && st.on) limpar(); });
+  kb.addEventListener('contextmenu', e => { if (e.target.closest('.kc') && st) e.preventDefault(); });
+  kb.addEventListener('click', e => {
+    if (suprimirClique) return;
+    const add = e.target.closest('[data-novo]'); if (add) { abrirNeg(null, add.dataset.novo); return; }
+    const c = e.target.closest('.kc'); if (c) abrirNeg(c.dataset.neg);
+  });
+  kb.addEventListener('keydown', e => { const c = e.target.closest('.kc'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirNeg(c.dataset.neg); } });
+})();
+
+/* ---------- salvar e mudar de etapa ---------- */
+async function salvarCampos(n, upd) {
+  const antes = {...n}, agora = new Date().toISOString();
+  const {error} = await sb.from('negocios').update(upd).eq('id', n.id);
+  if (error) { avisar(erroNeg(error)); return false; }
+  Object.assign(n, upd, {atualizado_em: agora});
+  if ('etapa' in upd && upd.etapa !== antes.etapa) n.etapa_em = agora;
+  if ('contrato_status' in upd && upd.contrato_status !== antes.contrato_status) n.contrato_em = agora;
+  contarAtrasados();
+  if (tab === 'n') mostrarCRM();
+  if (DRW && DRW.id === n.id) { preencherDrw(n); carregarAtividades(n); }
+  return true;
+}
+async function moverEtapa(n, etapa) {
+  if (!podeEditarNeg(n)) { avisar('Só o dono do negócio ou um admin muda a etapa.'); return; }
+  if (etapa === 'ganho') { abrirGanho(n); return; }
+  if (etapa === 'perdido') { abrirPerdido(n); return; }
+  const extra = DRW && DRW.id === n.id && sujo ? camposDrw() : {}, ruim = Object.keys(extra).length && validarNeg(extra);
+  if (ruim) { $('drwMsg').textContent = ruim[1]; $(ruim[0]).focus(); return; }
+  if (!await salvarCampos(n, {...extra, etapa, motivo_perda: null})) return;
+  avisar(`${n.marca}: ${ETN[etapa]}.`);
+  await syncProposta(n);
+  if (etapa === 'contrato' && !n.contrato_url && !(DRW && DRW.id === n.id)) abrirNeg(n.id, null, 'drwCtr');
+}
+// O negócio manda na proposta ligada: negociação, ganho e perda aparecem também no Histórico e no Painel.
+async function syncProposta(n) {
+  const p = propDe(n); if (!p || !podeMudar(p)) return;
+  let up = null;
+  if (n.etapa === 'ganho') { const pl = n.plano || 'alta', v = n.valor != null ? Number(n.valor) : valorPlano(p, pl); if (p.status !== 'fechada' || p.plano !== pl || Number(p.valor) !== v) up = {status: 'fechada', plano: pl, valor: v}; }
+  else if (n.etapa === 'perdido') { if (p.status !== 'perdida') up = {status: 'perdida', plano: null, valor: null}; }
+  else if (['negociacao', 'contrato'].includes(n.etapa)) { if (p.status !== 'negociacao') up = {status: 'negociacao', plano: null, valor: null}; }
+  else if (['fechada', 'perdida'].includes(p.status)) up = {status: 'enviada', plano: null, valor: null};
+  if (!up) return;
+  up.status_em = new Date().toISOString();
+  const {error} = await sb.from('propostas').update(up).eq('id', p.id);
+  if (!error) { Object.assign(p, up); contarAbertas(); DADOS_EM = 0; }
+}
+// E o contrário: mudar a situação de uma proposta no Histórico ou no Painel move o negócio ligado a ela.
+async function syncNegDaProposta(p) {
+  if (CRM_OFF || !NEG_EM) return;
+  for (const n of NEG.filter(x => String(x.proposta_id) === String(p.id) && podeEditarNeg(x))) {
+    const st = p.status || 'enviada';
+    const et = st === 'fechada' ? 'ganho' : st === 'perdida' ? 'perdido' : st === 'negociacao' ? (abertoN(n) && ORD[n.etapa] >= ORD.negociacao ? n.etapa : 'negociacao') : (abertoN(n) ? n.etapa : 'proposta');
+    const up = {etapa: et}; if (et === 'ganho') { up.plano = p.plano; up.valor = p.valor; } else if (!abertoN(n)) { up.motivo_perda = null; }
+    if (et !== n.etapa || (et === 'ganho' && (n.plano !== p.plano || Number(n.valor) !== Number(p.valor)))) await salvarCampos(n, up);
+  }
+}
+
+/* ---------- negócio aberto (gaveta) ---------- */
+function abrirNeg(id, etapa, foco) {
+  if (!eu) return;
+  const n = id != null ? NEG.find(x => String(x.id) === String(id)) : null;
+  if (id != null && !n) return;
+  DRW = n || {id: null, etapa: ETN[etapa] && !['ganho', 'perdido'].includes(etapa) ? etapa : 'lead', dono_id: uid, dono_nome: eu.nome || eu.email};
+  preencherDrw(DRW);
+  const d = $('drw'); if (!d.open) d.showModal();
+  d.querySelector('.drb').scrollTop = 0;
+  if (foco) requestAnimationFrame(() => { const s = $(foco); if (s) s.scrollIntoView({block: 'start'}); });
+  else if (!n) $('nMarca').focus();
+  if (n) carregarAtividades(n); else $('nTl').innerHTML = '';
+}
+function preencherDrw(n) {
+  const novo = !n.id, ed = podeEditarNeg(n), ab = abertoN(n), p = propDe(n);
+  $('drwE').textContent = novo ? `Novo negócio · ${ETN[n.etapa]}` : `${ETN[n.etapa]}${n.dono_nome ? ' · ' + n.dono_nome : ''}`;
+  $('drwT').textContent = novo ? 'Novo negócio' : n.marca;
+  const v = novo ? 0 : valorNeg(n);
+  $('drwS').textContent = novo ? 'Escreva a marca e salve. O resto pode vir depois.' : [v ? brl(v) : 'Sem valor ainda', CIRC_CURTO[n.circuito], 'criado em ' + dataBR(n.criado_em)].filter(Boolean).join(' · ');
+  desenharEtp();
+  const dias = novo ? 0 : diasDesde(n.etapa_em || n.criado_em);
+  $('drwRes').innerHTML = novo ? '' : ab
+    ? (ed ? `<button class="btn ganho sm" type="button" data-res="ganho">${ic('check')}Ganho</button><button class="btn ghost sm perdeu" type="button" data-res="perdido">${ic('x')}Perdido</button>` : '') + `<span class="note">${dias ? `Nesta etapa há ${plural(dias, 'dia', 'dias')}` : 'Entrou nesta etapa hoje'}</span>`
+    : `<div class="res ${n.etapa}">${ic(n.etapa === 'ganho' ? 'check' : 'x')}<span>${n.etapa === 'ganho' ? `Ganho em ${esc(dataBR(n.etapa_em))}${n.plano ? `, plano ${PLANO[n.plano]}` : ''}` : `Perdido em ${esc(dataBR(n.etapa_em))}${n.motivo_perda ? `. ${esc(n.motivo_perda)}` : ''}`}</span>${ed ? '<button class="lk" type="button" data-res="reabrir">Reabrir</button>' : ''}</div>`;
+  const set = (id, val) => { $(id).value = val ?? ''; };
+  set('nMarca', n.marca); set('nValor', n.valor != null && n.valor !== '' ? Math.round(Number(n.valor)) : ''); set('nPlano', n.plano); set('nCirc', n.circuito);
+  set('nPasso', n.proximo_passo); set('nPassoEm', n.proximo_em); set('nContato', n.contato); set('nTel', n.telefone); set('nEmail', n.email); set('nUrl', n.contrato_url); set('nCst', n.contrato_status);
+  const segs = TEXTOS.map(t => t.segmento); if (n.segmento && !segs.includes(n.segmento)) segs.push(n.segmento);
+  $('nSeg').innerHTML = '<option value="">Escolha…</option>' + segs.map(s => `<option${s === n.segmento ? ' selected' : ''}>${esc(s)}</option>`).join('');
+  const ors = ORIGENS.includes(n.origem) || !n.origem ? ORIGENS : [...ORIGENS, n.origem];
+  $('nOrig').innerHTML = '<option value="">Escolha…</option>' + ors.map(s => `<option${s === n.origem ? ' selected' : ''}>${esc(s)}</option>`).join('');
+  const adm = eu.papel === 'admin' && EQ.length;
+  $('nDonoL').hidden = !adm;
+  if (adm) { const L = EQ.some(x => x.user_id === n.dono_id) || !n.dono_id ? EQ : [...EQ, {user_id: n.dono_id, nome: n.dono_nome || 'Sem nome'}]; $('nDono').innerHTML = L.map(x => `<option value="${esc(x.user_id)}"${x.user_id === (n.dono_id || uid) ? ' selected' : ''}>${esc(x.nome)}${x.user_id === uid && !/^você$/i.test(x.nome) ? ' (você)' : ''}</option>`).join(''); }
+  $('nValor').placeholder = p && valorRef(p) ? `${num(valorRef(p))}, pela proposta` : '';
+  $('nTelWa').href = waLink(n.telefone); $('nTelWa').hidden = !foneWa(n.telefone);
+  $('drwF').querySelectorAll('input, select, textarea').forEach(x => { if (x.id !== 'nNota') x.disabled = !ed; });
+  $('nQuick').hidden = !ed;
+  $('drwSalvar').hidden = !ed; $('drwDel').hidden = !ed || novo; $('drwDel').textContent = 'Excluir negócio'; delT = 0;
+  $('drwTl').hidden = novo; $('drwCtr').hidden = novo;
+  desenharProp(n); desenharCtr(n);
+  $('drwMsg').textContent = ed ? '' : 'Só o dono do negócio ou um admin muda os dados. Você pode escrever notas.';
+  sujo = false;
+}
+function desenharEtp() {
+  const n = DRW, i0 = n.etapa === 'ganho' ? ETAPAS.length : ORD[n.etapa] ?? -1, ed = podeEditarNeg(n);
+  $('drwEtp').innerHTML = ETAPAS.map((e, i) => `<button type="button" data-et="${e.k}" aria-pressed="${e.k === n.etapa}"${i < i0 ? ' class="feito"' : ''} title="${esc(e.t)}" aria-label="${esc(e.t)}"${ed ? '' : ' disabled'}>${esc(e.c)}</button>`).join('');
+}
+function desenharProp(n) {
+  const box = $('nPropBox'), ed = podeEditarNeg(n), p = propDe(n);
+  if (!n.id) { box.innerHTML = ''; return; }
+  const ligadas = new Set(NEG.map(m => String(m.proposta_id)));
+  const outras = HIST.filter(x => !ligadas.has(String(x.id))).sort((a, b) => (norm(b.marca) === norm(n.marca)) - (norm(a.marca) === norm(n.marca))).slice(0, 40);
+  const r = (p && p.resumo) || {};
+  box.innerHTML = (p ? `<div class="pbox"><b>Proposta de ${esc(dataBR(p.criado_em))}</b><small>${esc([NOMEC[p.circuito], r.alta && 'Alta Temporada ' + r.alta, r.semestral && 'Semestral ' + r.semestral, r.anual && 'Anual ' + r.anual].filter(Boolean).join(' · '))}</small><small>No histórico: ${esc(SIT[p.status || 'enviada'])}</small></div>`
+      : `<p class="note">Nenhuma proposta ligada ainda. ${ed ? 'Gere a proposta daqui: o gerador abre com a marca, o segmento e o circuito do negócio.' : ''}</p>`)
+    + (ed ? `<div class="acts">${p ? `<button class="btn ghost sm" type="button" data-pa="abrir">${ic('prop')}Abrir no gerador</button>` : ''}<button class="btn ${p ? 'ghost' : 'sky'} sm" type="button" data-pa="nova">${ic('plus')}${p ? 'Gerar nova versão' : 'Gerar proposta'}</button></div>` : '')
+    + (ed && outras.length ? `<label><span>${p ? 'Trocar por outra proposta do histórico' : 'Ou ligar uma proposta que já está no histórico'}</span><select data-ligar><option value="">Escolha…</option>${outras.map(x => `<option value="${Number(x.id)}">${esc(x.marca)} · ${esc(dataBR(x.criado_em))}${x.vendedor_nome ? ' · ' + esc(primeiroNome(x.vendedor_nome)) : ''}</option>`).join('')}</select></label>` : '');
+}
+function desenharCtr(n) {
+  const a = AJ.assinatura || ASSIN.autentique, ok = urlOk(n.contrato_url);
+  $('ctrPlat').innerHTML = `Plataforma de assinatura da equipe: <b>${esc(a.nome)}</b>.${eu.papel === 'admin' ? ' Para trocar, vá em Equipe.' : ''}`;
+  $('ctrAbrir').href = urlOk(a.url) ? a.url : ASSIN.autentique.url; $('ctrAbrirT').textContent = `Abrir ${a.nome}`;
+  $('ctrLinks').hidden = !ok;
+  if (ok) { $('ctrVer').href = n.contrato_url.trim(); $('ctrWa').href = waLink(n.telefone, msgAssinar(n)); }
+}
+function dadosContrato(n) {
+  const p = propDe(n), r = (p && p.resumo) || {}, pl = n.plano;
+  const parc = pl === 'anual' ? r.anual : pl === 'temporada' ? r.semestral : pl === 'alta' ? r.alta : '';
+  const op = [r.alta && `Alta Temporada ${r.alta}`, r.semestral && `Semestral ${r.semestral}`, r.anual && `Anual ${r.anual}`].filter(Boolean).join(' · ');
+  return [`Contratante: ${n.marca}`, n.contato && `Responsável na marca: ${n.contato}`, (n.telefone || n.email) && `Contato: ${[n.telefone, n.email].filter(Boolean).join(' · ')}`,
+    `Mídia: SkyNEO, ${NOMEC[n.circuito] || 'circuito a definir'}`,
+    pl ? `Plano: ${PLANO[pl]}${parc ? ` (${parc})` : ''}` : `Plano: a definir${op ? ` (opções da proposta: ${op})` : ''}`,
+    valorNeg(n) ? `Valor total: ${brl(valorNeg(n))}` : '', p && `Proposta de referência: ${dataBR(p.criado_em)}`, n.dono_nome && `Vendedor SkyNEO: ${n.dono_nome}`].filter(Boolean).join('\n');
+}
+function camposDrw() {
+  const v = id => $(id).value.trim(), nv = $('nValor').value === '' ? null : Math.max(0, Number($('nValor').value));
+  const o = {marca: v('nMarca'), contato: v('nContato') || null, telefone: v('nTel') || null, email: v('nEmail') || null, segmento: v('nSeg') || null, origem: v('nOrig') || null, circuito: v('nCirc') || null,
+    valor: isFinite(nv) ? nv : null, plano: v('nPlano') || null, proximo_passo: v('nPasso') || null, proximo_em: v('nPassoEm') || null, contrato_url: v('nUrl') || null, contrato_status: v('nCst') || null};
+  if (eu.papel === 'admin' && !$('nDonoL').hidden && $('nDono').value) { o.dono_id = $('nDono').value; const x = EQ.find(y => y.user_id === o.dono_id); o.dono_nome = x ? x.nome : DRW.dono_nome; }
+  return o;
+}
+function validarNeg(o) {
+  if (!o.marca) return ['nMarca', 'Escreva o nome da marca.'];
+  if (o.contrato_url && !urlOk(o.contrato_url)) return ['nUrl', 'O link do documento precisa começar com https://'];
+  if (o.email && !/^\S+@\S+\.\S+$/.test(o.email)) return ['nEmail', 'Confira o e-mail do contato.'];
+  return null;
+}
+async function salvarDrw(extra = {}) {
+  if (!DRW || !podeEditarNeg(DRW)) return false;
+  const o = {...camposDrw(), ...extra}, ruim = validarNeg(o);
+  if (ruim) { $('drwMsg').textContent = ruim[1]; $(ruim[0]).focus(); return false; }
+  const b = $('drwSalvar'); b.disabled = true;
+  if (!DRW.id) {
+    const row = {...o, etapa: DRW.etapa || 'lead', dono_id: o.dono_id || uid, dono_nome: o.dono_nome || eu.nome || eu.email};
+    const {data, error} = await sb.from('negocios').insert(row).select(CAMPOS_NEG).single();
+    b.disabled = false;
+    if (error) { $('drwMsg').textContent = erroNeg(error); return false; }
+    NEG.unshift(data); DRW = data; preencherDrw(data); carregarAtividades(data); contarAtrasados(); opcoesDono(); if (tab === 'n') mostrarCRM();
+    $('drwMsg').textContent = 'Negócio criado.'; return true;
+  }
+  const ok = await salvarCampos(DRW, o); b.disabled = false;
+  if (ok) $('drwMsg').textContent = 'Salvo.';
+  return ok;
+}
+async function carregarAtividades(n) {
+  if (!n || !n.id) return;
+  if (!$('nTl').children.length) $('nTl').innerHTML = '<li class="vz note">Carregando…</li>';
+  const {data, error} = await sb.from('atividades').select('id, criado_em, autor_nome, tipo, texto').eq('negocio_id', n.id).order('criado_em', {ascending: false}).limit(100);
+  if (!DRW || DRW.id !== n.id) return;
+  const quando = s => new Date(s).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit'});
+  $('nTl').innerHTML = error ? '<li class="vz note">Não deu para carregar o histórico agora.</li>'
+    : (data || []).map(a => `<li class="tl-${esc(a.tipo)}"><p>${esc(a.texto)}</p><small>${esc(a.autor_nome || 'Sistema')} · ${esc(quando(a.criado_em))}</small></li>`).join('') || '<li class="vz note">Nada registrado ainda.</li>';
+}
+$('drwF').addEventListener('input', e => { if (e.target.id === 'nNota' || e.target.matches('select[data-ligar]')) return; sujo = true; if (e.target.id === 'nTel') { $('nTelWa').href = waLink(e.target.value); $('nTelWa').hidden = !foneWa(e.target.value); } });
+$('drwF').addEventListener('submit', async e => { e.preventDefault(); await salvarDrw(); });
+$('drwX').addEventListener('click', () => $('drw').close());
+$('drw').addEventListener('close', () => {
+  const n = DRW, o = n && n.id && sujo && podeEditarNeg(n) ? camposDrw() : null; DRW = null;
+  if (o && !validarNeg(o)) salvarCampos(n, o).then(ok => { if (ok) avisar(`${n.marca}: alterações salvas.`); });
+  sujo = false;
+  if (n && n.id) requestAnimationFrame(() => { const c = $('kb').querySelector(`[data-neg="${Number(n.id)}"]`); if (c) c.focus({preventScroll: true}); });
+});
+$('drw').addEventListener('click', e => { if (e.target === $('drw')) $('drw').close(); });
+$('nQuick').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; $('nPassoEm').value = somaDias(+b.dataset.d); sujo = true; });
+$('drwEtp').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-et]'); if (!b || !DRW || b.disabled) return;
+  if (!DRW.id) { DRW.etapa = b.dataset.et; desenharEtp(); $('drwE').textContent = `Novo negócio · ${ETN[DRW.etapa]}`; return; }
+  if (b.dataset.et !== DRW.etapa) moverEtapa(DRW, b.dataset.et);
+});
+$('drwRes').addEventListener('click', e => {
+  const b = e.target.closest('[data-res]'); if (!b || !DRW || !DRW.id) return;
+  if (b.dataset.res === 'ganho') abrirGanho(DRW); else if (b.dataset.res === 'perdido') abrirPerdido(DRW); else moverEtapa(DRW, 'negociacao');
+});
+$('drwDel').addEventListener('click', async () => {
+  if (!DRW || !DRW.id) return; const b = $('drwDel');
+  if (Date.now() - delT > 5000) { delT = Date.now(); b.textContent = 'Toque de novo para excluir de vez'; setTimeout(() => { if (Date.now() - delT >= 5000) b.textContent = 'Excluir negócio'; }, 5000); return; }
+  delT = 0; const n = DRW;
+  const {error} = await sb.from('negocios').delete().eq('id', n.id);
+  if (error) { avisar(erroNeg(error)); return; }
+  NEG = NEG.filter(x => x !== n); sujo = false; DRW = null; $('drw').close(); contarAtrasados(); if (tab === 'n') mostrarCRM(); avisar(`Negócio ${n.marca} excluído.`);
+});
+$('nNotaBtn').addEventListener('click', async () => {
+  const t = $('nNota').value.trim(); if (!t || !DRW || !DRW.id) { $('nNota').focus(); return; }
+  const b = $('nNotaBtn'); b.disabled = true;
+  const {error} = await sb.from('atividades').insert({negocio_id: DRW.id, autor_id: uid, autor_nome: eu.nome || eu.email, tipo: 'nota', texto: t.slice(0, 4000)});
+  b.disabled = false;
+  if (error) { avisar(erroNeg(error)); return; }
+  $('nNota').value = ''; carregarAtividades(DRW);
+});
+// proposta ligada ao negócio
+$('nPropBox').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-pa]'); if (!b || !DRW) return;
+  if (sujo && !await salvarDrw()) return;
+  if (b.dataset.pa === 'nova') gerarPropostaDoNeg(DRW);
+  else { const p = propDe(DRW); if (p) { NEG_VINC = DRW.id; $('drw').close(); abrirProposta(p.id); banner(); } }
+});
+$('nPropBox').addEventListener('change', async e => {
+  const s = e.target.closest('select[data-ligar]'); if (!s || !s.value || !DRW) return;
+  const n = DRW, up = {proposta_id: Number(s.value)}; if (abertoN(n) && ORD[n.etapa] < ORD.proposta) up.etapa = 'proposta';
+  const p = HIST.find(x => String(x.id) === s.value); if (p && !n.circuito) up.circuito = p.circuito;
+  if (await salvarCampos(n, up)) { avisar(`Proposta ligada a ${n.marca}.`); syncProposta(n); }
+});
+function gerarPropostaDoNeg(n) {
+  NEG_VINC = n.id; $('drw').close();
+  CV[circ] = readCF(); circ = ['h', 'r', 'c'].includes(n.circuito) ? n.circuito : 'h';
+  writeCF(Object.assign({}, DEF[circ], CV[circ] || {})); applyCirc();
+  $('marca').value = n.marca; $('segmento').value = n.segmento || ''; $('sobre').value = ''; $('bonus').value = '';
+  const t = TEXTOS.find(x => norm(x.segmento) === norm(n.segmento));
+  $('argumento').value = t && t.argumento ? comMarca(t.argumento, n.marca) : '';
+  $('ideias').value = t && t.ideias ? comMarca(t.ideias, n.marca) : '';
+  setCapa(''); render(); banner();
+  MSG_PEND = t ? `Proposta de ${n.marca} montada com o texto de "${t.segmento}". Revise os pacotes e baixe o PDF.` : `Proposta de ${n.marca} montada. Escreva o argumento e as ideias de uso (ou escolha um texto pronto) e baixe o PDF.`;
+  if (location.hash === '#propostas') showTab(); else location.hash = '#propostas';
+}
+function banner() {
+  const n = NEG_VINC != null && NEG.find(x => String(x.id) === String(NEG_VINC)), b = $('negBan');
+  b.hidden = !n;
+  if (n) b.innerHTML = `${ic('neg')}<span>Proposta para o negócio <b>${esc(n.marca)}</b>. Ao baixar o PDF, ela fica ligada ao negócio no CRM.</span><button type="button" id="negBanX">Desligar</button>`;
+}
+$('negBan').addEventListener('click', e => { if (e.target.closest('#negBanX')) { NEG_VINC = null; banner(); } });
+// Depois de cada PDF: liga a proposta ao negócio da marca (ou cria o negócio em "Proposta enviada").
+async function ligarAoCRM(pid, d) {
+  if (!pid || !d.marca) return '';
+  if (!NEG_EM) await carregarCRM(true);
+  if (CRM_OFF || !NEG_EM) return '';
+  const m = norm(d.marca);
+  let n = NEG_VINC != null ? NEG.find(x => String(x.id) === String(NEG_VINC) && norm(x.marca) === m && podeEditarNeg(x)) : null;
+  if (!n) n = NEG.find(x => abertoN(x) && norm(x.marca) === m && x.dono_id === uid) || NEG.find(x => abertoN(x) && norm(x.marca) === m && podeEditarNeg(x));
+  if (n) {
+    const up = {proposta_id: pid}; if (abertoN(n) && ORD[n.etapa] < ORD.proposta) up.etapa = 'proposta';
+    if (!n.circuito || n.circuito !== circ) up.circuito = circ; if (!n.segmento && d.segmento) up.segmento = d.segmento;
+    if (!await salvarCampos(n, up)) return '';
+    await syncProposta(n); NEG_VINC = n.id; banner(); return n.marca;
+  }
+  const row = {marca: d.marca.slice(0, 120), segmento: d.segmento || null, circuito: circ, etapa: 'proposta', proposta_id: pid, dono_id: uid, dono_nome: eu.nome || eu.email, proximo_passo: 'Confirmar se a proposta chegou', proximo_em: somaDias(2)};
+  const {data, error} = await sb.from('negocios').insert(row).select(CAMPOS_NEG).single();
+  if (error) return '';
+  NEG.unshift(data); contarAtrasados(); NEG_VINC = data.id; banner(); return data.marca + ' (novo)';
+}
+// contrato e assinatura
+async function salvarContrato() {
+  if (!DRW || !DRW.id) return;
+  const u = $('nUrl').value.trim();
+  if (u && !urlOk(u)) { $('drwMsg').textContent = 'O link do documento precisa começar com https://'; return; }
+  if (u && !$('nCst').value) $('nCst').value = 'enviado';
+  const s = $('nCst').value, extra = {}, eraAberto = abertoN(DRW), n = DRW;
+  if (s && s !== 'recusado' && eraAberto && ORD[n.etapa] < ORD.contrato) extra.etapa = 'contrato';
+  if (!await salvarDrw(extra)) return;
+  if (extra.etapa) syncProposta(n);
+  if (s === 'assinado' && eraAberto) abrirGanho(n, `Contrato de ${n.marca} assinado. Confirme o plano para marcar o negócio como ganho e ocupar a cota no circuito.`);
+}
+$('nUrl').addEventListener('change', salvarContrato);
+$('nCst').addEventListener('change', salvarContrato);
+$('ctrDados').addEventListener('click', async () => { if (!DRW) return; avisar(await copiarTexto(dadosContrato({...DRW, ...camposDrw()})) ? `Dados copiados. Cole no contrato, no ${nomeAss()}.` : 'Não deu para copiar agora.'); });
+$('ctrCopiar').addEventListener('click', async () => { if (!DRW || !urlOk(DRW.contrato_url)) return; avisar(await copiarTexto(msgAssinar(DRW)) ? 'Mensagem copiada. Cole no WhatsApp ou no e-mail da marca.' : 'Não deu para copiar agora.'); });
+
+/* ---------- ganho e perdido ---------- */
+function abrirGanho(n, aviso) {
+  if (!podeEditarNeg(n)) return;
+  GN = n; const p = propDe(n);
+  $('dGS').textContent = aviso || `${n.marca}: escolha o plano que a marca fechou.`;
+  $('gCirc').value = n.circuito || (p && p.circuito) || 'h';
+  desenharPlanos(n.plano || 'alta', true);
+  $('dGanho').showModal();
+}
+function desenharPlanos(sel, comValor) {
+  const n = GN, p = propDe(n), base = p || {circuito: $('gCirc').value, dados: null}, cf = pacoteDe(base);
+  const ops = [['alta', 'Alta Temporada', 'tempN', 'tempMes', 4], ['temporada', 'Semestral', 'extN', 'extMes', 6], ['anual', 'Anual', 'anualN', 'anualMes', 12]]
+    .map(([k, t, kn, km, d]) => ({k, t, v: valorPlano(base, k), det: `${Math.max(1, int(cf[kn], d))}x ${brl(int(cf[km], 0))}`}));
+  GOPS = ops;
+  $('gPlanos').innerHTML = `<legend>Plano fechado${p ? ', pelos pacotes da proposta' : ', pelos pacotes do circuito'}</legend>` + ops.map(o => `<label><input type="radio" name="gPl" value="${o.k}"${o.k === sel ? ' checked' : ''}><b>${o.t}</b><small>${o.v ? `${esc(o.det)}<br>total ${brl(o.v)}` : 'sem valor no pacote'}</small></label>`).join('');
+  if (comValor) { const o = ops.find(x => x.k === sel); $('gValor').value = n.valor != null && n.plano === sel ? Math.round(Number(n.valor)) : o && o.v ? Math.round(o.v) : ''; }
+}
+$('gPlanos').addEventListener('change', e => { if (e.target.name !== 'gPl') return; const o = GOPS.find(x => x.k === e.target.value), n = GN; $('gValor').value = n && n.valor != null && n.plano === e.target.value ? Math.round(Number(n.valor)) : o && o.v ? Math.round(o.v) : ''; });
+$('gCirc').addEventListener('change', () => { const r = document.querySelector('input[name=gPl]:checked'); desenharPlanos(r ? r.value : 'alta', true); });
+$('dGF').addEventListener('submit', async e => {
+  e.preventDefault(); const n = GN; if (!n) return;
+  const pl = (document.querySelector('input[name=gPl]:checked') || {}).value || 'alta', val = $('gValor').value === '' ? null : Math.max(0, Number($('gValor').value));
+  const b = $('dGF').querySelector('[type=submit]'); b.disabled = true;
+  const extra = DRW && DRW.id === n.id && sujo ? camposDrw() : {};
+  const ok = await salvarCampos(n, {...extra, etapa: 'ganho', plano: pl, valor: isFinite(val) ? val : null, circuito: $('gCirc').value, motivo_perda: null});
+  b.disabled = false; if (!ok) return;
+  $('dGanho').close(); await syncProposta(n); DADOS_EM = 0;
+  avisar(`${n.marca}: ganho, plano ${PLANO[pl]}${val ? ` (${brl(val)})` : ''}. A cota entra na ocupação do circuito.`);
+});
+function abrirPerdido(n) {
+  if (!podeEditarNeg(n)) return;
+  PN = n; $('dPS').textContent = `${n.marca}: o motivo ajuda a equipe a entender onde as vendas param.`;
+  $('pMot').innerHTML = MOTIVOS.map(m => `<option>${esc(m)}</option>`).join(''); $('pDet').value = '';
+  $('dPerdido').showModal();
+}
+$('dPF').addEventListener('submit', async e => {
+  e.preventDefault(); const n = PN; if (!n) return;
+  const det = $('pDet').value.trim(), mot = $('pMot').value + (det ? ': ' + det : '');
+  const b = $('dPF').querySelector('[type=submit]'); b.disabled = true;
+  const extra = DRW && DRW.id === n.id && sujo ? camposDrw() : {};
+  const ok = await salvarCampos(n, {...extra, etapa: 'perdido', motivo_perda: mot.slice(0, 240)});
+  b.disabled = false; if (!ok) return;
+  $('dPerdido').close(); await syncProposta(n); DADOS_EM = 0; avisar(`${n.marca}: perdido.`);
+});
+document.querySelectorAll('.dlg [data-fechar]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+
+/* ---------- plataforma de assinatura (admin, aba Equipe) ---------- */
+function preencherAss() {
+  const a = AJ.assinatura || {}, id = ASSIN[a.id] ? a.id : (a.url ? 'outra' : 'autentique');
+  $('assP').value = id; $('assU').value = a.url || ASSIN.autentique.url; $('assN').value = id === 'outra' ? (a.nome || '') : '';
+  $('assNL').hidden = id !== 'outra';
+  const off = CRM_OFF; $('assF').querySelectorAll('input, select, button').forEach(x => { x.disabled = off; });
+  $('assMsg').textContent = off ? 'Ative o CRM (aba Negócios) para escolher a plataforma.' : `Hoje: ${a.nome || 'Autentique'}.`;
+}
+$('assP').addEventListener('change', e => { const k = e.target.value; $('assNL').hidden = k !== 'outra'; if (ASSIN[k]) $('assU').value = ASSIN[k].url; else { $('assU').value = ''; $('assN').focus(); } });
+$('assF').addEventListener('submit', async e => {
+  e.preventDefault(); if (!sb || !eu || eu.papel !== 'admin') return;
+  const id = $('assP').value, url = $('assU').value.trim(), nome = ASSIN[id] ? ASSIN[id].nome : ($('assN').value.trim() || 'Plataforma de assinatura');
+  if (!urlOk(url)) { $('assMsg').textContent = 'O endereço precisa começar com https://'; $('assU').focus(); return; }
+  const valor = {id, nome, url};
+  const {error} = await sb.from('ajustes').upsert({chave: 'assinatura', valor, atualizado_em: new Date().toISOString(), atualizado_por: uid});
+  if (error) { $('assMsg').textContent = erroNeg(error); return; }
+  AJ.assinatura = valor; $('assMsg').textContent = `Salvo. O botão de cada negócio agora abre ${nome}.`;
 });
 
 A.sample = [makeSample(0), makeSample(1)];

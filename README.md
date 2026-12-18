@@ -6,9 +6,9 @@ Página estática única (`index.html`), publicada pelo GitHub Pages.
 
 ## Área da equipe (`/equipe/`)
 
-Login da equipe de vendas com os geradores de proposta (A4, circuitos de hotéis, restaurantes e os dois juntos) e de vídeo para os totens (MP4 256 × 768), textos prontos por segmento e histórico das propostas. Tudo sem custo: GitHub Pages + Supabase no plano gratuito.
+Login da equipe de vendas com o CRM de negócios em quadro, os geradores de proposta (A4, circuitos de hotéis, restaurantes e os dois juntos) e de vídeo para os totens (MP4 256 × 768), textos prontos por segmento e histórico das propostas. Tudo sem custo: GitHub Pages + Supabase no plano gratuito.
 
-- `equipe/index.html`: a página (login, abas Propostas, Vídeos e Histórico).
+- `equipe/index.html`: a página (login, abas Painel, Negócios, Histórico, Propostas, Vídeos e Equipe).
 - `equipe/config.js`: endereço e chave pública do projeto Supabase.
 - `supabase/schema.sql`: tabelas, regras de acesso e valores iniciais.
 
@@ -16,7 +16,7 @@ Login da equipe de vendas com os geradores de proposta (A4, circuitos de hotéis
 
 Projeto Supabase "Skyneo" (organização SkyNeo, dona Eliane Cellarius), já configurado em 15/12/2026.
 
-1. **SQL Editor**: rodar, nesta ordem, `supabase/schema.sql`, `supabase/02-acessos.sql` (e-mails liberados, papel de gerente) e `supabase/03-painel.sql` (situação das propostas e ocupação dos circuitos).
+1. **SQL Editor**: rodar, nesta ordem, `supabase/schema.sql`, `supabase/02-acessos.sql` (e-mails liberados, papel de gerente) `supabase/03-painel.sql` (situação das propostas e ocupação dos circuitos) e `supabase/04-crm.sql` (CRM: negócios, linha do tempo e plataforma de assinatura; pode rodar de novo sem perder nada).
 2. **Authentication > Sign In / Providers > Email**: cadastro ligado ("Allow new users to sign up") e **"Confirm email" desligado**. É seguro: o banco recusa qualquer conta cujo e-mail não esteja na lista de acessos.
 3. **Authentication > URL Configuration**: Site URL = `https://skyneomidia.com.br/equipe/`.
 4. `equipe/config.js`: Project URL e chave "anon public" (já preenchidos).
@@ -35,11 +35,25 @@ Pelo próprio site, logado como admin: aba **Equipe**, preencher nome, e-mail e 
 - Na aba **Histórico**, cada proposta tem uma situação: Enviada, Em negociação, Fechada ou Perdida. Ao marcar Fechada, escolhe-se o plano (Alta Temporada, Temporada ou Anual) e o valor sai do pacote da proposta. Uma cota fica ocupada pelo tempo do plano (4, 6 ou 12 meses) a partir da data em que foi fechada.
 - O vendedor muda só a situação das próprias propostas; o admin muda todas.
 
+### CRM (aba Negócios)
+
+Quadro no estilo do Pipedrive, com cinco etapas: Lead, Contato feito, Proposta enviada, Negociação e Contrato para assinar. Ganho e perdido saem do quadro e ficam nas listas "Ganhos" e "Perdidos".
+
+- **Arrastar**: o cartão muda de etapa ao ser solto em outra coluna. Ao arrastar, aparecem embaixo as faixas Ganho e Perdido. No celular, segure o cartão meio segundo antes de arrastar. Pelo teclado, Enter abre o negócio e a barra de etapas fica no topo dele.
+- **Cartão**: marca, contato, circuito, valor, dono, próximo passo (em vermelho quando venceu) e a situação da assinatura. A partir de 15 dias na mesma etapa, o cartão avisa. O número vermelho no menu são os seus próximos passos vencidos.
+- **Negócio aberto**: dados da marca, próximo passo com datas rápidas, contato com botão de WhatsApp, proposta, contrato e uma linha do tempo com as notas e cada mudança (o banco registra sozinho etapa, proposta, contrato e troca de dono).
+- **Ligado ao gerador**: "Gerar proposta" abre Propostas com a marca, o segmento (e o texto pronto dele) e o circuito do negócio. Cada PDF baixado liga a proposta ao negócio da marca; se a marca ainda não tem negócio, ele é criado em "Proposta enviada", com o próximo passo "Confirmar se a proposta chegou" em dois dias.
+- **Ligado ao Histórico e ao Painel**: negociação, ganho e perda mudam a situação da proposta ligada, e o contrário também. Ao marcar ganho, escolhe-se o plano e a marca passa a ocupar uma cota no circuito (mesmo sem proposta).
+- **Assinatura de contratos**: o botão do negócio abre a plataforma escolhida pelo admin na aba Equipe (Autentique, ZapSign, Clicksign, DocuSign, Assinador gov.br ou outra). "Copiar dados do contrato" junta marca, contato, circuito, plano e valor. Colar o link do documento marca o contrato como enviado e leva o negócio para "Contrato para assinar"; "Assinado" leva para ganho. "Mandar o link pelo WhatsApp" abre a conversa com a mensagem pronta.
+- **Previsão ponderada**: valor em aberto vezes a chance de cada etapa (Lead 10%, Contato 20%, Proposta 40%, Negociação 60%, Contrato 90%).
+- **Planilha**: "Exportar planilha" baixa os negócios filtrados em CSV.
+- Na ativação, as propostas que já estão no Histórico viram negócios (a mais recente de cada marca e vendedor).
+
 ### O que cada papel pode
 
-- **Vendedor**: usa os geradores, vê os pacotes e os textos prontos e vê só as próprias propostas no histórico.
-- **Gerente**: tudo isso e vê o histórico e o painel da equipe inteira.
-- **Admin**: tudo isso, muda os pacotes de cada circuito ("Salvar como padrão do circuito") e libera ou tira acessos. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
+- **Vendedor**: usa os geradores, vê os pacotes e os textos prontos e vê só as próprias propostas e os próprios negócios.
+- **Gerente**: tudo isso e vê o histórico, o painel e os negócios da equipe inteira (e escreve notas neles).
+- **Admin**: tudo isso, muda os pacotes de cada circuito ("Salvar como padrão do circuito"), libera ou tira acessos, escolhe a plataforma de assinatura e muda ou passa adiante os negócios de qualquer pessoa. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
 
 ### Design v2 (no ar desde 16/12/2026)
 
