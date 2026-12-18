@@ -16,7 +16,7 @@ Login da equipe de vendas com o CRM de negócios em quadro, o financeiro (com as
 
 Projeto Supabase "Skyneo" (organização SkyNeo, dona Eliane Cellarius), já configurado em 15/12/2026.
 
-1. **SQL Editor**: rodar, nesta ordem, `supabase/schema.sql`, `supabase/02-acessos.sql` (e-mails liberados, papel de gerente) `supabase/03-painel.sql` (situação das propostas e ocupação dos circuitos) `supabase/04-crm.sql` (CRM: negócios, linha do tempo, etapas e plataforma de assinatura) e `supabase/05-financeiro.sql` (financeiro, comissões e comprovantes). O 04 e o 05 podem rodar de novo sem perder nada; o botão "Copiar o código" da área da equipe copia os dois juntos.
+1. **SQL Editor**: rodar, nesta ordem, `supabase/schema.sql`, `supabase/02-acessos.sql` (e-mails liberados, papel de gerente) `supabase/03-painel.sql` (situação das propostas e ocupação dos circuitos) `supabase/04-crm.sql` (CRM: negócios, linha do tempo, etapas e plataforma de assinatura) `supabase/05-financeiro.sql` (financeiro, comissões e comprovantes) e `supabase/06-metas-descontos.sql` (metas de venda e aprovação de desconto). O 04, o 05 e o 06 podem rodar de novo sem perder nada; o botão "Copiar o código" da área da equipe copia os três juntos.
 2. **Authentication > Sign In / Providers > Email**: cadastro ligado ("Allow new users to sign up") e **"Confirm email" desligado**. É seguro: o banco recusa qualquer conta cujo e-mail não esteja na lista de acessos.
 3. **Authentication > URL Configuration**: Site URL = `https://skyneomidia.com.br/equipe/`.
 4. `equipe/config.js`: Project URL e chave "anon public" (já preenchidos).
@@ -47,6 +47,8 @@ Quadro no estilo do Pipedrive. Começa com cinco etapas (Lead, Contato feito, Pr
 - **Ligado ao gerador**: "Gerar proposta" abre Propostas com a marca, o segmento (e o texto pronto dele) e o circuito do negócio. Cada PDF baixado liga a proposta ao negócio da marca; se a marca ainda não tem negócio, ele é criado em "Proposta enviada", com o próximo passo "Confirmar se a proposta chegou" em dois dias.
 - **Ligado ao Histórico e ao Painel**: negociação, ganho e perda mudam a situação da proposta ligada, e o contrário também. Ao marcar ganho, escolhe-se o plano e a marca passa a ocupar uma cota no circuito (mesmo sem proposta).
 - **Assinatura de contratos**: o botão do negócio abre a plataforma escolhida pelo admin na aba Equipe (Autentique, ZapSign, Clicksign, DocuSign, Assinador gov.br ou outra). "Copiar dados do contrato" junta marca, contato, circuito, plano e valor. Colar o link do documento marca o contrato como enviado e leva o negócio para "Contrato para assinar"; "Assinado" leva para ganho. "Mandar o link pelo WhatsApp" abre a conversa com a mensagem pronta.
+- **Renovação automática**: 30 dias antes do fim do plano de um negócio ganho (4, 6 ou 12 meses a partir do ganho), entra no quadro um negócio de renovação para o mesmo dono, na primeira etapa, com os dados da marca e o próximo passo "Conversar sobre a renovação". O cartão tem o selo "Renovação" e a gaveta leva ao negócio anterior. Uma renovação por negócio ganho; a função `gerar_renovacoes()` roda quando alguém abre a área da equipe.
+- **Comprovante de exibição**: nos negócios ganhos, o campo "Link do relatório na adMooH" guarda o relatório da mídia (na adMooH, ligar "Salvar exibições" ao cadastrar o anúncio) e o botão manda ao anunciante pelo WhatsApp com a mensagem pronta. Fica na linha do tempo e aparece na lista de ganhos.
 - **Previsão ponderada**: valor em aberto vezes a chance de cada etapa (de partida: Lead 10%, Contato 20%, Proposta 40%, Negociação 60%, Contrato 90%).
 - **Planilha**: "Exportar planilha" baixa os negócios filtrados em CSV.
 - Na ativação, as propostas que já estão no Histórico viram negócios (a mais recente de cada marca e vendedor).
@@ -64,11 +66,19 @@ Feito para quem não é da área: o sistema calcula, o contador confere.
 - **Vendedor**: a mesma aba vira "Comissões" e mostra só as comissões dele, com a situação de cada uma. Gerente não vê o financeiro.
 - **Melhoria guardada (opção B)**: emissão automática da nota por uma API, com custo mensal e certificado digital A1. Fica escrita no fim da página do Financeiro e na janela da nota, para não ser esquecida.
 
+### Metas do mês
+
+O admin escreve em **Equipe > Metas do mês** quanto cada pessoa deve fechar por mês. O Painel mostra, para o mês corrente, o valor ganho (negócios ganhos no mês, pelo valor do negócio), a meta, a porcentagem e quanto falta. O vendedor vê só a dele; gerente e admin veem todas.
+
+### Aprovação de desconto
+
+Em **Equipe > Desconto máximo sem aprovação** o admin define o limite (de partida, 10% abaixo do pacote padrão do circuito). Se um vendedor ou gerente puser um pacote mais barato que isso, o PDF e o texto do WhatsApp só saem depois do ok do admin: o gerador abre o pedido (com o motivo, opcional), o admin vê um aviso em todas as telas e o número no menu Propostas, aprova ou recusa com motivo, e o vendedor vê a resposta no gerador. A aprovação vale para aqueles valores e aquela marca. O admin não passa por isso. A conferência é feita no navegador: o pedido e a decisão ficam guardados no banco (`aprovacoes`), e só o admin consegue decidir.
+
 ### O que cada papel pode
 
 - **Vendedor**: usa os geradores, vê os pacotes e os textos prontos e vê só as próprias propostas, os próprios negócios e as próprias comissões.
-- **Gerente**: tudo isso e vê o histórico, o painel e os negócios da equipe inteira (e escreve notas neles).
-- **Admin**: tudo isso, vê e muda o financeiro, muda as etapas do funil, muda os pacotes de cada circuito ("Salvar como padrão do circuito"), libera ou tira acessos, escolhe a plataforma de assinatura e muda ou passa adiante os negócios de qualquer pessoa. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
+- **Gerente**: tudo isso e vê o histórico, o painel, as metas e os negócios da equipe inteira (e escreve notas neles).
+- **Admin**: tudo isso, vê e muda o financeiro, define as metas e o limite de desconto, aprova os descontos, muda as etapas do funil, muda os pacotes de cada circuito ("Salvar como padrão do circuito"), libera ou tira acessos, escolhe a plataforma de assinatura e muda ou passa adiante os negócios de qualquer pessoa. Textos prontos novos: **Table Editor > textos** no Supabase (`{marca}` vira o nome da marca).
 
 ### Design v2 (no ar desde 16/12/2026)
 

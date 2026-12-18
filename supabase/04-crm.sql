@@ -1,6 +1,7 @@
 -- SkyNEO · Área da equipe · parte 4 (rodar depois do 03-painel.sql)
 -- CRM de negócios em quadro (no estilo do Pipedrive): os negócios e suas etapas, a linha do tempo de cada
--- negócio e os ajustes da equipe (as etapas do funil, que o admin muda pelo site, e a plataforma de assinatura).
+-- negócio, os ajustes da equipe (as etapas do funil, que o admin muda pelo site, e a plataforma de assinatura),
+-- o comprovante de exibição de cada negócio ganho e a renovação automática (30 dias antes do fim do plano).
 -- Pode rodar de novo sem perder nada. Este arquivo é público: não tem e-mails, preços nem chaves.
 
 -- ---------- tabelas ----------
@@ -28,10 +29,17 @@ create table if not exists public.negocios (
   contrato_em timestamptz,
   proximo_passo text,
   proximo_em date,
-  motivo_perda text
+  motivo_perda text,
+  exibicao_url text,
+  renovacao_de bigint references public.negocios (id) on delete set null
 );
 -- etapas livres: o admin cria, renomeia e remove etapas pelo site (ganho e perdido são fixas)
 alter table public.negocios add column if not exists documento text;
+alter table public.negocios add column if not exists exibicao_url text;
+alter table public.negocios add column if not exists renovacao_de bigint references public.negocios (id) on delete set null;
+alter table public.negocios drop constraint if exists negocios_exibicao_url_check;
+alter table public.negocios add constraint negocios_exibicao_url_check check (exibicao_url is null or exibicao_url ~* '^https://');
+create unique index if not exists negocios_renovacao on public.negocios (renovacao_de) where renovacao_de is not null;
 alter table public.negocios drop constraint if exists negocios_etapa_check;
 alter table public.negocios add constraint negocios_etapa_check check (etapa ~ '^[a-z0-9_]{1,40}$');
 create index if not exists negocios_dono on public.negocios (dono_id);
@@ -44,9 +52,12 @@ create table if not exists public.atividades (
   criado_em timestamptz not null default now(),
   autor_id uuid default auth.uid() references auth.users (id) on delete set null,
   autor_nome text,
-  tipo text not null default 'nota' check (tipo in ('nota', 'criado', 'etapa', 'proposta', 'contrato', 'dono')),
+  tipo text not null default 'nota',
   texto text not null check (length(texto) between 1 and 4000)
 );
+alter table public.atividades drop constraint if exists atividades_tipo_check;
+alter table public.atividades add constraint atividades_tipo_check
+  check (tipo in ('nota', 'criado', 'etapa', 'proposta', 'contrato', 'dono', 'exibicao', 'renovacao'));
 create index if not exists atividades_negocio on public.atividades (negocio_id, criado_em desc);
 
 create table if not exists public.ajustes (
@@ -106,7 +117,8 @@ declare
 begin
   if tg_op = 'INSERT' then
     insert into public.atividades (negocio_id, autor_id, autor_nome, tipo, texto)
-    values (new.id, quem, nome, 'criado', 'Negócio criado em ' || public.nome_etapa(new.etapa) || '.');
+    values (new.id, quem, nome, 'criado', case when new.renovacao_de is not null then 'Renovação criada em ' else 'Negócio criado em ' end
+      || public.nome_etapa(new.etapa) || '.');
     return null;
   end if;
   if new.etapa is distinct from old.etapa then
@@ -124,6 +136,10 @@ begin
     insert into public.atividades (negocio_id, autor_id, autor_nome, tipo, texto)
     values (new.id, quem, nome, 'contrato', case new.contrato_status when 'enviado' then 'Contrato enviado para assinatura.'
       when 'assinado' then 'Contrato assinado.' when 'recusado' then 'Contrato recusado.' else 'Contrato marcado como não enviado.' end);
+  end if;
+  if new.exibicao_url is distinct from old.exibicao_url then
+    insert into public.atividades (negocio_id, autor_id, autor_nome, tipo, texto)
+    values (new.id, quem, nome, 'exibicao', case when new.exibicao_url is null then 'Comprovante de exibição retirado.' else 'Comprovante de exibição anexado.' end);
   end if;
   if new.dono_id is distinct from old.dono_id then
     insert into public.atividades (negocio_id, autor_id, autor_nome, tipo, texto)
@@ -199,6 +215,43 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke execute on function public.ocupacao() from public, anon;
 grant execute on function public.ocupacao() to authenticated;
+
+-- ---------- renovação: 30 dias antes do fim do plano de um negócio ganho, entra um negócio de renovação ----------
+-- O site chama esta função ao abrir o CRM. Ela só cria o que falta, uma renovação por negócio ganho, e vale também
+-- para planos vencidos há até 30 dias (para não perder nada na primeira vez).
+create or replace function public.gerar_renovacoes() returns integer
+language plpgsql security definer set search_path = '' as $$
+declare
+  r record; novo bigint; primeira text; criados integer := 0;
+begin
+  if not (select public.sou_membro()) then return 0; end if;
+  primeira := coalesce((select a.valor -> 'lista' -> 0 ->> 'k' from public.ajustes a where a.chave = 'etapas'), 'lead');
+  for r in
+    select n.*, (n.etapa_em + make_interval(months => case n.plano when 'alta' then 4 when 'temporada' then 6 else 12 end))::date as vence
+    from public.negocios n
+    where n.etapa = 'ganho' and n.plano is not null
+      and not exists (select 1 from public.negocios x where x.renovacao_de = n.id)
+  loop
+    continue when r.vence - 30 > current_date or r.vence < current_date - 30;
+    novo := null;
+    insert into public.negocios (dono_id, dono_nome, marca, contato, telefone, email, documento, segmento, origem, circuito,
+      etapa, valor, plano, renovacao_de, proximo_passo, proximo_em)
+    values (r.dono_id, r.dono_nome, r.marca, r.contato, r.telefone, r.email, r.documento, r.segmento, 'Renovação', r.circuito,
+      primeira, r.valor, r.plano, r.id, 'Conversar sobre a renovação: o plano vence em ' || to_char(r.vence, 'DD/MM/YYYY'),
+      greatest(current_date, r.vence - 30))
+    on conflict do nothing
+    returning id into novo;
+    if novo is not null then
+      criados := criados + 1;
+      insert into public.atividades (negocio_id, tipo, texto)
+      values (r.id, 'renovacao', 'Renovação criada no quadro: o plano vence em ' || to_char(r.vence, 'DD/MM/YYYY') || '.');
+    end if;
+  end loop;
+  return criados;
+end;
+$$;
+revoke execute on function public.gerar_renovacoes() from public, anon;
+grant execute on function public.gerar_renovacoes() to authenticated;
 
 -- ---------- propostas que já estão no histórico viram negócios (a mais recente de cada marca e vendedor) ----------
 insert into public.negocios (criado_em, etapa_em, dono_id, dono_nome, marca, segmento, circuito, etapa, valor, plano, proposta_id)
