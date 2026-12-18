@@ -775,7 +775,7 @@ body.kb-drag,body.kb-drag *{cursor:grabbing!important}
     <div class="vha"><button class="btn ghost adm" type="button" id="kEtapas"><svg class="ic" aria-hidden="true"><use href="#i-neg"/></svg>Etapas do funil</button><button class="btn ghost" type="button" id="kCsv"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Exportar planilha</button><button class="btn sky" type="button" id="kNovo"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Novo negócio</button></div>
   </header>
   <div class="card" id="crmOff" hidden>
-    <div><h2>Falta um passo para ligar o CRM e o financeiro</h2><p class="sub" id="crmOffSub">O quadro de negócios usa três tabelas novas no banco da equipe. Um admin ativa uma vez, em um minuto.</p></div>
+    <div><h2>Falta um passo para ligar o CRM e o financeiro</h2><p class="sub" id="crmOffSub">O quadro de negócios e o financeiro usam tabelas novas no banco da equipe. Um admin ativa uma vez, em um minuto.</p></div>
     <ol class="passos" id="crmPassos">
       <li><b>Copie o código</b>Toque em "Copiar o código", logo abaixo. Ele traz o CRM e o financeiro juntos.</li>
       <li><b>Abra o Supabase</b>Projeto Skyneo, menu SQL Editor, "New query".</li>
@@ -3287,7 +3287,7 @@ $('dEF').addEventListener('submit', async e => {
 });
 
 /* ---------- financeiro: entradas, saídas, notas, imposto a separar e pacote do contador ---------- */
-const CAT = {receber: ['Cota de anúncio', 'Produção de vídeo', 'Outras receitas'], pagar: ['Repasse aos locais', 'Comissão', 'Plataforma das telas (adMooH)', 'Manutenção de telas', 'Energia e internet', 'Produção de conteúdo', 'Marketing', 'Contador', 'Impostos', 'Outras despesas']};
+const CAT = {receber: ['Cota de anúncio', 'Vendas pela adMooH (programática e marketplace)', 'Produção de vídeo', 'Outras receitas'], pagar: ['Repasse aos locais', 'Comissão', 'Plataforma das telas (adMooH)', 'Manutenção de telas', 'Energia e internet', 'Produção de conteúdo', 'Marketing', 'Contador', 'Impostos', 'Outras despesas']};
 const REGIME = {simples: 'Simples Nacional', presumido: 'Lucro Presumido', real: 'Lucro Real', mei: 'MEI'};
 const EMISSOR_URL = 'https://www.nfse.gov.br/EmissorNacional';
 const ZIP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
@@ -3377,7 +3377,7 @@ function mostrarFin(err) {
   const ent = L.filter(l => l.tipo === 'receber'), sai = L.filter(l => l.tipo === 'pagar');
   $('fFoot').textContent = L.length ? `${plural(L.length, 'lançamento', 'lançamentos')} na lista: entradas ${brl(somaV(ent))}, saídas ${brl(somaV(sai))}.` : '';
   // lembrete permanente da opção B
-  $('fMelTxt').innerHTML = `Hoje a nota é ${FIN.nota === 'contador' ? 'emitida pelo contador' : 'emitida à mão no Emissor Nacional'}, com os dados que o sistema prepara: custo zero. Fica guardada para depois a <b>emissão automática</b>: o sistema manda a nota sozinho quando a parcela vence ou é paga, por uma API de notas. Exige o certificado digital A1 da SkyNEO. Preços em dez/2026: Focus NFe a partir de R$ 94,90/mês (100 notas), NFE.io a partir de R$ 190/mês; a Notaas anuncia um plano grátis de 20 notas/mês, a conferir. Em Balneário Camboriú, a NFS-e sai só pelo Emissor Nacional desde 1º/01/2026.`;
+  $('fMelTxt').innerHTML = `Hoje a nota é ${FIN.nota === 'contador' ? 'emitida pelo contador' : 'emitida à mão no Emissor Nacional'}, com os dados que o sistema prepara: custo zero. Fica guardada para depois a <b>emissão automática</b>: o sistema manda a nota sozinho quando a parcela vence ou é paga, por uma API de notas. Em geral pede o certificado digital A1 da SkyNEO (confirmar com o fornecedor). Preços em dez/2026: Focus NFe a partir de R$ 89,90/mês (100 notas), NFE.io a partir de R$ 190/mês (250 notas); a Notaas anuncia 20 notas/mês grátis, a conferir. Em Balneário Camboriú, a NFS-e sai só pelo Emissor Nacional.`;
 }
 function msgCobranca(l, n) {
   return `Oi${n && n.contato ? ', ' + primeiroNome(n.contato) : ''}! Tudo bem? Passando para lembrar da ${l.parcela ? `parcela ${l.parcela} de ${l.parcelas}` : 'cobrança'} da SkyNEO${n ? ` (${n.marca})` : ''}, de ${brlC(l.valor)}, com vencimento em ${diaBR(l.vencimento)}. Se já pagou, me avisa que eu dou baixa por aqui. Obrigado!${eu && eu.nome ? `\n${eu.nome} · SkyNEO` : ''}`;
