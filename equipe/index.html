@@ -2382,11 +2382,11 @@ function demoClient() {
       valor: et === 'contato' ? [30000, 41800, 12000][i % 3] : null, plano: null, proposta_id: null, contrato_url: null, contrato_status: null, contrato_em: null, proximo_passo: pick(passosD), proximo_em: diaISO(i - 1), motivo_perda: null});
     atv(id, 'criado', `Negócio criado em ${ETN[et]}.`, t, vend[v]);
   });
-  // dois negócios ganhos neste mês, para as metas do Painel terem progresso
+  // dois negócios ganhos neste mês, com a 1ª parcela no dia do ganho: as metas do Painel e o mês do Financeiro têm movimento
   [['Surf Shop Brava', 3, 36000, 'alta', 5], ['Pet Shop Litoral', 1, 41800, 'alta', 9]].forEach(([marca, v, valor, plano, k]) => {
     const id = N.length + 1, m1 = new Date(agora); m1.setDate(1); m1.setHours(12, 0, 0, 0); const t = Math.max(agora - k * dia, m1.getTime());
     N.push({id, criado_em: iso(t - 20 * dia), atualizado_em: iso(t), etapa_em: iso(t), dono_id: v === 3 ? 'demo' : 'v' + v, dono_nome: vend[v], marca, contato: pick(contatos), telefone: null, email: null, segmento: 'Loja e moda', origem: pick(ORIGENS), circuito: 'h', etapa: 'ganho',
-      valor, plano, proposta_id: null, contrato_url: 'https://painel.autentique.com.br/', contrato_status: 'assinado', contrato_em: iso(t), proximo_passo: null, proximo_em: null, motivo_perda: null});
+      valor, plano, cobranca_inicio: isoDia(new Date(t)), proposta_id: null, contrato_url: 'https://painel.autentique.com.br/', contrato_status: 'assinado', contrato_em: iso(t), proximo_passo: null, proximo_em: null, motivo_perda: null});
     atv(id, 'criado', 'Negócio criado em Contato feito.', t - 20 * dia, vend[v]); atv(id, 'etapa', `Contrato para assinar → Ganho. Plano ${PLANO[plano]}.`, t, vend[v]);
   });
   N.sort((a, b) => b.criado_em.localeCompare(a.criado_em)); AT.sort((a, b) => b.criado_em.localeCompare(a.criado_em));
@@ -2410,7 +2410,7 @@ function demoClient() {
   };
   N.filter(n => n.etapa === 'ganho').forEach(n => cobrar(LC, n));
   const hj = hojeISO(); let atrasou = false;
-  LC.filter(l => l.tipo === 'receber' && l.vencimento < hj).forEach(l => { if (!atrasou && l.vencimento >= isoDia(new Date(agora - 25 * dia))) { atrasou = true; return; } l.pago_em = l.vencimento; l.nf_status = 'emitida'; l.nf_numero = String(200 + l.id); l.nf_em = l.vencimento; l.comprovante = rnd() < .7 ? `${l.vencimento.slice(0, 7)}/${l.id}-pix.pdf` : null; LC.filter(x => x.origem_id === l.id).forEach(x => { x.cliente_pagou_em = l.vencimento; if (x.vencimento < isoDia(new Date(agora - 20 * dia))) x.pago_em = somaMeses(x.vencimento, 0); }); });
+  LC.filter(l => l.tipo === 'receber' && l.vencimento < hj).forEach(l => { if (!atrasou && l.vencimento >= isoDia(new Date(agora - 25 * dia))) { atrasou = true; return; } l.pago_em = l.vencimento; l.nf_status = 'emitida'; l.nf_numero = String(200 + l.id); l.nf_em = l.vencimento; l.comprovante = rnd() < .7 ? `${l.vencimento.slice(0, 7)}/${l.id}-pix.pdf` : null; LC.filter(x => x.origem_id === l.id).forEach(x => { x.cliente_pagou_em = l.vencimento; if (x.vencimento < isoDia(new Date(agora - 5 * dia))) x.pago_em = somaMeses(x.vencimento, 0); }); });
   [['Plataforma das telas (adMooH)', 'adMooH, 21 telas', 819, 5], ['Energia e internet', 'Internet dos totens', 480, 10], ['Contador', 'Honorários do contador', 650, 15]].forEach(([cat, desc, v, d]) => {
     for (let k = -2; k <= 1; k++) { const x = new Date(agora), venc = isoDia(new Date(x.getFullYear(), x.getMonth() + k, d)), pago = venc < hj ? venc : null;
       LC.push({id: ++lid, criado_em: iso(agora), tipo: 'pagar', categoria: cat, descricao: desc, pessoa: null, valor: v, vencimento: venc, pago_em: pago, negocio_id: null, origem_id: null, parcela: null, parcelas: null, auto: false, vendedor_id: null, cliente_pagou_em: null, nf_status: null, nf_numero: null, nf_em: null, comprovante: pago && rnd() < .6 ? `${venc.slice(0, 7)}/${lid}-boleto.pdf` : null, obs: null}); }
